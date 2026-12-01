@@ -1,0 +1,107 @@
+/* Decision flow: fixed layout, one row lit per slide. */
+.smtp-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.smtp-flow-row {
+  align-items: stretch;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1.2fr) 76px minmax(0, 1fr);
+  position: relative;
+  transition: none;
+}
+
+.smtp-flow-question,
+.smtp-flow-answer {
+  background: var(--sk-card-bg, var(--surface, #fffdf6));
+  border: 2px solid var(--line, rgba(23, 32, 27, 0.14));
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+
+.smtp-flow-question {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+}
+
+.smtp-flow-step {
+  color: var(--teal, #14756f);
+  flex: 0 0 auto;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.remotion-slide .smtp-flow-question strong,
+.remotion-slide .smtp-flow-answer strong {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: none;
+}
+
+.remotion-slide .smtp-flow-question p,
+.remotion-slide .smtp-flow-answer p {
+  color: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 22px;
+  line-height: 1.35;
+  margin: 4px 0 0;
+  max-width: none;
+}
+
+.smtp-flow-yes {
+  align-self: center;
+  color: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.smtp-flow-no {
+  bottom: -24px;
+  color: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 18px;
+  font-weight: 700;
+  left: 30px;
+  line-height: 20px;
+  position: absolute;
+}
+
+/* Finished questions stay on the page, faded. */
+.smtp-flow-row.is-done .smtp-flow-question,
+.smtp-flow-row.is-done .smtp-flow-answer,
+.smtp-flow-row.is-done .smtp-flow-yes {
+  opacity: 0.38;
+}
+
+/* Questions not reached yet keep their place but read as empty slots. */
+.smtp-flow-row.is-future .smtp-flow-question,
+.smtp-flow-row.is-future .smtp-flow-answer,
+.smtp-flow-row.is-future .smtp-flow-yes {
+  opacity: 0.16;
+}
+
+.smtp-flow-row.is-active .smtp-flow-question {
+  border-color: var(--teal, #14756f);
+  box-shadow: 0 0 0 4px var(--sk-accent-ring, rgba(20, 117, 111, 0.18));
+}
+
+.smtp-flow-row.is-active .smtp-flow-answer {
+  background: var(--sk-table-accent-bg, rgba(20, 117, 111, 0.1));
+  border-color: var(--teal, #14756f);
+}
+
+.smtp-flow-row.is-active .smtp-flow-yes {
+  color: var(--teal, #14756f);
+}
+
+.remotion-slide .smtp-sources li {
+  font-size: 23px;
+  line-height: 1.4;
+}
