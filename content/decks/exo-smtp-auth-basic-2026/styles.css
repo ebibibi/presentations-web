@@ -188,10 +188,21 @@
 }
 
 .smtp-compact .smtp-flow {
-  gap: 20px;
+  gap: 26px;
 }
 
 .remotion-slide.smtp-compact .smtp-flow-question,
 .remotion-slide.smtp-compact .smtp-flow-answer {
   padding: 13px 20px;
+}
+
+/* The route map gives way to the table: the table must never be squeezed. */
+.remotion-slide.smtp-route-slide .smtp-route {
+  flex: 0 1 auto;
+  max-height: 430px;
+  min-height: 0;
+}
+
+.remotion-slide.smtp-route-slide .sk-table {
+  flex-shrink: 0;
 }

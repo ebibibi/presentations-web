@@ -162,7 +162,7 @@ function OpeningSlide({ frame }: SlideRenderContext) {
       frame={frame}
       kicker="2026年1月27日 Microsoft発表"
       heading={'複合機やアプリのメール\n年末に止まる？'}
-      lead="SMTP AUTHの基本認証が、12月末に既定で無効になる"
+      lead="12月末、SMTP AUTHの基本認証が無効へ"
     >
       <ComparisonTable
         frame={frame}
@@ -354,7 +354,7 @@ const ROUTE_BOXES: { id: BoxId; x: number; y: number; w: number; h: number; head
   { id: 'smtp', x: 330, y: 50, w: 290, h: 70, heading: 'smtp.office365.com', body: 'SMTP AUTH（587番）' },
   { id: 'graph', x: 330, y: 140, w: 290, h: 70, heading: 'graph.microsoft.com', body: 'Microsoft Graph（Web API）' },
   { id: 'hve', x: 330, y: 230, w: 290, h: 70, heading: 'smtp.hve.mx.microsoft', body: 'HVE（587番）' },
-  { id: 'mx', x: 330, y: 320, w: 290, h: 70, heading: '〈ドメイン〉.mail.protection…', body: 'MX＝外からメールを受ける入口（25番）' },
+  { id: 'mx', x: 330, y: 320, w: 290, h: 70, heading: 'MX（外からの受信口）', body: '*.mail.protection.outlook.com' },
   { id: 'ext', x: 330, y: 440, w: 290, h: 70, heading: '他社のSMTP中継', body: 'SendGrid・Amazon SESなど' },
   { id: 'exo', x: 680, y: 170, w: 180, h: 140, heading: 'Exchange Online', body: '自社のテナント' },
   { id: 'inner', x: 960, y: 90, w: 200, h: 100, heading: '社内の宛先', body: '自社のメールボックス' },
@@ -408,7 +408,7 @@ const ROUTES: {
   },
   {
     kicker: '送り方 2 Microsoft Graph',
-    heading: 'SMTPを使わずWeb APIで送る',
+    heading: 'Web APIで送る',
     boxes: ['src', 'graph', 'exo', 'inner', 'outer'],
     edges: ['src-graph', 'graph-exo', 'exo-inner', 'exo-outer'],
     blocked: [],
@@ -610,7 +610,7 @@ function ViewerCaseSlide({ frame }: SlideRenderContext) {
       <SlideHeading frame={frame} kicker="リクエストのケース" heading="SaaS・社外宛てなら Q4" />
       <DecisionFlow frame={frame} active={3} steps={DECISION_STEPS} />
       <Callout frame={frame} tone="warn" icon="☁️" label="受信コネクタでのリレーは、SaaSからは対象外">
-        <p>Microsoftのガイドに「他社がホストするサービスからは送れない」と明記。</p>
+        <p>Microsoftのガイドに「他社がホストするサービスからは不可」と明記。</p>
       </Callout>
     </Slide>
   )
