@@ -32,6 +32,7 @@ export const slides: SlideModule['slides'] = [
   { id: 'route-direct-send', render: (props) => <RouteSlide {...props} route={4} /> },
   { id: 'direct-send-explained', render: (props) => <DirectSendSlide {...props} /> },
   { id: 'route-relay', render: (props) => <RouteSlide {...props} route={5} /> },
+  { id: 'relay-certificate', render: (props) => <RelayCertificateSlide {...props} /> },
   { id: 'route-third-party', render: (props) => <RouteSlide {...props} route={6} /> },
   { id: 'options-any', render: (props) => <OptionsAnySlide {...props} /> },
   { id: 'options-limited', render: (props) => <OptionsLimitedSlide {...props} /> },
@@ -543,6 +544,38 @@ function DirectSendSlide({ frame }: SlideRenderContext) {
       <Callout frame={frame} icon="⌨️" label="設定するコマンド（Exchange Online PowerShell）">
         <p>Set-OrganizationConfig -RejectDirectSend $true</p>
       </Callout>
+    </Slide>
+  )
+}
+
+function RelayCertificateSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading
+        frame={frame}
+        kicker="コネクタ経由のリレー ─ 証明書の場合"
+        heading="証明書はメールに付けない"
+        lead="つなぐときの挨拶（TLS）で見せる身分証"
+      />
+      <DiagramFrame frame={frame} caption="証明書で身元を示す流れ">
+        <FlowDiagram
+          frame={frame}
+          items={[
+            { heading: '自社の送信サーバー', body: '証明書を持つ' },
+            { heading: 'TLSで接続', body: 'ここで証明書を提示', accent: true },
+            { heading: 'Exchange Online', body: '名前で自社と判断' },
+          ]}
+        />
+      </DiagramFrame>
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: 'ポイント', accent: true }]}
+        rows={[
+          { label: '必要な証明書', cells: ['公的な認証局が発行し、名前に自社ドメインが入ったもの'] },
+          { label: '送る側の条件', cells: ['接続時に証明書を見せる機能が要る（自前の中継サーバーなど）'] },
+          { label: 'SaaSの場合', cells: ['自社の証明書は見せられないことが多い。固定IPか自前の中継サーバーを挟む'] },
+        ]}
+      />
     </Slide>
   )
 }
