@@ -25,6 +25,8 @@ export const slides: SlideModule['slides'] = [
   { id: 'unknowns', render: (props) => <UnknownsSlide {...props} /> },
   { id: 'find-impact', render: (props) => <FindImpactSlide {...props} /> },
   { id: 'settings', render: (props) => <SettingsSlide {...props} /> },
+  { id: 'smtp-basics', render: (props) => <SmtpBasicsSlide {...props} /> },
+  { id: 'sender-trust', render: (props) => <SenderTrustSlide {...props} /> },
   { id: 'route-map', render: (props) => <RouteSlide {...props} route={0} /> },
   { id: 'route-smtp-auth', render: (props) => <RouteSlide {...props} route={1} /> },
   { id: 'route-graph', render: (props) => <RouteSlide {...props} route={2} /> },
@@ -36,6 +38,17 @@ export const slides: SlideModule['slides'] = [
   { id: 'route-third-party', render: (props) => <RouteSlide {...props} route={6} /> },
   { id: 'options-any', render: (props) => <OptionsAnySlide {...props} /> },
   { id: 'options-limited', render: (props) => <OptionsLimitedSlide {...props} /> },
+  { id: 'pattern-map', render: (props) => <PatternSlide {...props} pattern={0} /> },
+  { id: 'pattern-a', render: (props) => <PatternSlide {...props} pattern={1} /> },
+  { id: 'pattern-b', render: (props) => <PatternSlide {...props} pattern={2} /> },
+  { id: 'pattern-c', render: (props) => <PatternSlide {...props} pattern={3} /> },
+  { id: 'pattern-d', render: (props) => <PatternSlide {...props} pattern={4} /> },
+  { id: 'pattern-e', render: (props) => <PatternSlide {...props} pattern={5} /> },
+  { id: 'pattern-compare-1', render: (props) => <PatternCompareSlide {...props} part={0} /> },
+  { id: 'pattern-compare-2', render: (props) => <PatternCompareSlide {...props} part={1} /> },
+  { id: 'qa-own-server', render: (props) => <QaOwnServerSlide {...props} /> },
+  { id: 'sendgrid-billing', render: (props) => <SendGridSlide {...props} /> },
+  { id: 'opinion', render: (props) => <OpinionSlide {...props} /> },
   { id: 'flow-q1', render: (props) => <FlowStepSlide {...props} active={0} /> },
   { id: 'flow-q2', render: (props) => <FlowStepSlide {...props} active={1} /> },
   { id: 'flow-q3', render: (props) => <FlowStepSlide {...props} active={2} /> },
@@ -46,6 +59,34 @@ export const slides: SlideModule['slides'] = [
 ]
 
 const SOURCES = [
+  {
+    label: 'Microsoft Learn：Manage mail flow using a third-party cloud service with Exchange Online',
+    url: 'https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/manage-mail-flow-using-third-party-cloud',
+  },
+  {
+    label: 'Microsoft Learn：New-InboundConnector（RequireTls・TlsSenderCertificateName）',
+    url: 'https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-inboundconnector',
+  },
+  {
+    label: 'Microsoft Learn：Troubleshoot outbound SMTP connectivity problems in Azure',
+    url: 'https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-network/troubleshoot-outbound-smtp-connectivity',
+  },
+  {
+    label: 'AWS re:Post：Remove the restriction on port 25 from my Amazon EC2 instance',
+    url: 'https://repost.aws/knowledge-center/ec2-port-25-throttle',
+  },
+  {
+    label: 'Twilio：Changes coming to SendGrid’s free plans（2025年5月28日）',
+    url: 'https://www.twilio.com/en-us/changelog/changes-coming-to-sendgrid-s-free-plans',
+  },
+  {
+    label: '構造計画研究所 SendGrid：料金プラン',
+    url: 'https://sendgrid.kke.co.jp/plan/',
+  },
+  {
+    label: '構造計画研究所 SendGrid：請求書払いにするには、どうしたらいいですか？',
+    url: 'https://support.sendgrid.kke.co.jp/hc/ja/articles/202688469',
+  },
   {
     label: 'Exchange Team Blog：Updated Exchange Online SMTP AUTH Basic Authentication Deprecation Timeline（2026年1月27日）',
     url: 'https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835',
@@ -161,17 +202,17 @@ function OpeningSlide({ frame }: SlideRenderContext) {
   return (
     <HookSlide
       frame={frame}
-      kicker="2026年1月27日 Microsoft発表"
-      heading={'複合機やアプリのメール\n年末に止まる？'}
-      lead="12月末、SMTP AUTHの基本認証が無効へ"
+      kicker="2026年12月末 Exchange Online の SMTP AUTH"
+      heading={'年明けの朝、\nメールが出ていない'}
+      lead="複合機も、業務アプリも、Webフォームも"
     >
       <ComparisonTable
         frame={frame}
         columns={[{ label: '結論', accent: true }]}
         rows={[
-          { label: '2026年12月末', cells: ['既存テナントで既定で無効に（自動で切り替わる見込み）'] },
-          { label: '戻せる？', cells: ['管理者が再び有効にできる。ただし手順は未発表'] },
-          { label: '完全廃止', cells: ['まだ決まっていない。2027年後半に日付を発表'] },
+          { label: '何が起きる', cells: ['ID・パスワードで送るSMTP AUTHが、既存テナントで既定で無効に'] },
+          { label: '戻せる？', cells: ['管理者が再び有効にできる。ただし手順と日付は未発表'] },
+          { label: '本当の答え', cells: ['メールの送り方を選び直す。今日はその全パターンを話す'] },
           { label: '今日やること', cells: ['誰がID・パスワードで送っているかを洗い出す'] },
         ]}
       />
@@ -571,9 +612,286 @@ function RelayCertificateSlide({ frame }: SlideRenderContext) {
         frame={frame}
         columns={[{ label: 'ポイント', accent: true }]}
         rows={[
+          { label: 'TLSが前提', cells: ['STARTTLSで暗号化に切り替える途中で見せる。平文の接続では判定されない'] },
           { label: '必要な証明書', cells: ['公的な認証局が発行し、名前に自社ドメインが入ったもの'] },
-          { label: '送る側の条件', cells: ['接続時に証明書を見せる機能が要る（自前の中継サーバーなど）'] },
+          { label: 'コネクタの設定', cells: ['RequireTls と TlsSenderCertificateName（自社ドメイン）'] },
           { label: 'SaaSの場合', cells: ['自社の証明書は見せられないことが多い。固定IPか自前の中継サーバーを挟む'] },
+        ]}
+      />
+    </Slide>
+  )
+}
+
+/* ---------- Email delivery basics ---------- */
+
+function SmtpBasicsSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="メール配送の基本" heading={'「預ける」と\n「配達」は別の仕事'} />
+      <DiagramFrame frame={frame} caption="1通のメールが届くまで">
+        <FlowDiagram
+          frame={frame}
+          items={[
+            { heading: '機器・アプリ', body: '送りたい' },
+            { heading: '送信サーバー', body: '587番で預かる', accent: true },
+            { heading: '相手のサーバー', body: '25番で配達' },
+          ]}
+        />
+      </DiagramFrame>
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '意味', accent: true }]}
+        rows={[
+          { label: '587番（提出）', cells: ['ログインしてメールを預ける。SMTP AUTHはここ'] },
+          { label: '25番（配達）', cells: ['サーバー同士の受け渡し。相手の受信口はMXで調べる'] },
+          { label: 'STARTTLS', cells: ['平文でつないだあと、途中から暗号化に切り替える'] },
+        ]}
+      />
+    </Slide>
+  )
+}
+
+function SenderTrustSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="メール配送の基本" heading="届くかは「信用」で決まる" />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '役割', accent: true }]}
+        rows={[
+          { label: 'SPF', cells: ['このドメインで送ってよいサーバーの一覧をDNSに載せる'] },
+          { label: 'DKIM', cells: ['メールに電子署名を付け、途中で書き換えられていないと示す'] },
+          { label: 'DMARC', cells: ['SPF・DKIMに失敗したメールをどう扱うかを宣言する'] },
+          { label: 'IPの評判', cells: ['送信元IPの過去の行い。新しいIPやクラウドのIPは信用が無い'] },
+        ]}
+      />
+      <Callout frame={frame} tone="warn" icon="⚠️" label="クラウドは25番の出口が塞がれていることが多い">
+        <p>Azureは一部の契約を除き既定でブロック、AWSも既定で制限があり解除の申請が要ります。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+/* ---------- Architecture patterns A–E: one fixed map ---------- */
+
+type PNode = 'app' | 'relay' | 'exo' | 'svc' | 'dest'
+type PEdge = 'app-relay' | 'app-exo' | 'app-svc' | 'relay-exo' | 'relay-dest' | 'exo-dest' | 'exo-svc' | 'svc-dest'
+
+const PATTERN_NODES: { id: PNode; x: number; y: number; w: number; h: number; heading: string; body: string }[] = [
+  { id: 'app', x: 10, y: 185, w: 170, h: 110, heading: '機器・アプリ', body: '複合機・業務アプリ' },
+  { id: 'relay', x: 250, y: 30, w: 250, h: 90, heading: '自前のSMTPサーバー', body: 'Postfixなど' },
+  { id: 'exo', x: 500, y: 195, w: 240, h: 90, heading: 'Exchange Online', body: '自社のテナント' },
+  { id: 'svc', x: 740, y: 370, w: 250, h: 90, heading: '配信サービス', body: 'SendGridなど' },
+  { id: 'dest', x: 990, y: 185, w: 170, h: 110, heading: '相手', body: '社外の宛先' },
+]
+
+const PATTERN_EDGES: Record<PEdge, string> = {
+  'app-relay': 'M180 220 C 215 220, 215 75, 250 75',
+  'app-exo': 'M180 240 L 500 240',
+  'app-svc': 'M180 265 C 420 265, 520 415, 740 415',
+  'relay-exo': 'M375 120 C 375 165, 560 150, 560 195',
+  'relay-dest': 'M500 75 C 800 75, 900 210, 990 210',
+  'exo-dest': 'M740 240 L 990 240',
+  'exo-svc': 'M680 285 C 680 345, 700 395, 740 400',
+  'svc-dest': 'M990 415 C 1075 415, 1075 360, 1075 295',
+}
+
+const PATTERNS: { kicker: string; heading: string; nodes: PNode[]; edges: PEdge[]; rows: { label: string; cells: string[] }[] }[] = [
+  {
+    kicker: '構成のパターン',
+    heading: '送る道は5パターン',
+    nodes: [],
+    edges: [],
+    rows: [{ label: 'この図の見方', cells: ['機器・アプリから相手まで、どこを通るか。A〜Eを1本ずつ光らせる'] }],
+  },
+  {
+    kicker: 'パターン A',
+    heading: 'Exchange Onlineに直接',
+    nodes: ['app', 'exo', 'dest'],
+    edges: ['app-exo', 'exo-dest'],
+    rows: [
+      { label: 'しくみ', cells: ['アプリがOAuthかSMTP AUTHでExchange Onlineへ送る'] },
+      { label: '向き不向き', cells: ['一番シンプル。Microsoftの仕様変更をそのまま受ける'] },
+    ],
+  },
+  {
+    kicker: 'パターン B',
+    heading: '社内の中継で「翻訳」する',
+    nodes: ['app', 'relay', 'exo', 'dest'],
+    edges: ['app-relay', 'relay-exo', 'exo-dest'],
+    rows: [
+      { label: 'しくみ', cells: ['古い機器は中継サーバーへ。中継がTLSと証明書（か固定IP）でExchange Onlineへ'] },
+      { label: '向き不向き', cells: ['古い機器を救える。中継サーバーの運用が増える'] },
+    ],
+  },
+  {
+    kicker: 'パターン C',
+    heading: '自分で配達する',
+    nodes: ['app', 'relay', 'dest'],
+    edges: ['app-relay', 'relay-dest'],
+    rows: [
+      { label: 'しくみ', cells: ['自前のSMTPサーバーが、相手のMXへ直接届ける'] },
+      { label: '向き不向き', cells: ['迷惑メール扱いされやすい。クラウドでは25番の出口が塞がれがち'] },
+    ],
+  },
+  {
+    kicker: 'パターン D',
+    heading: '配信サービスに任せる',
+    nodes: ['app', 'svc', 'dest'],
+    edges: ['app-svc', 'svc-dest'],
+    rows: [
+      { label: 'しくみ', cells: ['アプリが配信サービスへ587番かAPIで送る。Microsoft 365は通らない'] },
+      { label: '向き不向き', cells: ['Microsoftの変更と切り離せる。社内のメール追跡やDLPには乗らない'] },
+    ],
+  },
+  {
+    kicker: 'パターン E',
+    heading: 'Exchange Onlineの\n先で中継',
+    nodes: ['app', 'exo', 'svc', 'dest'],
+    edges: ['app-exo', 'exo-svc', 'svc-dest'],
+    rows: [
+      { label: 'しくみ', cells: ['Exchange Onlineの送信コネクタで、外部の中継を通して外へ出す'] },
+      { label: '向き不向き', cells: ['社内の管理に乗ったまま出口を選べる。中継先の対応を要確認'] },
+    ],
+  },
+]
+
+function PatternMap({ frame, pattern }: { frame: number; pattern: number }) {
+  const current = PATTERNS[pattern]
+  const overview = current.nodes.length === 0
+  const style = useEnter(frame, 10, 20)
+  const nodeState = (id: PNode) => (overview ? 'is-plain' : current.nodes.includes(id) ? 'is-on' : 'is-off')
+  const edgeState = (id: PEdge) => (overview ? 'is-plain' : current.edges.includes(id) ? 'is-on' : 'is-off')
+
+  return (
+    <svg className="smtp-route smtp-pattern" viewBox="0 0 1170 470" style={style} role="img" aria-label={current.heading}>
+      {(Object.keys(PATTERN_EDGES) as PEdge[]).map((id) => (
+        <path key={id} d={PATTERN_EDGES[id]} className={`smtp-route-edge ${edgeState(id)}`} />
+      ))}
+      {PATTERN_NODES.map((node) => (
+        <g key={node.id} className={`smtp-route-box ${nodeState(node.id)}`}>
+          <rect x={node.x} y={node.y} width={node.w} height={node.h} rx="14" />
+          <text x={node.x + node.w / 2} y={node.y + node.h / 2 - 6} textAnchor="middle" className="smtp-route-heading">
+            {node.heading}
+          </text>
+          <text x={node.x + node.w / 2} y={node.y + node.h / 2 + 22} textAnchor="middle" className="smtp-route-body">
+            {node.body}
+          </text>
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+function PatternSlide({ frame, pattern }: SlideRenderContext & { pattern: number }) {
+  const current = PATTERNS[pattern]
+  return (
+    <Slide className="smtp-route-slide">
+      <SlideHeading frame={frame} kicker={current.kicker} heading={current.heading} />
+      <PatternMap frame={frame} pattern={pattern} />
+      <ComparisonTable frame={frame} columns={[{ label: 'ポイント', accent: true }]} rows={current.rows} />
+    </Slide>
+  )
+}
+
+const PATTERN_COMPARE = [
+  {
+    kicker: 'パターンの比較 1／2',
+    heading: '届きやすさと準備',
+    columns: [{ label: '相手に届きやすいか' }, { label: 'SPF・DKIMの追加' }, { label: '25番の出口' }],
+    rows: [
+      { label: 'A 直接', cells: ['◎ Microsoftの信用', '不要', '不要（587番）'] },
+      { label: 'B 社内中継', cells: ['◎ 同上', '不要', '中継からEXOへ25番'] },
+      { label: 'C 自分で配達', cells: ['△ 自前IPの信用次第', 'SPF・DKIM・逆引き', '外向き25番が必須'] },
+      { label: 'D 配信サービス', cells: ['○ サービスの信用', 'サービスを追加', '不要（587番）'] },
+      { label: 'E 出口で中継', cells: ['○ 中継先の信用', '中継先を追加', '不要'] },
+    ],
+  },
+  {
+    kicker: 'パターンの比較 2／2',
+    heading: '管理と、変化への強さ',
+    columns: [{ label: 'M365の追跡・DLP' }, { label: 'Microsoftの仕様変更' }, { label: '運用と費用' }],
+    rows: [
+      { label: 'A 直接', cells: ['乗る', 'そのまま受ける', 'ほぼ無し'] },
+      { label: 'B 社内中継', cells: ['乗る', 'コネクタの仕様に依存', '中継サーバーの運用'] },
+      { label: 'C 自分で配達', cells: ['乗らない', '受けない', 'サーバーと評判の管理'] },
+      { label: 'D 配信サービス', cells: ['乗らない', '受けない', 'サービス料金'] },
+      { label: 'E 出口で中継', cells: ['乗る', 'コネクタの仕様に依存', '中継先の料金'] },
+    ],
+  },
+]
+
+function PatternCompareSlide({ frame, part }: SlideRenderContext & { part: number }) {
+  const current = PATTERN_COMPARE[part]
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker={current.kicker} heading={current.heading} />
+      <ComparisonTable frame={frame} columns={current.columns} rows={current.rows} />
+    </Slide>
+  )
+}
+
+function QaOwnServerSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading
+        frame={frame}
+        kicker="Q&A"
+        heading={'自前の中継があれば、\nM365を通さなくていい？'}
+        lead="答え：どちらもあり。何を取るかで決まる"
+      />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '選ぶ構成', accent: true }]}
+        rows={[
+          { label: '届きやすさと社内の管理を取る', cells: ['Exchange Onlineを通す（B・E）'] },
+          { label: 'Microsoftの変更から切り離す', cells: ['配信サービスへ（D）'] },
+          { label: '自分で配達する（C）', cells: ['信用と25番の壁が高く、おすすめしない'] },
+        ]}
+      />
+    </Slide>
+  )
+}
+
+function SendGridSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading
+        frame={frame}
+        kicker="配信サービスの例：SendGrid"
+        heading="カード払いできないなら？"
+        lead="2026年12月1日時点の公式情報（料金は税抜）"
+      />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '公式の情報', accent: true }]}
+        rows={[
+          { label: '無料プラン', cells: ['2025年5月に廃止。今は60日間の無料トライアルだけ'] },
+          { label: '日本の代理店', cells: ['構造計画研究所。法人向けで、個人は使えない'] },
+          { label: '請求書払い', cells: ['法人かつProプラン以上。Essentialsはカードのみ'] },
+          { label: '請求書で最安', cells: ['Pro 100K 月14,000円（2027年1月から15,000円）'] },
+          { label: 'カード払いなら', cells: ['Essentials 50K 月3,000円から（2027年1月から3,300円）'] },
+        ]}
+      />
+    </Slide>
+  )
+}
+
+function OpinionSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading
+        frame={frame}
+        kicker="胡田の見解"
+        heading={'業務アプリの送信は、\n分けてしまっていい'}
+      />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '考え', accent: true }]}
+        rows={[
+          { label: 'なぜ', cells: ['Exchange Onlineは人がやり取りするメールの基盤。仕様変更のたびに機器側の対応が要る'] },
+          { label: '自分なら', cells: ['SendGridなどの配信サービスに分け、ドメイン認証をきちんと設定する'] },
+          { label: 'ただし', cells: ['社内の追跡やDLPに乗せたい通知は、Exchange Onlineを通す'] },
         ]}
       />
     </Slide>
@@ -665,13 +983,13 @@ function ChecklistSlide({ frame }: SlideRenderContext) {
           },
           {
             label: '2',
-            heading: '送信元ごとに持ち主と移行先を決める',
-            body: '判断フローの4つの質問で振り分ける',
+            heading: '送信元ごとに持ち主と構成パターンを決める',
+            body: '判断フローの4つの質問と、パターンA〜Eで振り分ける',
           },
           {
             label: '3',
-            heading: '止まったときの連絡先と手順の置き場を決める',
-            body: 'メッセージセンターとExchangeチームのブログを見張る',
+            heading: '自社ドメインのSPF・DKIM・DMARCを見直す',
+            body: '送り方を変えたら、送ってよいサーバーの一覧も変わる',
           },
         ]}
       />
@@ -682,9 +1000,9 @@ function ChecklistSlide({ frame }: SlideRenderContext) {
 function SourcesSlide({ frame }: SlideRenderContext) {
   return (
     <Slide>
-      <SlideHeading frame={frame} kicker="Sources" heading="出典" lead="2026年12月1日時点。最新の日付は自分のテナントのメッセージセンターで確認" />
+      <SlideHeading frame={frame} kicker="Sources" heading="出典" lead="2026年12月1日時点。最新はメッセージセンターで確認" />
       <Callout frame={frame} icon="📘" label="公式情報">
-        <ul className="smtp-sources">
+        <ul className="smtp-sources smtp-sources-long">
           {SOURCES.map((s) => (
             <li key={s.url}>
               <a href={s.url} target="_blank" rel="noreferrer">

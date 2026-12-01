@@ -206,3 +206,8 @@
 .remotion-slide.smtp-route-slide .sk-table {
   flex-shrink: 0;
 }
+
+.remotion-slide .smtp-sources-long li {
+  font-size: 17px;
+  line-height: 1.32;
+}
