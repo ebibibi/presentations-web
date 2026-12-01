@@ -32,6 +32,7 @@ export const slides: SlideModule['slides'] = [
   { id: 'route-direct-send', render: (props) => <RouteSlide {...props} route={4} /> },
   { id: 'direct-send-explained', render: (props) => <DirectSendSlide {...props} /> },
   { id: 'route-relay', render: (props) => <RouteSlide {...props} route={5} /> },
+  { id: 'relay-certificate', render: (props) => <RelayCertificateSlide {...props} /> },
   { id: 'route-third-party', render: (props) => <RouteSlide {...props} route={6} /> },
   { id: 'options-any', render: (props) => <OptionsAnySlide {...props} /> },
   { id: 'options-limited', render: (props) => <OptionsLimitedSlide {...props} /> },
@@ -162,7 +163,7 @@ function OpeningSlide({ frame }: SlideRenderContext) {
       frame={frame}
       kicker="2026年1月27日 Microsoft発表"
       heading={'複合機やアプリのメール\n年末に止まる？'}
-      lead="SMTP AUTHの基本認証が、12月末に既定で無効になる"
+      lead="12月末、SMTP AUTHの基本認証が無効へ"
     >
       <ComparisonTable
         frame={frame}
@@ -354,7 +355,7 @@ const ROUTE_BOXES: { id: BoxId; x: number; y: number; w: number; h: number; head
   { id: 'smtp', x: 330, y: 50, w: 290, h: 70, heading: 'smtp.office365.com', body: 'SMTP AUTH（587番）' },
   { id: 'graph', x: 330, y: 140, w: 290, h: 70, heading: 'graph.microsoft.com', body: 'Microsoft Graph（Web API）' },
   { id: 'hve', x: 330, y: 230, w: 290, h: 70, heading: 'smtp.hve.mx.microsoft', body: 'HVE（587番）' },
-  { id: 'mx', x: 330, y: 320, w: 290, h: 70, heading: '〈ドメイン〉.mail.protection…', body: 'MX＝外からメールを受ける入口（25番）' },
+  { id: 'mx', x: 330, y: 320, w: 290, h: 70, heading: 'MX（外からの受信口）', body: '*.mail.protection.outlook.com' },
   { id: 'ext', x: 330, y: 440, w: 290, h: 70, heading: '他社のSMTP中継', body: 'SendGrid・Amazon SESなど' },
   { id: 'exo', x: 680, y: 170, w: 180, h: 140, heading: 'Exchange Online', body: '自社のテナント' },
   { id: 'inner', x: 960, y: 90, w: 200, h: 100, heading: '社内の宛先', body: '自社のメールボックス' },
@@ -408,7 +409,7 @@ const ROUTES: {
   },
   {
     kicker: '送り方 2 Microsoft Graph',
-    heading: 'SMTPを使わずWeb APIで送る',
+    heading: 'Web APIで送る',
     boxes: ['src', 'graph', 'exo', 'inner', 'outer'],
     edges: ['src-graph', 'graph-exo', 'exo-inner', 'exo-outer'],
     blocked: [],
@@ -547,6 +548,38 @@ function DirectSendSlide({ frame }: SlideRenderContext) {
   )
 }
 
+function RelayCertificateSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading
+        frame={frame}
+        kicker="コネクタ経由のリレー ─ 証明書の場合"
+        heading="証明書はメールに付けない"
+        lead="つなぐときの挨拶（TLS）で見せる身分証"
+      />
+      <DiagramFrame frame={frame} caption="証明書で身元を示す流れ">
+        <FlowDiagram
+          frame={frame}
+          items={[
+            { heading: '自社の送信サーバー', body: '証明書を持つ' },
+            { heading: 'TLSで接続', body: 'ここで証明書を提示', accent: true },
+            { heading: 'Exchange Online', body: '名前で自社と判断' },
+          ]}
+        />
+      </DiagramFrame>
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: 'ポイント', accent: true }]}
+        rows={[
+          { label: '必要な証明書', cells: ['公的な認証局が発行し、名前に自社ドメインが入ったもの'] },
+          { label: '送る側の条件', cells: ['接続時に証明書を見せる機能が要る（自前の中継サーバーなど）'] },
+          { label: 'SaaSの場合', cells: ['自社の証明書は見せられないことが多い。固定IPか自前の中継サーバーを挟む'] },
+        ]}
+      />
+    </Slide>
+  )
+}
+
 function OptionsAnySlide({ frame }: SlideRenderContext) {
   return (
     <Slide>
@@ -610,7 +643,7 @@ function ViewerCaseSlide({ frame }: SlideRenderContext) {
       <SlideHeading frame={frame} kicker="リクエストのケース" heading="SaaS・社外宛てなら Q4" />
       <DecisionFlow frame={frame} active={3} steps={DECISION_STEPS} />
       <Callout frame={frame} tone="warn" icon="☁️" label="受信コネクタでのリレーは、SaaSからは対象外">
-        <p>Microsoftのガイドに「他社がホストするサービスからは送れない」と明記。</p>
+        <p>Microsoftのガイドに「他社がホストするサービスからは不可」と明記。</p>
       </Callout>
     </Slide>
   )
