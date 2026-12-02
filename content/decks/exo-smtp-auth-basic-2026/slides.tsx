@@ -375,7 +375,7 @@ function SettingsSlide({ frame }: SlideRenderContext) {
         { kind: 'prompt', body: 'Get-TransportConfig | fl SmtpClientAuthenticationDisabled' },
         { kind: 'comment', body: '② メールボックス単位：組織の設定より優先' },
         { kind: 'prompt', body: 'Get-CASMailbox -ResultSize Unlimited | ? SmtpClientAuthenticationDisabled -eq $false' },
-        { kind: 'comment', body: '③ 基本認証だけを止める層' },
+        { kind: 'comment', body: '�� 基本認証だけを止める層' },
         { kind: 'prompt', body: 'Get-AuthenticationPolicy | fl Name,AllowBasicAuthSmtp' },
       ]}
     >
