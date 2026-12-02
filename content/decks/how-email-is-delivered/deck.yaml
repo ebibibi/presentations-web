@@ -1,0 +1,137 @@
+slug: how-email-is-delivered
+title: メールはどうやって届くのか｜送信ボタンから受信トレイまでの5段階と、Microsoft 365から送る6つの道（SMTP・MX・SPF・DKIM・DMARC）
+summary: 送信ボタンを押したあと、メールは「預ける・調べる・配達・確かめる・読む」の5段階を通って相手に届きます。SMTPの会話、封筒と便せんの2つの差出人、ポート番号の意味、SPF・DKIM・DMARCによる信用のしくみを基礎から図で追い、そのうえでMicrosoft 365から複合機や業務アプリがメールを送る6つの道（SMTP AUTH・Graph・HVE・Direct Send・コネクタ経由のリレー・他社のSMTP中継）と、自前のSMTPサーバーや配信サービスを組み合わせた5つの構成パターンを整理しました。
+status: draft
+visibility: public
+canvas: standard
+createdAt: "2026-12-02"
+updatedAt: "2026-12-02"
+tags:
+  - microsoft-365
+  - exchange-online
+  - email
+slides:
+  - id: opening
+    title: 送信ボタンのあと、メールはどこを通る？
+    durationInFrames: 300
+    notes: 毎日メールを送っているのに、送信ボタンを押したあと何が起きているかを説明できる人は意外と少ない。答えを先に言うと、メールは5つの段階を通って届く。まず自分の送信サーバーに預ける。次に宛先の受信サーバーがどこにあるかをDNSで調べる。そして送信サーバーが相手の受信サーバーに配達する。受け取った側は本物の送り主かどうかを確かめる。最後に相手がメールソフトで受信トレイを開いて読む。今日はこの5段階を図で1つずつ追い、そのうえでMicrosoft 365から機器やアプリがメールを送る道と、構成のパターンまで整理する。Exchange OnlineのSMTP AUTHの変更を理解するための土台にもなる。
+  - id: journey-map
+    title: 1通のメールの旅
+    durationInFrames: 240
+    notes: まず全体の図。左があなた、つまりメールソフトや複合機などの送る側。その右が自分の側の送信サーバー。会社ならExchange OnlineやGmail、プロバイダのサーバー。上にあるのがDNSで、インターネットの住所録のようなもの。右側が相手の側の受信サーバーと、その下のチェック、そして一番右が相手のメールソフト。大事なのは、送信サーバーと受信サーバーは別物で、たいてい別の会社が運用しているということ。この図は動かさずに、1段ずつ光らせていく。
+  - id: journey-submit
+    title: ① 預ける
+    durationInFrames: 240
+    notes: 最初の段階は預ける。メールソフトや機器が、自分の送信サーバーにメールを渡す。昔ながらの方法はSMTPというプロトコルで587番ポートにつなぎ、IDとパスワードなどでログインしてから渡すやり方。これをSMTP認証、SMTP AUTHと呼ぶ。複合機のスキャンtoメールや業務アプリの通知はたいていこれ。ただし、OutlookやGmailのアプリは、SMTPではなくHTTPSを使った独自の方式でサーバーとやり取りしていることが多い。どちらにしても、ここでやっているのは「自分の側のサーバーに預ける」こと。まだ相手には届いていない。
+  - id: journey-lookup
+    title: ② 調べる
+    durationInFrames: 240
+    notes: 預かった送信サーバーは、次に宛先の受信サーバーを探す。使うのはDNSのMXレコード。宛先アドレスの@より後ろ、ドメインの部分について「このドメインのメールはどのサーバーが受け取るのか」を問い合わせる。たとえば宛先がMicrosoft 365を使っている会社なら、example-co-jp.mail.protection.outlook.comのような名前が返ってくる。つまりMXを見れば、相手がどこのメールサービスを使っているかも分かる。
+  - id: journey-relay
+    title: ③ 配達
+    durationInFrames: 240
+    notes: MXが分かったら、送信サーバーが相手の受信サーバーの25番ポートにつないで、SMTPでメールを渡す。ここはサーバー同士の受け渡しなので、ログインはしない。インターネット中のどのサーバーからでも受け付けるのがメールの基本の作り。だからこそ、なりすましや迷惑メールを見分ける仕組みが後で必要になる。暗号化は、相手が対応していればSTARTTLSで途中から暗号化に切り替える。
+  - id: journey-check
+    title: ④ 確かめる
+    durationInFrames: 240
+    notes: 受け取った受信サーバーは、このメールが本物の送り主から来たかを調べる。送ってきたサーバーが、送り主のドメインに許可されたサーバーか。メールに付いた電子署名が正しいか。送り主のドメインが、失敗したメールをどう扱ってほしいと宣言しているか。これがSPF、DKIM、DMARCで、このあと詳しく話す。結果によって、受信トレイに入るか、迷惑メールフォルダーに入るか、受け取り自体を拒否されるかが決まる。
+  - id: journey-read
+    title: ⑤ 読む
+    durationInFrames: 240
+    notes: 最後に相手が自分のメールソフトで受信トレイを開く。ここで使うのはSMTPではない。IMAPならメールをサーバーに残したまま見る。POPならメールを端末に持ってくる。OutlookでExchange Onlineを見るときや、Gmailをブラウザで見るときはHTTPSを使う。送る仕組みと読む仕組みは別物だということを覚えておくと、トラブルのときに切り分けやすい。
+  - id: smtp-dialogue
+    title: SMTPは「会話」でできている
+    durationInFrames: 270
+    notes: 配達の中身を覗いてみる。SMTPは文字の会話でできている。受信サーバーが220で挨拶し、送信サーバーがEHLOで名乗る。MAIL FROMで送り主、RCPT TOで宛先を伝え、DATAのあとにメールの中身を送り、最後にピリオドだけの行で終わる。受信サーバーは数字で返事をする。2から始まる数字は成功、4から始まるのは「今は無理だからあとでもう一度」、5から始まるのは「お断り」。エラーメールで550といった数字を見たことがあると思うが、それはこの返事の番号。
+  - id: envelope
+    title: 差出人は2か所に書いてある
+    durationInFrames: 300
+    notes: ここが一番大事なポイントかもしれない。メールの差出人は2か所に書かれている。1つはSMTPの会話のMAIL FROM、これは封筒の差出人のようなもので、サーバーだけが見る。配達できなかったときのエラーの返送先にも使われる。もう1つはメールの中身のFrom:ヘッダー、これは便せんに書かれた差出人で、受け取った人のメールソフトに表示されるのはこちら。この2つは別々に書けてしまう。だから他人のアドレスを名乗ったなりすましメールが作れる。SPFは封筒側のドメインを確認し、DMARCは便せんのFrom:のドメインとSPFやDKIMの結果を照らし合わせる。
+  - id: ports
+    title: ポート番号で仕事が分かる
+    durationInFrames: 240
+    notes: ポート番号を整理しておく。25番はサーバー同士の配達。587番はログインして預ける提出用。465番も提出用で、最初から暗号化してつなぐ方式。993番と995番は、それぞれIMAPとPOPで読むための暗号化された接続。25番と587番で使うSTARTTLSは、最初は平文でつないで、「ここから暗号化しよう」と合図してから切り替える方式。設定画面でポート番号を見れば、その機器が何をしようとしているかがだいたい分かる。
+  - id: sender-trust
+    title: 届くかどうかは「信用」で決まる
+    durationInFrames: 270
+    notes: さっきの④確かめるの中身。今のメールで一番難しいのは送ることではなく、迷惑メールにされずに届けること。そのための仕組みが3つある。SPFは、このドメインで送ってよいサーバーの一覧をDNSに載せるもの。DKIMは、メールに電子署名を付けて、途中で書き換えられていないことを示すもの。DMARCは、SPFやDKIMに失敗したメールを相手にどう扱ってほしいかを宣言するもの。さらに送信元IPアドレスの評判がある。新しく立てたサーバーやクラウドのIPアドレスには信用が無いので、迷惑メール扱いされやすい。しかもクラウドでは外向きの25番ポートが塞がれていることが多い。Azureは一部の契約を除いて既定でブロック、AWSも既定で制限があって解除の申請が要る。
+  - id: route-map
+    title: Microsoft 365から送る道
+    durationInFrames: 240
+    notes: ここからはMicrosoft 365を使っている会社の話。複合機や業務アプリがメールを送る経路を図で整理する。左が送る側の機器やアプリ。真ん中の枠がMicrosoft 365で、入口が4つある。SMTP AUTHの入口、Graphの入口、HVEの入口、そしてMX、つまり外からメールを受ける入口。一番下はMicrosoft 365を通らない他社の中継サービス。右が宛先で、社内と社外。この図は動かさずに、1本ずつ道を光らせていく。
+  - id: route-smtp-auth
+    title: 送り方1 SMTP AUTH
+    durationInFrames: 240
+    notes: 1本目がSMTP AUTH。さっきの①預けるそのもの。smtp.office365.comの587番ポートに、メールボックスのIDとパスワードでログインして送る。社内にも社外にも送れるので一番よく使われてきた。2026年12月末に既存テナントで既定で無効になるのは、このIDとパスワードの部分だけで、OAuthでログインすれば引き続き使える。この変更は別の動画で詳しく扱っている。
+  - id: route-graph
+    title: 送り方2 Microsoft Graph
+    durationInFrames: 240
+    notes: 2本目はMicrosoft Graph。SMTPではなく、Web APIで「このメールを送って」と頼む。認証はEntra IDに登録したアプリのトークン、つまりOAuth。社内にも社外にも送れる。自分で作ったアプリやスクリプトならこれが一番素直。ただし複合機のようにSMTPしか話せない機器では使えない。
+  - id: route-hve
+    title: 送り方3 HVE
+    durationInFrames: 240
+    notes: 3本目はHVE、High Volume Email。よく勘違いされるが、これはAzureのサービスではなくExchange Onlineの機能。課金だけがAzureのサブスクリプション経由になる。専用の入口smtp.hve.mx.microsoftの587番に送る。IDとパスワードでの送信が2028年9月まで使えるのが大きな特徴。ただし宛先は社内だけ。社外には出られないので、図でも社外への線にバツを付けた。費用は100万受信者あたり42ドルなので、社内通知ならほぼ気にならない。
+  - id: route-direct-send
+    title: 送り方4 Direct Send
+    durationInFrames: 270
+    notes: 4本目はDirect Send。知らない人も多いと思う。これは認証をしない送り方。インターネットから自社にメールが届くときの入口、MXに、25番ポートで直接送る。差出人は自社のアドレスを名乗る。つまり外から届くメールのふりをして、自社のメールボックスに配達してもらう。認証が無いので、宛先は社内だけ。社外には出られない。昔から複合機のスキャンtoメールなどで使われてきたが、同じやり方で自社のアドレスになりすましたメールも送れてしまう。
+  - id: direct-send-explained
+    title: Direct SendとReject Direct Send
+    durationInFrames: 300
+    notes: 整理すると、Direct Sendは送り方の名前で、Reject Direct SendはそれをExchange Online側で拒否する組織の設定。Exchange Online PowerShellでSet-OrganizationConfig -RejectDirectSend $trueとすると有効になる。2026年11月16日にGAになった。既存のテナントは既定でオフで、自分で有効にする。新しく作るテナントは最初からオンになる予定。有効にすると、認証なしで自社のアドレスを名乗って届いたメールは550 5.7.68で拒否される。ただし受信コネクタを通ったメールは対象外。つまりDirect Sendに頼っている複合機は、この設定を入れた瞬間に止まる。Microsoft自身も、ほとんどの組織にDirect Sendは不要だと書いている。
+  - id: route-relay
+    title: 送り方5 コネクタ経由のリレー
+    durationInFrames: 270
+    notes: 5本目がコネクタ経由のリレー。複合機の送信でよく使われる方法。通る入口はDirect Sendと同じMX。違うのは身元の証明。Exchange Onlineに受信コネクタを作って、自社の固定のグローバルIPアドレスか、自社ドメインの証明書を登録しておく。そこから来たメールは自社の機器からのものとして扱われるので、社外にも送れるし、Reject Direct Sendの影響も受けない。ただし条件がある。IPが他の組織と共有されていないこと。Microsoftのガイドは、Azureのような他社がホストするサービスからのリレーはできないと明記している。クラウドのSaaSは、たいてい他の会社と同じIPから送っているので、ここが引っかかる。
+  - id: relay-certificate
+    title: 証明書はメールに付けない
+    durationInFrames: 270
+    notes: 「証明書で身元を示す」と聞くと、証明書をメールと一緒に送るのかと思うかもしれないが、そうではない。証明書はメールに添付するものではなく、送る側のサーバーがExchange Onlineにつなぐとき、暗号化の通信を始める挨拶、TLSのやり取りの中で見せる身分証のようなもの。だから証明書方式はTLSが前提。STARTTLSで暗号化に切り替える途中で証明書を見せるので、平文でつないできた場合は自社のサーバーと判定されない。コネクタにはRequireTlsと、自社ドメインを指定するTlsSenderCertificateNameを設定する。Exchange Onlineはその証明書に書かれた名前、つまり自社のドメイン名を見て、これは自社のサーバーだと判断する。Microsoftのドキュメントでは、証明書の名前（SubjectかSAN）に、Microsoft 365に登録した自社ドメインが入っている必要があると書かれている。証明書は公的な認証局が発行したもの。そして送る側に、接続のときに証明書を見せる機能が必要。自前の中継サーバーなら設定できるが、多くのSaaSは自社の証明書を見せることができない。だから現実的には、固定IPで識別するか、自前の中継サーバーを間に挟む形になる。
+  - id: route-third-party
+    title: 送り方6 他社のSMTP中継
+    durationInFrames: 240
+    notes: 6本目は他社のSMTP中継サービス。SendGridやAmazon SESなど。これはMicrosoft 365を通らない。中継サービスのIDとパスワード、あるいはAPIキーで送るので、Microsoftの基本認証廃止とは関係が無い。社外にも送れる。そのかわり、自社のドメインのSPFとDKIMに中継サービスを登録しないと、受け取った側で迷惑メール扱いになる。
+  - id: pattern-map
+    title: 送る道は5パターン
+    durationInFrames: 240
+    notes: ここまでMicrosoft 365の入口を見てきたが、視野を広げる。機器やアプリから相手まで、メールの通り道は大きく5パターンある。図は動かさずに、AからEを1本ずつ光らせる。自前のSMTPサーバー、Exchange Online、SendGridのような配信サービスを、どう組み合わせるかの違い。
+  - id: pattern-a
+    title: パターンA Exchange Onlineに直接
+    durationInFrames: 210
+    notes: Aは一番シンプル。アプリがOAuthかSMTP AUTHで直接Exchange Onlineに送る。届きやすさも社内の管理も申し分ない。ただし今回のように、Microsoftが仕様を変えるとその影響をそのまま受ける。
+  - id: pattern-b
+    title: パターンB 社内の中継で翻訳する
+    durationInFrames: 240
+    notes: Bは、古い機器と Exchange Online の間に、自前の中継サーバー、例えばPostfixを置く形。古い機器はこれまでどおり中継サーバーに送る。中継サーバーがTLSと証明書、あるいは固定IPで身元を示して、Exchange Onlineに渡す。中継サーバーは配達係ではなく翻訳係。スマートホストと呼ばれる昔からある構成。古い機器を救えるが、中継サーバーの運用が増える。
+  - id: pattern-c
+    title: パターンC 自分で配達する
+    durationInFrames: 240
+    notes: Cは、自前のSMTPサーバーが相手のMXに直接届ける形。Postfixを立てたら、もう自分で配達すればいいのでは、という発想。できるが難しい。自前のIPアドレスには信用が無いので迷惑メール扱いされやすく、SPFやDKIM、逆引きの設定も全部自分でやる必要がある。クラウドでは25番の出口が塞がれていることも多い。
+  - id: pattern-d
+    title: パターンD 配信サービスに任せる
+    durationInFrames: 240
+    notes: Dは、アプリが SendGrid のような配信サービスに、587番やAPIで送る形。Microsoft 365は通らないので、Microsoftの仕様変更の影響を受けない。配信サービスは送ることが本業なので、届きやすさも高い。その代わり、Exchange Onlineのメッセージ追跡やDLPには乗らない。SPFとDKIMに配信サービスを追加する必要もある。
+  - id: pattern-e
+    title: パターンE Exchange Onlineの先で中継
+    durationInFrames: 240
+    notes: Eは、いったんExchange Onlineに入れたうえで、送信コネクタで外部の中継サービスを通して外へ出す形。社内の追跡やDLPに乗せたまま、出口を選べる。Microsoftのドキュメントにも、外部のクラウドサービスを経由させる構成が載っている。ただし送信コネクタにはIDやパスワードを渡す設定が無いので、中継先が固定IPなどで受け付けてくれるかは、サービスごとに確認が必要。
+  - id: pattern-compare-1
+    title: パターンの比較 届きやすさと準備
+    durationInFrames: 270
+    notes: 比べてみる。まず届きやすさと準備。AとBはMicrosoftの信用に乗れて、SPFやDKIMは設定済みのものが使える。Cは自前のIPの信用次第で、SPF、DKIM、逆引きを全部自分で整える必要があり、外向きの25番も必須。DとEは、配信サービスや中継先の信用に乗る形で、SPFとDKIMにそのサービスを追加する。
+  - id: pattern-compare-2
+    title: パターンの比較 管理と変化への強さ
+    durationInFrames: 270
+    notes: 次に管理と、変化への強さ。Exchange Onlineを通るA、B、Eは、メッセージ追跡やDLPに乗る。その代わり、Microsoftの仕様変更の影響を受ける。Aはそのまま受け、BとEはコネクタの仕様に依存する。CとDは管理に乗らないが、Microsoftの変更の影響は受けない。どれが正解というより、何を優先するかで選ぶ。
+  - id: qa-own-server
+    title: 中継サーバーを立てるならExchange Onlineは要らない？
+    durationInFrames: 240
+    notes: よく出る疑問。中継サーバーを立てるなら、もうExchange Onlineを通さなくていいのでは。答えは、どちらもあり。届きやすさと社内の管理を取るなら、Exchange Onlineを通すBかE。Microsoftの変更から切り離したいなら、配信サービスに送るD。自分で配達するCは、信用と25番の壁が高いのでおすすめしない。
+  - id: summary
+    title: 覚えておく3つ
+    durationInFrames: 240
+    notes: まとめ。1つ目、メールを送るのは「預ける」と「配達」の2段で、587番でログインして預け、25番でサーバー同士が届ける。2つ目、宛先はDNSのMXで決まり、MXを見れば相手のメールがどこにあるかが分かる。3つ目、今のメールは届くかどうかが信用で決まる。送り方を変えたら、SPF、DKIM、DMARCもあわせて直す。Exchange OnlineのSMTP AUTHが既定で無効になる話は、別の動画で詳しく扱っているので、あわせて見てほしい。
+  - id: sources
+    title: 出典
+    durationInFrames: 180
+    notes: 出典は、メールの標準規格であるRFCと、MicrosoftとAWSの公式情報。日付は12月2日時点。

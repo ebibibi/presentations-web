@@ -1,0 +1,103 @@
+/* Sending-route map: fixed layout, one route lit per slide. */
+.mail-route {
+  display: block;
+  margin: 6px 0 14px;
+  width: 100%;
+}
+
+.mail-route-m365 {
+  fill: none;
+  stroke: var(--line, rgba(23, 32, 27, 0.2));
+  stroke-dasharray: 8 8;
+  stroke-width: 2;
+}
+
+.mail-route-m365-label {
+  fill: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mail-route-box rect {
+  fill: var(--sk-card-bg, var(--surface, #fffdf6));
+  stroke: var(--line, rgba(23, 32, 27, 0.2));
+  stroke-width: 2;
+}
+
+.mail-route-box text {
+  fill: currentColor;
+}
+
+.mail-route-heading {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.mail-route-body {
+  fill: var(--muted, rgba(23, 32, 27, 0.66)) !important;
+  font-size: 16px;
+}
+
+.mail-route-box.is-off {
+  opacity: 0.22;
+}
+
+.mail-route-box.is-on rect {
+  stroke: var(--teal, #14756f);
+  stroke-width: 3;
+}
+
+.mail-route-edge {
+  fill: none;
+  stroke: var(--line, rgba(23, 32, 27, 0.25));
+  stroke-width: 3;
+}
+
+.mail-route-edge.is-off {
+  opacity: 0.15;
+}
+
+.mail-route-edge.is-on {
+  stroke: var(--teal, #14756f);
+  stroke-width: 6;
+}
+
+.mail-route-edge.is-blocked {
+  opacity: 0.5;
+  stroke-dasharray: 6 8;
+}
+
+.mail-route-block {
+  fill: var(--coral, #d4553b);
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.mail-route-label {
+  fill: var(--teal, #14756f);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* The route map gives way to the table: the table must never be squeezed. */
+.remotion-slide.mail-route-slide .mail-route {
+  flex: 0 1 auto;
+  max-height: 430px;
+  min-height: 0;
+}
+
+.remotion-slide.mail-route-slide .sk-table {
+  flex-shrink: 0;
+}
+
+
+.mail-route-side {
+  fill: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.remotion-slide .mail-sources li {
+  font-size: 22px;
+  line-height: 1.36;
+}
