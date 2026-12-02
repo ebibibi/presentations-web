@@ -203,7 +203,7 @@ function OpeningSlide({ frame }: SlideRenderContext) {
     <HookSlide
       frame={frame}
       kicker="2026年12月末 Exchange Online の SMTP AUTH"
-      heading={'年明けの朝、\nメールが出ていない'}
+      heading={'メールが送信できなくなる!?'}
       lead="複合機も、業務アプリも、Webフォームも"
     >
       <ComparisonTable
@@ -226,7 +226,7 @@ function RequestSlide({ frame }: SlideRenderContext) {
       <SlideHeading
         frame={frame}
         kicker="視聴者からのリクエスト"
-        heading={'使っているサービスが\nOAuthに対応していない'}
+        heading={'使っているサービスが\nOAuthに対応して��ない'}
       />
       <Timeline
         frame={frame}
