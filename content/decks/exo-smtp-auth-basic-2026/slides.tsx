@@ -331,7 +331,7 @@ function UnknownsSlide({ frame }: SlideRenderContext) {
         columns={[{ label: '状況' }]}
         rows={[
           { label: '具体的な日付', cells: ['未発表'] },
-          { label: '切り替わる設定・再有効化の手順', cells: ['未発表（「近く共有する」）'] },
+          { label: '切り替わる設定��再有効化の手順', cells: ['未発表（「近く共有する」）'] },
           { label: '事前に止める（opt-out）', cells: ['今のところ予定なし'] },
           { label: '拒否されたときのエラー', cells: ['未確認（旧計画では 550 5.7.30）'] },
         ]}
@@ -352,7 +352,7 @@ function FindImpactSlide({ frame }: SlideRenderContext) {
         columns={[{ label: '見る場所' }, { label: '見るところ', accent: true }]}
         rows={[
           { label: 'Exchange管理センター', cells: ['レポート ＞ メールフロー ＞ SMTP AUTH clients', 'TlsAuthLogin＝基本認証、XOAUTH2＝OAuth'] },
-          { label: 'Entra サインインログ', cells: ['ク��イアントアプリで絞り込む', 'Authenticated SMTP（非対話も見る）'] },
+          { label: 'Entra サインインログ', cells: ['����イアントアプリで絞り込む', 'Authenticated SMTP（非対話も見る）'] },
           { label: 'PowerShell', cells: ['SMTP AUTHが有効なメールボックス', '次のスライドのコマンド'] },
         ]}
       />
@@ -1001,7 +1001,7 @@ function SourcesSlide({ frame }: SlideRenderContext) {
   return (
     <Slide>
       <SlideHeading frame={frame} kicker="Sources" heading="出典" lead="2026年12月1日時点。最新はメッセージセンターで確認" />
-      <Callout frame={frame} icon="📘" label="公式情報">
+      <Callout frame={frame} icon="📘" label="公���情報">
         <ul className="smtp-sources smtp-sources-long">
           {SOURCES.map((s) => (
             <li key={s.url}>
