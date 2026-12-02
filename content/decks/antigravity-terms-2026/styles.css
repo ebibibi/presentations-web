@@ -1,0 +1,153 @@
+.agy-opening {
+  display: contents;
+}
+
+/* Opening: the three-line hook needs a little less than the kit's 124px. */
+.agy-opening .sk-hook h1 {
+  font-size: 104px;
+}
+
+.agy-opening .sk-hook-slide .sk-hook-answer {
+  font-size: 44px;
+}
+
+.remotion-slide .agy-url {
+  font-size: 22px;
+  margin-top: 8px;
+}
+
+/* Clause slides: the English original, then a short Japanese gloss. */
+.agy-clause {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.agy-clause-original {
+  border-left: 6px solid var(--mustard, #c99a2e);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 27px;
+  line-height: 1.5;
+  margin: 0;
+  padding-left: 24px;
+}
+
+.remotion-slide .agy-clause p {
+  font-size: 27px;
+  line-height: 1.5;
+}
+
+/* Call-flow map: fixed layout, one route lit per slide. */
+.agy-flow {
+  /* Deck-local: the current theme draws teal and coral in the same hue. */
+  --agy-ok: #3fae7a;
+  --agy-ng: #e0483a;
+  display: block;
+  margin: 6px 0 14px;
+  width: 100%;
+}
+
+.remotion-slide.agy-flow-slide .agy-flow {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.remotion-slide.agy-flow-slide .sk-table {
+  flex-shrink: 0;
+}
+
+.agy-flow-runtime {
+  fill: none;
+  stroke: var(--line, rgba(23, 32, 27, 0.25));
+  stroke-dasharray: 8 8;
+  stroke-width: 2;
+}
+
+.agy-flow-runtime-label {
+  fill: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.agy-flow-box rect {
+  fill: var(--sk-card-bg, var(--surface, #fffdf6));
+  stroke: var(--line, rgba(23, 32, 27, 0.2));
+  stroke-width: 2;
+}
+
+.agy-flow-box text {
+  fill: currentColor;
+}
+
+.agy-flow-heading {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.agy-flow-body {
+  fill: var(--muted, rgba(23, 32, 27, 0.66)) !important;
+  font-size: 17px;
+}
+
+.agy-flow-box.is-off {
+  opacity: 0.22;
+}
+
+.agy-flow-box.is-on rect {
+  stroke: var(--agy-ok);
+  stroke-width: 4;
+}
+
+.agy-flow-box.is-ng rect {
+  stroke: var(--agy-ng);
+  stroke-width: 4;
+}
+
+.agy-flow-edge {
+  fill: none;
+  stroke: var(--line, rgba(23, 32, 27, 0.3));
+  stroke-width: 3;
+}
+
+.agy-flow-edge.is-hidden {
+  opacity: 0;
+}
+
+.agy-flow-edge.is-on {
+  stroke: var(--agy-ok);
+  stroke-width: 6;
+}
+
+.agy-flow-edge.is-ng {
+  stroke: var(--agy-ng);
+  stroke-dasharray: 12 8;
+  stroke-width: 6;
+}
+
+.agy-flow-verdict {
+  font-size: 44px;
+  font-weight: 800;
+}
+
+.agy-flow-verdict.is-ok {
+  fill: var(--agy-ok);
+}
+
+.agy-flow-verdict.is-ng {
+  fill: var(--agy-ng);
+}
+
+.remotion-slide .agy-list {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.remotion-slide .agy-list li {
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+.remotion-slide .agy-sources li {
+  font-size: 21px;
+}

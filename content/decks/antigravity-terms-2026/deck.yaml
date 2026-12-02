@@ -1,0 +1,132 @@
+slug: antigravity-terms-2026
+title: Claude CodeからGeminiを呼んでもBANされなくなった｜Antigravity規約改定で「agy -p」が明文で解禁（まだ禁止の3つも）
+summary: 2026年12月1日、Google Antigravityの利用規約が改定され、Claude CodeやCodex CLIなど他社のエージェントから、改変していないAntigravityをツールやサブエージェントとして呼ぶこと、CLIのヘッドレスモード（agy -p）で使うことが明文で許可されました。違反時に止まるのはAntigravityだけで、Googleアカウント全体には影響しないとも明記。一方で、OAuthトークンの抜き出し、素のモデルプロキシ化、利用枠の共有・転売は禁止のままです。新旧の条文を並べて、OKな呼び方とNGな呼び方を図で整理します。
+status: draft
+visibility: public
+canvas: standard
+createdAt: "2026-12-02"
+updatedAt: "2026-12-02"
+tags:
+  - claude-code
+  - codex
+  - ai-agent
+  - agents
+  - ai
+  - google
+slides:
+  - id: opening
+    title: Claude CodeからGeminiを呼んでも、もうBANされない
+    durationInFrames: 300
+    notes: |-
+      最初に言い切る。12月1日、Google Antigravityの利用規約が変わった。
+      Claude CodeやCodex CLIから、Antigravityを「ツール」や「サブエージェント」として呼ぶこと、CLIのヘッドレスモード、つまり agy -p で使うことが、規約に明文で「許可」と書かれた。
+      しかも、違反したときに止まるのはAntigravityだけ。Googleアカウント全体には影響しない、とまで書いてある。
+      ただし何でもOKではない。まだ禁止のことが3つある。今日はそこまで話す。
+  - id: source
+    title: きっかけはXのポスト
+    durationInFrames: 240
+    notes: |-
+      元ネタは、かぶまるさんの12月1日夜のポスト。5万表示を超えて、ブックマークが400件以上。みんな気にしていた話。
+      ポストの主張は「他社のAIエージェントからの呼び出しが正式に許可」「Googleアカウント全体には影響しない」。
+      私は規約の原文と、改定前の保存版を並べて確かめた。結論、ポストの主張は一次情報で裏が取れた。ただ一か所だけ、誤解されやすい言い回しがあるので後で補正する。
+  - id: confession
+    title: 正直に言うと、私はもう使っていた
+    durationInFrames: 270
+    notes: |-
+      告白。私はもう、Claude Codeから agy、Antigravity CLIを呼んで使っていた。
+      Web検索、長い文章の要約、別の視点での意見出し。これを agy -p に投げて、結果だけClaude Codeが受け取る。
+      でも改定前の規約を読むと、正直グレーだった。第三者のツールからサービスにアクセスするのは違反、と書いてあったから。
+      今回の改定で、この使い方は明文で白になった。
+  - id: timeline
+    title: 何が起きたか
+    durationInFrames: 300
+    notes: |-
+      時系列。改定前の規約は、第三者のソフトやツールからサービスにアクセスするのは規約違反、と書いていた。例として OpenClaw で Antigravity のOAuthを使う、と名指し。
+      しかも停止の対象は Antigravity と Gemini CLI のアカウント。
+      Web上の保存版（Wayback Machine）で見ると、11月29日の版まではこの文面。12月1日の版から新しい文面に変わっていた。
+      その夜、かぶまるさんのポストで一気に広まった。
+  - id: old-clause
+    title: 改定前の条文
+    durationInFrames: 270
+    notes: |-
+      旧条文を読む。「サービスにアクセスするのに第三者のソフト、ツール、サービスを使うことは、この契約の違反です（例：OpenClawでAntigravityのOAuthを使う）」
+      「AntigravityやGemini CLIのアカウントの停止・解約の理由になりえます」
+      ポイントは2つ。第三者ツールからのアクセスを一律に違反と書いていたこと。停止がAntigravityだけでなくGemini CLIまで及びうると書いていたこと。
+  - id: new-clause
+    title: 改定後の条文（許可の部分）
+    durationInFrames: 300
+    notes: |-
+      新条文の後半を読む。「改変していないAntigravityのハーネスを、サポートされたインターフェース経由で動かすことは許可」。
+      例として4つ挙がっている。第三者のUIで包む（agent client protocol経由など）。別のハーネスからツールやサブエージェントとして呼ぶ。Antigravity CLIをヘッドレスモードで使う。カスタムエージェント、MCPサーバー、スキル、ルール、フック、プラグインなどで設定する。
+      Claude Codeから agy -p を呼ぶのは、2つめと3つめにそのまま当たる。
+  - id: compare
+    title: 新旧で何が変わったか
+    durationInFrames: 300
+    notes: |-
+      表で比べる。他社ツールから使うこと：旧は一律違反、新は「改変しないハーネスを正規の入口から」ならOK。
+      ヘッドレスCLI：旧は書いていない、新は明記してOK。
+      違反したとき：旧はAntigravityとGemini CLIのアカウント停止・解約。新はAntigravityへのアクセス停止で、再開を求める不服申し立ての道がある。
+      Googleアカウント：旧は書いていない、新は「影響しない」と明記。
+  - id: flow-map
+    title: 呼び出しの流れ（全体）
+    durationInFrames: 240
+    notes: |-
+      ここから図で追う。左があなたのハーネス、Claude CodeやCodex CLI。真ん中の点線がAntigravityの公式ランタイム。中に agy -p と、Antigravityのハーネス本体と、サービスがくれるOAuthトークンがある。右がGeminiのモデル。
+      この配置は固定のまま、1枚ずつ線を光らせていく。
+  - id: flow-ok-1
+    title: OK ① 仕事を丸ごと agy -p に渡す
+    durationInFrames: 240
+    notes: |-
+      Claude Codeが、agy -p に「これを調べて」と仕事を丸ごと渡す。ここで渡しているのはお願いの文章だけ。トークンは渡していない。
+  - id: flow-ok-2
+    title: OK ② Antigravityが自分で動く
+    durationInFrames: 240
+    notes: |-
+      agy -p の中では、改変していないAntigravityのハーネスが自分で考えて、検索したりツールを使ったりしながらGeminiを呼ぶ。
+      資格情報は公式ランタイムの中から出ない。
+  - id: flow-ok-3
+    title: OK ③ 結果だけが返ってくる
+    durationInFrames: 240
+    notes: |-
+      終わったら結果だけがClaude Codeに返ってくる。これが「別のハーネスからツールやサブエージェントとして呼ぶ」「CLIのヘッドレスモード」。新規約で明文の許可。
+  - id: flow-ng-token
+    title: NG (a) OAuthトークンを抜き出して使う
+    durationInFrames: 270
+    notes: |-
+      ここからNG。1つめ。Antigravityがくれる資格情報、たとえばOAuthトークンを抜き出して、他社のツールの中で直接使う。公式ランタイムの外に出したらアウト。
+      旧規約で名指しされていた OpenClaw の例は、これに近い使い方。
+  - id: flow-ng-proxy
+    title: NG (b) 素のモデルプロキシにする
+    durationInFrames: 270
+    notes: |-
+      2つめ。ランタイムを改変・回避したり、Antigravityのハーネスを「素のモデルプロキシ」として使う。
+      つまり、自分のエージェントのループは外で回して、Antigravityは中継に使い、Geminiの推論だけを吸い出す。agyを安いGemini APIの代わりにする使い方はNG。
+  - id: flow-ng-share
+    title: NG (c) 利用枠を共有・転売する
+    durationInFrames: 270
+    notes: |-
+      3つめ。個人の利用枠を、複数の人で共有する、まとめてプールする、転売する。自分のハーネスから自分の枠を使うのはOK。他の人に使わせるのはNG。
+  - id: still-banned
+    title: まだ禁止の3つ
+    durationInFrames: 270
+    notes: |-
+      まとめる。(a) OAuthトークンなどを公式ランタイムの外で直接使う。(b) ランタイムを改変・回避する、素のモデルプロキシにする。(c) 枠の共有・プール・転売。
+      覚え方は「agy -p に仕事を丸ごと任せるのはOK、agyをGeminiの安い中継にしてトークンだけ吸うのはNG」。
+  - id: misconception
+    title: 「各社のサブスク枠で使い放題」ではない
+    durationInFrames: 300
+    notes: |-
+      Xでは「各社のサブスクの利用枠で呼び出せる」という言い方も出回っている。ここは補正しておく。
+      Antigravity側で許可されたのは、自分の枠を自分のハーネスから使うこと。共有・転売、トークンの抜き出し、素のプロキシ化は禁止のまま。
+      それから、Claude CodeやCodexの側の条件は、それぞれの会社の規約次第。今回変わったのはGoogle Antigravityの規約だけ。
+  - id: checklist
+    title: 今日やること
+    durationInFrames: 270
+    notes: |-
+      今日確認する3つ。1つめ、自分の使い方が「agy -p に仕事を丸ごと任せる」形になっているか。2つめ、Antigravityのトークンを他のツールに設定したり、Geminiの中継として使うツールを入れていないか。3つめ、1つの契約を家族やチームで使い回していないか。
+  - id: sources
+    title: まだ分からないこと・出典
+    durationInFrames: 240
+    notes: |-
+      まだ分からないこと。Google側の公式アナウンス、ブログやChangelogで改定理由の説明は、12月2日時点では見つけられていない。規約ページに改定日の表記も無いので、日付はWeb上の保存版から推定している。
+      出典は画面のとおり。規約は今後も変わりうるので、使う前に原文を確認してほしい。
