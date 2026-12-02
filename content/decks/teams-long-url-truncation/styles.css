@@ -1,0 +1,214 @@
+/* Breaking-link figure: fixed layout, one step lit per slide. */
+.tlu-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.tlu-row {
+  background: var(--sk-card-bg, var(--surface, #fffdf6));
+  border: 2px solid var(--line, rgba(23, 32, 27, 0.14));
+  border-radius: 16px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 300px minmax(0, 1fr);
+  padding: 14px 20px;
+}
+
+.tlu-row-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tlu-step {
+  color: var(--teal, #14756f);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.remotion-slide .tlu-row-head strong {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: none;
+}
+
+.remotion-slide .tlu-row-head p {
+  color: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+  max-width: none;
+}
+
+.tlu-fields {
+  align-content: center;
+  align-items: baseline;
+  display: grid;
+  gap: 8px 14px;
+  grid-template-columns: 132px minmax(0, 1fr);
+}
+
+.tlu-field-label {
+  color: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tlu-shown,
+.tlu-link {
+  background: var(--sk-code-bg, rgba(23, 32, 27, 0.06));
+  border-radius: 8px;
+  font-family: Consolas, 'Cascadia Mono', ui-monospace, monospace;
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  padding: 5px 10px;
+}
+
+.tlu-link {
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.tlu-mark {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.tlu-link-ok {
+  color: var(--teal, #14756f);
+}
+
+.tlu-link-lost {
+  color: var(--muted, rgba(23, 32, 27, 0.66));
+}
+
+.tlu-link-broken {
+  color: var(--coral, #d4553b);
+  font-family: Consolas, 'Cascadia Mono', ui-monospace, monospace;
+}
+
+/* Finished steps stay on the page, faded; steps not reached yet read as empty slots. */
+.tlu-row.is-done {
+  opacity: 0.4;
+}
+
+.tlu-row.is-future {
+  opacity: 0.14;
+}
+
+.tlu-row.is-active {
+  border-color: var(--teal, #14756f);
+  box-shadow: 0 0 0 4px var(--sk-accent-ring, rgba(20, 117, 111, 0.18));
+}
+
+.tlu-row.is-active:has(.tlu-link-broken) {
+  border-color: var(--coral, #d4553b);
+  box-shadow: 0 0 0 4px rgba(212, 85, 59, 0.2);
+}
+
+.tlu-row.is-safe {
+  border-color: var(--teal, #14756f);
+}
+
+/* Data funnel: horizontal bars on a shared scale. */
+.tlu-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 18px;
+  width: 100%;
+}
+
+.tlu-funnel-row {
+  align-items: center;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 330px minmax(0, 1fr) 150px;
+}
+
+.tlu-funnel-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tlu-funnel-label {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.tlu-funnel-note {
+  color: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 17px;
+}
+
+.tlu-funnel-track {
+  background: var(--sk-code-bg, rgba(23, 32, 27, 0.06));
+  border-radius: 10px;
+  height: 44px;
+  overflow: hidden;
+}
+
+.tlu-funnel-bar {
+  background: var(--teal, #14756f);
+  border-radius: 10px;
+  height: 100%;
+  opacity: 0.75;
+}
+
+.tlu-funnel-value {
+  font-size: 40px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: right;
+}
+
+.tlu-funnel-row.is-accent .tlu-funnel-bar {
+  background: var(--coral, #d4553b);
+  opacity: 1;
+}
+
+.tlu-funnel-row.is-accent .tlu-funnel-label,
+.tlu-funnel-row.is-accent .tlu-funnel-value {
+  color: var(--coral, #d4553b);
+}
+
+.remotion-slide .tlu-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding-left: 1.2em;
+}
+
+.remotion-slide ul.tlu-rules li {
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.remotion-slide ul.tlu-sources li {
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+/* Evidence: the two hrefs, full width so the tail stays readable. */
+.tlu-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.remotion-slide .tlu-evidence .tlu-shown {
+  font-size: 22px;
+  padding: 10px 14px;
+}
+
+.remotion-slide .tlu-evidence .tlu-field-label {
+  font-size: 20px;
+}
