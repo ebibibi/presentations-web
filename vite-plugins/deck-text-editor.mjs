@@ -239,15 +239,28 @@ function slideCommitMessage(action, id, slug) {
   return `chore(deck): reorder slide ${id} in ${slug}`
 }
 
-function readJson(request) {
+const MAX_BODY_BYTES = 4_000_000
+
+/**
+ * Collect the raw chunks and decode once: decoding each chunk on its own splits
+ * multi-byte UTF-8 characters at chunk boundaries and turns them into U+FFFD.
+ */
+export function readJson(request) {
   return new Promise((resolve, reject) => {
-    let body = ''
+    const chunks = []
+    let size = 0
     request.on('data', (chunk) => {
-      body += chunk
-      if (body.length > 1_000_000) reject(new Error('リクエストが大きすぎます'))
+      const buffer = typeof chunk === 'string' ? Buffer.from(chunk, 'utf8') : chunk
+      size += buffer.length
+      if (size > MAX_BODY_BYTES) {
+        reject(new Error('リクエストが大きすぎます'))
+        return
+      }
+      chunks.push(buffer)
     })
     request.on('end', () => {
       try {
+        const body = Buffer.concat(chunks).toString('utf8')
         resolve(JSON.parse(body || '{}'))
       } catch {
         reject(new Error('リクエストの形式が不正です'))
