@@ -352,7 +352,7 @@ function FindImpactSlide({ frame }: SlideRenderContext) {
         columns={[{ label: '見る場所' }, { label: '見るところ', accent: true }]}
         rows={[
           { label: 'Exchange管理センター', cells: ['レポート ＞ メールフロー ＞ SMTP AUTH clients', 'TlsAuthLogin＝基本認証、XOAUTH2＝OAuth'] },
-          { label: 'Entra サインインログ', cells: ['クライアントアプリで絞り込む', 'Authenticated SMTP（非対話も見る）'] },
+          { label: 'Entra サインインログ', cells: ['ク��イアントアプリで絞り込む', 'Authenticated SMTP（非対話も見る）'] },
           { label: 'PowerShell', cells: ['SMTP AUTHが有効なメールボックス', '次のスライドのコマンド'] },
         ]}
       />
@@ -375,7 +375,7 @@ function SettingsSlide({ frame }: SlideRenderContext) {
         { kind: 'prompt', body: 'Get-TransportConfig | fl SmtpClientAuthenticationDisabled' },
         { kind: 'comment', body: '② メールボックス単位：組織の設定より優先' },
         { kind: 'prompt', body: 'Get-CASMailbox -ResultSize Unlimited | ? SmtpClientAuthenticationDisabled -eq $false' },
-        { kind: 'comment', body: '�� 基本認証だけを止める層' },
+        { kind: 'comment', body: '��� 基本認証だけを止める層' },
         { kind: 'prompt', body: 'Get-AuthenticationPolicy | fl Name,AllowBasicAuthSmtp' },
       ]}
     >
