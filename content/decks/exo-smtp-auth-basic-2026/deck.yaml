@@ -1,7 +1,7 @@
 slug: exo-smtp-auth-basic-2026
 title: Exchange Onlineでメールが送れなくなる｜2026年12月末 SMTP AUTH既定無効、複合機・業務アプリ・WordPressの移行先の選び方
 summary: 2026年12月末、Exchange OnlineのSMTP AUTH（ID・パスワードで送る方式）が既存テナントで既定で無効になります。何が止まるのか、延期の経緯といまの予定、まだ決まっていないこと、誰が使っているかの調べ方と設定の確認、そしてOAuth・Graph・HVE・コネクタ経由のリレー・他社のSMTP中継から移行先を選ぶ判断フローまでを整理しました。メールが届く仕組みそのものは別のデッキで基礎から解説しています。
-status: draft
+status: public
 visibility: public
 canvas: standard
 createdAt: "2026-12-01"
@@ -11,6 +11,11 @@ tags:
   - exchange-online
   - security
   - entra-id
+youtube:
+  id: IyysA4uchkA
+  url: https://www.youtube.com/watch?v=IyysA4uchkA
+  title: "Exchange Onlineでメールが送れなくなる｜2026年12月末 SMTP AUTH既定無効、複合機・業務アプリの移行先の選び方"
+  publishedAt: "2026-12-04"
 slides:
   - id: opening
     title: 年明けの朝、メールが出ていない
