@@ -1,0 +1,113 @@
+slug: powershell-7-update
+title: PowerShell 7が最新にならない｜MSIで入れた人はwinget upgradeで7.7に上がらない、7.4・7.5はサポート終了
+summary: Windows PowerShell 5.1は更新しても7になりません。PowerShell 7.4と7.5は2026年11月10日にサポートが終わり、同じ日に出た7.7からはMSIがなくなりました。MSIで7.6を入れた状態でwinget upgradeを打つと一覧には7.7が出るのに、実行すると止まる。Windows 11の検証環境で確かめた流れと、入れ直しの手順、更新のしかたの選び方を整理しました。
+status: draft
+visibility: public
+canvas: standard
+createdAt: "2026-12-05"
+updatedAt: "2026-12-05"
+tags:
+  - powershell
+  - windows
+  - microsoft
+slides:
+  - id: opening
+    title: PowerShell、最新のつもり？
+    durationInFrames: 300
+    notes: 冒頭で答えを3つ言い切る。1つ目、Windowsに最初から入っているWindows PowerShell 5.1は、何をしても7にはならない。7は横に並べて入れる別のソフト。2つ目、PowerShell 7.4と7.5のサポートは2026年11月10日で終わった。いまサポートされている長期サポート版は7.6。3つ目、同じ11月10日に出た7.7からMSIがなくなった。MSIで7.6を入れている人がwinget upgradeを打つと、一覧には7.7が出てくるのに、実行すると止まる。これは実際に検証用のWindows 11で確かめた。今日やることは、いま開いているPowerShellで$PSVersionTableと$PSHOMEを見ること。
+  - id: confession
+    title: 前の動画で話したこと
+    durationInFrames: 270
+    notes: 自分の告白。以前の動画「PowerShellを最新版にコマンド一発で更新する方法」では、GitHubのインストール用スクリプトを1行で実行して最新のMSIを入れる方法を紹介した。メンバー限定のTeamsの動画では「MSIを選んでおけば間違いない」とも話している。7.7からMSIが無くなったので、その言い方はもう通らない。MSIで入るのは7.6の系列まで。今日はその前提で整理し直す。
+  - id: lanes-1
+    title: 5.1と7の関係 ① 最初から入っているのは5.1
+    durationInFrames: 210
+    notes: ここから図でコマ送り。左がWindows PowerShell 5.1、右がPowerShell 7。Windows 10や11に最初から入っているのは左の5.1だけ。実行ファイルはpowershell.exe、場所はSystem32の下。Windowsの部品なので、Windowsの更新と一緒に面倒を見られる。
+  - id: lanes-2
+    title: 5.1と7の関係 ② 7は横に並べて入る
+    durationInFrames: 210
+    notes: PowerShell 7を入れると、右側に別のソフトとして入る。実行ファイルはpwsh.exe、MSIで入れたならC:\Program Files\PowerShell\7。Microsoft Learnのインストールのページの冒頭にあるとおり、7は5.1を置き換えず、新しいディレクトリに入って並んで動く。左の5.1は何も変わらない。
+  - id: lanes-3
+    title: 5.1と7の関係 ③ いつものウィンドウは5.1のまま
+    durationInFrames: 210
+    notes: ここでつまずく人が多い。7を入れたあと、いつもと同じWindows PowerShellのウィンドウを開き直しても、そこで動くのは5.1のまま。$PSVersionTableを打つと5.1と出る。入れたのは別のソフトなので、別のほうを起動しないと使えない。
+  - id: lanes-4
+    title: 5.1と7の関係 ④ 7を起動して初めて7
+    durationInFrames: 240
+    notes: 7を使うには、7のほうを起動する。スタートメニューで「Windows」と付いていないほうのPowerShellを選ぶ。Windowsターミナルなら設定の既定のプロファイルを「PowerShell」に切り替える。バッチやタスクスケジューラで powershell.exe と書いてあれば、それは5.1で動くので pwsh.exe に書き換える。
+  - id: check-version
+    title: どちらで動いているかを確かめる
+    durationInFrames: 240
+    notes: 確かめるのは1行。$PSVersionTable.PSVersionを打って、5.1.なんとかならWindows PowerShell、7.x.xならPowerShell 7。7のほうでは、$PSHOMEを打つとどの方法で入れたかも分かる。これは後で更新のしかたを決めるときに使う。pwshと打って「認識されません」と出るなら、PATHにインストール先が入っていない。
+  - id: versions
+    title: 2026年12月時点のバージョン
+    durationInFrames: 300
+    notes: サポート期間はMicrosoft LearnのPowerShellのサポートライフサイクルの表から。7.6は長期サポート版で、2026年3月18日に出て2028年11月14日まで。土台は.NET 10。7.5と7.4は、どちらも2026年11月10日で終わった。サポートが終わるとセキュリティ修正も届かない。7.7はGitHubのリリース一覧で11月10日に7.6.10と同時に出た、長期サポートではない安定版で、土台は.NET 11。12月5日時点でLearnの表はまだ7.7をプレビューと書いていて、終了日も載っていない。
+  - id: no-msi
+    title: 7.7からはMSIがない
+    durationInFrames: 270
+    notes: インストールの手順のページには、すでに「7.7.0リリース以降、使用できるMSIパッケージはありません。WinGetはMSIXパッケージのみをインストールします」と書かれている。実際に7.7.0のリリースに並んでいるWindows向けのファイルはMSIXとZIPだけ。7.6.10にはこれまでどおりMSIがある。だから選び方が分かれる。会社のPCやサーバーで全ユーザー向けに入れて管理の仕組みで更新したいなら、7.6をMSIで。自分のPCで新しい機能を早く使いたいなら、7.7をWinGetかStoreで。
+  - id: lab-intro
+    title: 実機で確かめた
+    durationInFrames: 180
+    notes: では、MSIで7.6を入れている人が、いつもどおりwinget upgradeを打つと何が起きるか。2026年12月5日、検証用のWindows 11の仮想マシンで、winget v1.30で確かめた。
+  - id: upgrade-1
+    title: winget upgrade ① MSIで7.6.10を入れる
+    durationInFrames: 210
+    notes: まずwingetで7.6.10を入れる。wingetはGitHubから7.6.10のMSIを落として入れた。$PSHOMEはC:\Program Files\PowerShell\7。MSIで入った状態。
+  - id: upgrade-2
+    title: winget upgrade ② 一覧には7.7が出る
+    durationInFrames: 210
+    notes: winget upgradeで更新できるものの一覧を出すと、「PowerShell 7-x64、7.6.10.0から7.7.0.0」と出る。これを見ると、普通は「じゃあ上げよう」と思う。
+  - id: upgrade-3
+    title: winget upgrade ③ 実行すると止まる
+    durationInFrames: 240
+    notes: winget upgrade --id Microsoft.PowerShellを実行すると止まる。メッセージは「A newer version was found, but the install technology is different from the current version installed. Please uninstall the package and install the newer version.」新しい版は見つかったけれど、インストールの方式がいま入っているものと違う。アンインストールして新しい版を入れてください、という意味。終了コードは0x8A15008E。
+  - id: upgrade-4
+    title: winget upgrade ④ 7.6.10のまま
+    durationInFrames: 210
+    notes: 結果、7.6.10はそのまま残る。もう一度一覧を出しても、7.6.10から7.7.0.0と出続ける。つまり、一覧に出ているのに、upgradeでは永遠に上がらない。ここに気づかないと、毎回打っては止まる、を繰り返すことになる。
+  - id: upgrade-output
+    title: 実際の出力
+    durationInFrames: 240
+    notes: 実際に検証環境で出た出力をそのまま載せた。一覧には7.7.0.0が出ていて、upgradeを実行するとinstall technology is differentで止まる。終了コードはマイナス1978335090、16進で0x8A15008E。
+  - id: reinstall-1
+    title: 入れ直し ① MSIを外す
+    durationInFrames: 210
+    notes: 7.7に移りたいなら、メッセージのとおり入れ直す。まずwinget uninstall --id Microsoft.PowerShellでMSIの7.6.10を外す。外したあとはC:\Program Files\PowerShell\7のフォルダも無くなった。
+  - id: reinstall-2
+    title: 入れ直し ② MSIXの7.7を入れる
+    durationInFrames: 210
+    notes: 次にwinget install --id Microsoft.PowerShell --source wingetで入れる。今度は7.7.0.0が見つかって、MSIXとして入った。
+  - id: reinstall-3
+    title: 入れ直し ③ 確かめる
+    durationInFrames: 240
+    notes: 確かめる。pwshで$PSVersionTableは7.7.0。$PSHOMEはC:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe。WindowsAppsの下なのでMSIX。これで7.7に移れた。
+  - id: server
+    title: Windows Server 2025でも一覧には出る
+    durationInFrames: 210
+    notes: もう1台、MSIで7.6.10が入っているWindows Server 2025のホスト、こちらはwinget v1.29でも、winget upgradeの一覧に7.7.0が出ることを確かめた。ただしホストではupgradeを実行していない。サーバーではこの後に話すMSIXの制限があるので、そもそも7.7に移さない方がよい。
+  - id: msix-limits
+    title: MSIXに移る前に知っておくこと
+    durationInFrames: 270
+    notes: MSIXには制限がある。インストールの手順のページによれば、MSIXはユーザー単位のインストールで、全ユーザー向けには入れられない。WinRMを使うリモート処理の接続先になれない。Set-ExecutionPolicy -Scope LocalMachineのような$PSHOMEに書き込むコマンドも使えない。だからサーバーや、リモートから管理される端末は7.6のMSIのままにする。7.6は2028年11月まで修正が届く。
+  - id: pshome
+    title: 更新は最初に入れたときと同じ方法で
+    durationInFrames: 270
+    notes: インストールの手順のページは、アップグレードは最初にインストールしたときと同じ方法を使う必要がある、と書いている。どう入れたか覚えていなければ$PSHOMEを見る。C:\Program Files\PowerShell\7ならMSIの可能性が高い。WindowsAppsで始まるならMSIX。$HOME\.dotnet\toolsなら.NETグローバルツール。それ以外ならZIPを展開したもの。
+  - id: microsoft-update
+    title: Microsoft Updateでは系列が上がらない
+    durationInFrames: 270
+    notes: MSIで入れるときにMicrosoft Updateのチェックを入れておくと、WSUSやWindows Update for Businessから更新が届く。会社で更新をまとめて管理しているならこれが一番楽。ただしFAQに注意がある。出るまで公開から最大2週間かかることがあり、セキュリティ修正でもオプションの更新として届く。そして同じ系列の中でしか上がらない。7.4は7.4の修正版にしか上がらない。だから「Windows Updateをきちんと当てているから大丈夫」と思っていても、7.4を入れた端末は7.4のまま。7.6のMSIを入れ直して系列を上げる必要がある。起動時に出る「新しいバージョンがあります」も、知らせるだけで自動では更新しない。
+  - id: pitfalls
+    title: 7に移ったあとつまずく3つ
+    durationInFrames: 270
+    notes: 7に切り替えたら、5.1と7で別々になっているものが3つある。モジュール、実行ポリシー、プロファイル。5.1で自分のユーザーに入れたモジュールは7からは見えないので、7の中で1回Install-Moduleする。実行ポリシーも別に保存されているので、7のほうで確かめる。プロファイルの場所もドキュメントのWindowsPowerShellからPowerShellに変わるので、必要なものだけ写す。
+  - id: checklist
+    title: 今日やること
+    durationInFrames: 270
+    notes: 今日やること。1つ目、いつものウィンドウで$PSVersionTable.PSVersionを打つ。5.1なら7を入れて、スタートメニューとターミナルの既定を7に切り替える。2つ目、7.4や7.5ならサポートはもう終わっている。$PSHOMEで入れた方法を確かめて、7.6以降に上げる。3つ目、会社の端末やサーバーは7.6をMSIで入れて、Microsoft Updateのチェックを入れる。4つ目、自分のPCで7.7を使いたいなら、MSIを外してWinGetかStoreで入れ直す。winget upgradeでは上がらない。詳しい手順は記事にまとめたので、概要欄から見てほしい。
+  - id: sources
+    title: 出典
+    durationInFrames: 180
+    notes: 出典はMicrosoft LearnとPowerShellのGitHub。日付は2026年12月5日時点。7.7のサポート終了日はLearnの表に載ったら確かめてほしい。
