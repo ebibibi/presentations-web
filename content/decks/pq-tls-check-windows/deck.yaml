@@ -1,0 +1,25 @@
+slug: pq-tls-check-windows
+title: 耐量子TLSとは？｜Windowsで「X25519MLKEM768」になっているかを確かめる
+summary: 耐量子TLSは、TLSの鍵交換に耐量子暗号のML-KEMを足したハイブリッド方式です。いま保存された通信を将来の量子コンピュータで解く攻撃への備えで、証明書の署名はまだ従来のままです。WindowsにOpenSSLを入れてサーバー側を、Edgeでブラウザ側を確かめる手順と、2026年12月8日の実測結果を3枚にまとめました。
+status: draft
+visibility: public
+canvas: standard
+createdAt: "2026-12-08"
+updatedAt: "2026-12-08"
+tags:
+  - security
+  - windows
+  - microsoft
+slides:
+  - id: opening
+    title: その通信、量子に耐える？
+    durationInFrames: 300
+    notes: 耐量子TLSは、TLSの鍵交換に、NISTが2024年にFIPS 203として標準化した耐量子暗号ML-KEMを足したもの。いま主流なのはX25519MLKEM768で、従来のX25519とML-KEM-768の両方で鍵を作る。片方が破られても、もう片方が残れば安全。急ぐ理由は「今盗んで、後で解く」攻撃。いまの通信を保存しておき、将来の量子コンピュータで鍵交換を解かれると中身が読まれる。耐量子になったのは鍵交換だけで、証明書の署名はRSAやECDSAのまま。確かめるのは、TLS 1.3で決まったグループ名が X25519MLKEM768 になっているかどうか。
+  - id: check
+    title: Windowsで確かめる
+    durationInFrames: 300
+    notes: サーバー側はOpenSSL 3.5以上で確かめる。WindowsではwingetでShiningLightのOpenSSL Lightを入れる。2026年12月8日に入ったのは4.1.1。インストーラーはPATHを通さないので、そのウィンドウで$env:Pathにbinフォルダを足す。s_clientで接続して、Negotiated TLS1.3 groupがX25519MLKEM768なら耐量子。Peer Temp KeyにX25519とだけ出たら従来の方式。3.5以上は既定で耐量子のグループを先に出すので、-groupsを付けなくても確かめられる。ブラウザ側はEdgeでCloudflareのcdn-cgi/traceを開き、kexの行を見る。Windowsに標準で入っているcurl.exeはSchannelを使っていて、Windows Server 2025で試すとkexはX25519だった。
+  - id: results
+    title: 実測結果と注意
+    durationInFrames: 300
+    notes: 2026年12月8日にWindows Server 2025から測った。Google、Microsoft、Azureポータル、Cloudflare、Amazonは耐量子のグループで繋がった。GitHubはX25519で、まだ従来の方式だった。クライアントではEdge 157が耐量子、Windows標準のcurl.exeは従来の方式。移行で事故が起きやすいのは途中の機器。ML-KEMの鍵を載せるとClientHelloが1KB以上大きくなり、古いプロキシやTLS検査をするファイアウォールが通信を落とすことがある。自社のサイトを確かめるときは、社内からと社外からの両方で試す。
