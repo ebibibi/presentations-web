@@ -72,7 +72,7 @@ function TlsBasicsSlide({ frame }: SlideRenderContext) {
 function DhStep1Slide({ frame }: SlideRenderContext) {
   return (
     <Slide>
-      <SlideHeading frame={frame} kicker="鍵交換を小さな数字で 1/3" heading="秘密の数を決める" />
+      <SlideHeading frame={frame} kicker="鍵交換を小さな数字で 1/3" heading="秘密の数を決める" lead="これは今の方式（X25519 の原型）。量子に弱いのはここ" />
       <ComparisonTable
         frame={frame}
         columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
