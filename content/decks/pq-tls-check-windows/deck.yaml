@@ -42,7 +42,7 @@ slides:
   - id: who-says
     title: 誰が何を言ったか
     durationInFrames: 300
-    notes: 2026年7月、Anthropic の Claude Mythos Preview が、NIST の耐量子署名の候補 HAWK の鍵の強さを実質半分にする攻撃を見つけ、HAWK は候補から撤回された。11月30日には社内の研究用 Claude が格子暗号への新しい攻撃を見つけたが、大規模な量子計算機が前提の理論上の成果で、標準の ML-KEM や ML-DSA の実際の鍵長では使えない。12月2日、米国の ONCD・NSA・CISA が共同声明を出し、最先端AIが数学の未解決問題を解き始め、今使われている一部の暗号に影響する発見があったとした。差し迫った広範な脅威ではないが移行を急げ、という立場。Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI、Oracle が支持した。12月3日、Cloudflare は AI を理由に、完全な耐量子化の目標を2029年から2027年末に前倒しし、証明書などの認証も対象にした。ドイツの BSI も、量子を前提にした計画は大幅に縮むと考えるべきだとした。
+    notes: 2026年7月、Anthropic の Claude Mythos Preview が、NIST の耐量子署名の候補 HAWK の鍵の強さを実質半分にする攻撃を見つけ、HAWK は候補から撤回された。11月30日には社内の研究用 Claude が格子暗号への新しい攻撃を見つけたが、大規模な量子計算機が前提の理論上の成果で、標準の ML-KEM や ML-DSA の実際の鍵長では使えない。12月2日、米国の ONCD・NSA・CISA が共同声明を出し、最先端AIが数学の未解決問題を解き始め、今使われている一部の暗号に影響する発見があったとした。差し迫った広範な脅威ではないが移行を急げ、という立場。同じ日に Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI、Oracle の9社が共同声明を出し、この指針を支持して NIST の耐量子暗号標準へできるだけ早く移行するよう呼びかけた。声明は2文だけで、AI や期限には触れていない。12月3日、Cloudflare は AI を理由に、完全な耐量子化の目標を2029年から2027年末に前倒しし、証明書などの認証も対象にした。ドイツの BSI も、量子を前提にした計画は大幅に縮むと考えるべきだとした。
   - id: what-to-do
     title: 今日からやること
     durationInFrames: 300
