@@ -1,9 +1,27 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
-import { Callout, ComparisonTable, HookSlide, Slide, SlideHeading, Terminal } from '../../../src/slide-kit'
+import {
+  Callout,
+  ComparisonTable,
+  DiagramFrame,
+  FlowDiagram,
+  HookSlide,
+  Slide,
+  SlideHeading,
+  Terminal,
+  Timeline,
+} from '../../../src/slide-kit'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'tls-basics', render: (props) => <TlsBasicsSlide {...props} /> },
+  { id: 'paint-1', render: (props) => <PaintStep1Slide {...props} /> },
+  { id: 'paint-2', render: (props) => <PaintStep2Slide {...props} /> },
+  { id: 'paint-3', render: (props) => <PaintStep3Slide {...props} /> },
+  { id: 'history', render: (props) => <HistorySlide {...props} /> },
+  { id: 'two-threats', render: (props) => <TwoThreatsSlide {...props} /> },
+  { id: 'who-says', render: (props) => <WhoSaysSlide {...props} /> },
+  { id: 'what-to-do', render: (props) => <WhatToDoSlide {...props} /> },
   { id: 'check', render: (props) => <CheckSlide {...props} /> },
   { id: 'results', render: (props) => <ResultsSlide {...props} /> },
 ]
@@ -12,21 +30,174 @@ function OpeningSlide({ frame }: SlideRenderContext) {
   return (
     <HookSlide
       frame={frame}
-      kicker="耐量子TLS（PQC TLS）"
-      heading={'その通信、\n量子に耐える？'}
-      lead="鍵交換が X25519MLKEM768 なら耐量子"
+      kicker="耐量子暗号（PQC）2026年12月"
+      heading={'その暗号、\n量子とAIに耐える？'}
+      lead="2つの脅威の答えは同じ。耐量子暗号へ早く移る"
     >
       <ComparisonTable
         frame={frame}
         columns={[{ label: '要点', accent: true }]}
         rows={[
-          { label: '中身', cells: ['TLS の鍵交換に ML-KEM（FIPS 203）を足したハイブリッド方式'] },
-          { label: 'なぜ今', cells: ['今の通信を保存し、将来の量子コンピュータで解く攻撃への備え'] },
-          { label: 'まだのもの', cells: ['証明書の署名（RSA・ECDSA）は従来のまま'] },
-          { label: '確かめ方', cells: ['サーバーは OpenSSL 3.5 以上、ブラウザは Edge で見る'] },
+          { label: '量子コンピュータ', cells: ['今の通信を録画しておき、将来まとめて解かれる'] },
+          { label: 'AI', cells: ['人が知らなかった解き方を見つける。いつ来るか読めない'] },
+          { label: '対策', cells: ['耐量子暗号と従来の暗号を組み合わせる（ハイブリッド）'] },
+          { label: '確かめ方', cells: ['鍵交換が X25519MLKEM768 になっているか'] },
         ]}
       />
     </HookSlide>
+  )
+}
+
+function TlsBasicsSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="前提" heading="TLS の暗号は3か所" lead="耐量子で先に変わったのは ① の鍵交換" />
+      <DiagramFrame frame={frame} caption="HTTPS でつながるまで">
+        <FlowDiagram
+          frame={frame}
+          items={[
+            { heading: '① 鍵交換', body: '共通鍵の元を、盗み聞きされずに2人で持つ', accent: true },
+            { heading: '② 証明書の署名', body: '相手が本物のサーバーか確かめる' },
+            { heading: '③ データの暗号化', body: '共通鍵（AES など）で中身を守る' },
+          ]}
+        />
+      </DiagramFrame>
+      <Callout frame={frame} icon="💡" label="共通鍵そのものは送らない">
+        <p>今の TLS は、2人が別々に計算して同じ値にたどり着く。次の3枚は絵の具でたとえる。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function PaintStep1Slide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="鍵交換を絵の具でたとえる 1/3" heading="秘密の色を決める" />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
+        rows={[{ label: '① 決める', cells: ['🔴 赤（秘密）', '🟡 黄（公開）', '🔵 青（秘密）'] }]}
+      />
+      <Callout frame={frame} icon="🎨" label="絵の具の性質">
+        <p>混ぜるのは簡単。混ざった色から元の色を取り出すのは、ほぼ無理。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function PaintStep2Slide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="鍵交換を絵の具でたとえる 2/3" heading="混ぜてから送る" />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
+        rows={[
+          { label: '① 決める', cells: ['🔴 赤（秘密）', '🟡 黄（公開）', '🔵 青（秘密）'] },
+          { label: '② 送る', cells: ['🟡＋🔴 → 🟠 を送る', '🟠 と 🟢 が見える', '🟡＋🔵 → 🟢 を送る'] },
+        ]}
+      />
+      <Callout frame={frame} icon="👀" label="盗み聞きに見えるのは混ぜた色だけ">
+        <p>🟠 から 🔴 だけを取り出すことはできない。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function PaintStep3Slide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="鍵交換を絵の具でたとえる 3/3" heading="同じ色にたどり着く" />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
+        rows={[
+          { label: '① 決める', cells: ['🔴 赤（秘密）', '🟡 黄（公開）', '🔵 青（秘密）'] },
+          { label: '② 送る', cells: ['🟡＋🔴 → 🟠 を送る', '🟠 と 🟢 が見える', '🟡＋🔵 → 🟢 を送る'] },
+          { label: '③ 混ぜる', cells: ['🟢＋🔴 → 🟤', '🟤 は作れない', '🟠＋🔵 → 🟤'] },
+        ]}
+      />
+      <Callout frame={frame} tone="warn" icon="⚛️" label="🟤 が共通鍵の元。通信路には一度も流れない">
+        <p>量子コンピュータは 🟠 から 🔴 を取り出せてしまう。だから録画された通信が危ない。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function HistorySlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="これまでの標準と、これから" heading="鍵交換の移り変わり" />
+      <Timeline
+        frame={frame}
+        orientation="vertical"
+        steps={[
+          { label: '〜2010年代前半', heading: 'RSA 鍵交換', body: '共通鍵を証明書の鍵で包んで送る。後で漏れると過去も読まれる' },
+          { label: '2010年代〜', heading: 'ECDHE（絵の具方式）', body: '使い捨ての色で毎回作る。TLS 1.3（2018年）で基本に' },
+          { label: '2010年代後半〜', heading: 'X25519 が主流に', body: 'ここまでが「今までの標準」' },
+          { label: '2024年〜', heading: 'X25519MLKEM768', body: '従来の X25519 に耐量子の ML-KEM を足したハイブリッド', accent: true },
+          { label: 'これから', heading: '証明書の署名も耐量子へ', body: 'いまは RSA・ECDSA のまま' },
+        ]}
+      />
+    </Slide>
+  )
+}
+
+function TwoThreatsSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="急ぐ理由は2つ" heading="量子とAIが並行している" />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '⚛️ 量子コンピュータ' }, { label: '🤖 AI', accent: true }]}
+        rows={[
+          { label: '何が起きる', cells: ['決まった解き方を高速に実行する', '人が知らなかった解き方を見つける'] },
+          { label: 'いつ', cells: ['実機はまだ。各社は2029年ごろを目標に準備', 'いつ、どの暗号に来るか読めない'] },
+          { label: 'いまの状況', cells: ['「今録画して後で解く」が始まっているとされる', '見つかったのは耐量子の候補の弱点。実害はまだない'] },
+        ]}
+      />
+      <Callout frame={frame} tone="good" icon="🛡️" label="答えは同じ">
+        <p>早く移る。従来の暗号と組み合わせる。後から差し替えられるようにする。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function WhoSaysSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="誰が何を言ったか" heading="2026年の流れ" />
+      <Timeline
+        frame={frame}
+        orientation="vertical"
+        steps={[
+          { label: '7月', heading: 'Claude が耐量子署名の候補 HAWK を弱める', body: 'HAWK は NIST の候補から撤回' },
+          { label: '11月30日', heading: 'Claude が格子暗号への理論上の攻撃を発見', body: '標準の ML-KEM は実用上影響なし' },
+          { label: '12月2日', heading: '米政府（ONCD・NSA・CISA）が警告', body: 'AI は量子と並ぶ別の脅威。差し迫ってはいないが移行を急げ。大手9社が支持' },
+          { label: '12月3日', heading: 'Cloudflare が完全移行を2027年末へ前倒し', body: 'AIを理由に、証明書も対象に。ドイツ BSI も「計画は縮むと考えよ」', accent: true },
+        ]}
+      />
+    </Slide>
+  )
+}
+
+function WhatToDoSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="今日からやること" heading={'利用者は更新\n会社は棚卸し'} />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: 'やること', accent: true }]}
+        rows={[
+          { label: '👤 利用者', cells: ['ブラウザー・OS・アプリを最新に。あおりに乗らない'] },
+          { label: '🏢 ① 棚卸し', cells: ['サイト・VPN・社内システム・証明書・ファームウェアの暗号を洗い出す'] },
+          { label: '🏢 ② 優先度', cells: ['10年後に読まれて困るデータの通り道から'] },
+          { label: '🏢 ③ 確かめる', cells: ['自社サイトの鍵交換と、途中のプロキシ・TLS 検査'] },
+          { label: '🏢 ④ 聞く', cells: ['ベンダーの対応予定を確認し、調達条件に入れる'] },
+          { label: '🏢 ⑤ 計画', cells: ['証明書・認証も入れる。方式を差し替えられる作りに'] },
+        ]}
+      />
+    </Slide>
   )
 }
 
