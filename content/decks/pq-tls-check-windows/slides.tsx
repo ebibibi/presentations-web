@@ -15,9 +15,9 @@ import {
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
   { id: 'tls-basics', render: (props) => <TlsBasicsSlide {...props} /> },
-  { id: 'paint-1', render: (props) => <PaintStep1Slide {...props} /> },
-  { id: 'paint-2', render: (props) => <PaintStep2Slide {...props} /> },
-  { id: 'paint-3', render: (props) => <PaintStep3Slide {...props} /> },
+  { id: 'dh-1', render: (props) => <DhStep1Slide {...props} /> },
+  { id: 'dh-2', render: (props) => <DhStep2Slide {...props} /> },
+  { id: 'dh-3', render: (props) => <DhStep3Slide {...props} /> },
   { id: 'history', render: (props) => <HistorySlide {...props} /> },
   { id: 'two-threats', render: (props) => <TwoThreatsSlide {...props} /> },
   { id: 'who-says', render: (props) => <WhoSaysSlide {...props} /> },
@@ -63,62 +63,64 @@ function TlsBasicsSlide({ frame }: SlideRenderContext) {
         />
       </DiagramFrame>
       <Callout frame={frame} icon="💡" label="共通鍵そのものは送らない">
-        <p>今の TLS は、2人が別々に計算して同じ値にたどり着く。次の3枚は絵の具でたとえる。</p>
+        <p>今の TLS は、2人が別々に計算して同じ値にたどり着く。次の3枚で、小さな数字を使って実際に計算してみる。</p>
       </Callout>
     </Slide>
   )
 }
 
-function PaintStep1Slide({ frame }: SlideRenderContext) {
+function DhStep1Slide({ frame }: SlideRenderContext) {
   return (
     <Slide>
-      <SlideHeading frame={frame} kicker="鍵交換を絵の具でたとえる 1/3" heading="秘密の色を決める" />
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
-        rows={[{ label: '① 決める', cells: ['🔴 赤（秘密）', '🟡 黄（公開）', '🔵 青（秘密）'] }]}
-      />
-      <Callout frame={frame} icon="🎨" label="絵の具の性質">
-        <p>混ぜるのは簡単。混ざった色から元の色を取り出すのは、ほぼ無理。</p>
-      </Callout>
-    </Slide>
-  )
-}
-
-function PaintStep2Slide({ frame }: SlideRenderContext) {
-  return (
-    <Slide>
-      <SlideHeading frame={frame} kicker="鍵交換を絵の具でたとえる 2/3" heading="混ぜてから送る" />
+      <SlideHeading frame={frame} kicker="鍵交換を小さな数字で 1/3" heading="秘密の数を決める" />
       <ComparisonTable
         frame={frame}
         columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
         rows={[
-          { label: '① 決める', cells: ['🔴 赤（秘密）', '🟡 黄（公開）', '🔵 青（秘密）'] },
-          { label: '② 送る', cells: ['🟡＋🔴 → 🟠 を送る', '🟠 と 🟢 が見える', '🟡＋🔵 → 🟢 を送る'] },
+          { label: '① 決める', cells: ['🔒 6（秘密）', '5 と 23（公開）', '🔒 15（秘密）'] },
         ]}
       />
-      <Callout frame={frame} icon="👀" label="盗み聞きに見えるのは混ぜた色だけ">
-        <p>🟠 から 🔴 だけを取り出すことはできない。</p>
+      <Callout frame={frame} icon="🔢" label="使う計算は1つだけ">
+        <p>5 を何回か掛けて、23 で割った余りだけを残す。</p>
       </Callout>
     </Slide>
   )
 }
 
-function PaintStep3Slide({ frame }: SlideRenderContext) {
+function DhStep2Slide({ frame }: SlideRenderContext) {
   return (
     <Slide>
-      <SlideHeading frame={frame} kicker="鍵交換を絵の具でたとえる 3/3" heading="同じ色にたどり着く" />
+      <SlideHeading frame={frame} kicker="鍵交換を小さな数字で 2/3" heading="計算してから送る" />
       <ComparisonTable
         frame={frame}
         columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
         rows={[
-          { label: '① 決める', cells: ['🔴 赤（秘密）', '🟡 黄（公開）', '🔵 青（秘密）'] },
-          { label: '② 送る', cells: ['🟡＋🔴 → 🟠 を送る', '🟠 と 🟢 が見える', '🟡＋🔵 → 🟢 を送る'] },
-          { label: '③ 混ぜる', cells: ['🟢＋🔴 → 🟤', '🟤 は作れない', '🟠＋🔵 → 🟤'] },
+          { label: '① 決める', cells: ['🔒 6（秘密）', '5 と 23（公開）', '🔒 15（秘密）'] },
+          { label: '② 送る', cells: ['5を6回掛けた余り→8', '8 と 19 が見える', '5を15回掛けた余り→19'] },
         ]}
       />
-      <Callout frame={frame} tone="warn" icon="⚛️" label="🟤 が共通鍵の元。通信路には一度も流れない">
-        <p>量子コンピュータは 🟠 から 🔴 を取り出せてしまう。だから今盗まれた暗号文が、将来読まれるおそれがある。</p>
+      <Callout frame={frame} icon="👀" label="盗み聞きは 8 から 6 を当てられない">
+        <p>余りしか残らない。時計の針の位置から、何周したかが分からないのと同じ。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function DhStep3Slide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="鍵交換を小さな数字で 3/3" heading="同じ数にたどり着く" />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
+        rows={[
+          { label: '① 決める', cells: ['🔒 6（秘密）', '5 と 23（公開）', '🔒 15（秘密）'] },
+          { label: '② 送る', cells: ['5を6回掛けた余り→8', '8 と 19 が見える', '5を15回掛けた余り→19'] },
+          { label: '③ 計算', cells: ['19を6回掛けた余り→2', '2 は作れない', '8を15回掛けた余り→2'] },
+        ]}
+      />
+      <Callout frame={frame} tone="warn" icon="⚛️" label="2 が共通鍵の元。通信路には一度も流れない">
+        <p>本物は数百桁で、逆算に何千年もかかる。量子コンピュータは 8 から 6 を当てる近道を持っている。</p>
       </Callout>
     </Slide>
   )
@@ -133,7 +135,7 @@ function HistorySlide({ frame }: SlideRenderContext) {
         orientation="vertical"
         steps={[
           { label: '〜2010年代前半', heading: 'RSA 鍵交換', body: '共通鍵を証明書の鍵で包んで送る。後で漏れると過去も読まれる' },
-          { label: '2010年代〜', heading: 'ECDHE（絵の具方式）', body: '使い捨ての色で毎回作る。TLS 1.3（2018年）で基本に' },
+          { label: '2010年代〜', heading: 'ECDHE（今の方式）', body: '使い捨ての秘密の数で毎回作る。TLS 1.3（2018年）で基本に' },
           { label: '2010年代後半〜', heading: 'X25519 が主流に', body: 'ここまでが「今までの標準」' },
           { label: '2024年〜', heading: 'X25519MLKEM768', body: '従来の X25519 に耐量子の ML-KEM を足したハイブリッド', accent: true },
           { label: 'これから', heading: '証明書の署名も耐量子へ', body: 'いまは RSA・ECDSA のまま' },
