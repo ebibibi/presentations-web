@@ -18,6 +18,8 @@ export const slides: SlideModule['slides'] = [
   { id: 'dh-1', render: (props) => <DhStep1Slide {...props} /> },
   { id: 'dh-2', render: (props) => <DhStep2Slide {...props} /> },
   { id: 'dh-3', render: (props) => <DhStep3Slide {...props} /> },
+  { id: 'mlkem-1', render: (props) => <MlKemIdeaSlide {...props} /> },
+  { id: 'mlkem-2', render: (props) => <MlKemNumbersSlide {...props} /> },
   { id: 'history', render: (props) => <HistorySlide {...props} /> },
   { id: 'two-threats', render: (props) => <TwoThreatsSlide {...props} /> },
   { id: 'who-says', render: (props) => <WhoSaysSlide {...props} /> },
@@ -121,6 +123,48 @@ function DhStep3Slide({ frame }: SlideRenderContext) {
       />
       <Callout frame={frame} tone="warn" icon="⚛️" label="2 が共通鍵の元。通信路には一度も流れない">
         <p>本物は数百桁で、逆算に何千年もかかる。量子コンピュータは 8 から 6 を当てる近道を持っている。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function MlKemIdeaSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="耐量子暗号 ML-KEM のしくみ" heading="誤差入りの連立方程式" lead="量子コンピュータの近道が効かない問題に置き換える" />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: 'ポイント', accent: true }]}
+        rows={[
+          { label: '誤差なし', cells: ['ただの連立方程式。順に解けば秘密が出る'] },
+          { label: '誤差あり', cells: ['答えに小さなずれを混ぜると、解き方が崩れる'] },
+          { label: '量子でも', cells: ['周期を探す近道が効かない。速い解き方も未発見'] },
+          { label: '受け取る側', cells: ['ずれは小さいので、四捨五入で消せる'] },
+        ]}
+      />
+      <Callout frame={frame} icon="🔢" label="名前の 768 は未知数の数">
+        <p>X25519MLKEM768 の 768。代わりに鍵は 1KB 余りに増える。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function MlKemNumbersSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="ML-KEM を小さな数字で（97 で割った余り）" heading="ずれを丸めて取り出す" />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
+        rows={[
+          { label: '① 決める', cells: ['🔒 3（秘密）', '41（公開）', '—'] },
+          { label: '② 公開鍵', cells: ['41×3＋ずれ1→27', '27 が見える', '受け取る'] },
+          { label: '③ 箱', cells: ['受け取る', '83 と 4 が見える', '🔒 1を48で表す→83と4'] },
+          { label: '④ 開ける', cells: ['4−3×83→46', '3 がないと開けられない', '🔒 1'] },
+        ]}
+      />
+      <Callout frame={frame} icon="📦" label="46 は真ん中の 48 に近い → 送られたのは「1」">
+        <p>本物は 3329 で割り、256 回並べて 32 バイトの鍵の元を送る。</p>
       </Callout>
     </Slide>
   )
