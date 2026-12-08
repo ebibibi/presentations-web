@@ -63,7 +63,7 @@ function TlsBasicsSlide({ frame }: SlideRenderContext) {
         />
       </DiagramFrame>
       <Callout frame={frame} icon="💡" label="共通鍵そのものは送らない">
-        <p>今の TLS は、2人が別々に計算して同じ値にたどり着く。次の3枚で、小さな数字を使って実際に計算してみる。</p>
+        <p>今の TLS は、2人が別々に計算して同じ値にたどり着く。まず移り変わりを見て、そのあと小さな数字で計算してみる。</p>
       </Callout>
     </Slide>
   )
