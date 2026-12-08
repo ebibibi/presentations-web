@@ -1,0 +1,105 @@
+slug: github-actions-oidc
+title: GitHub Actions × OIDC｜パスワードを置かずにAzureへデプロイできる理由（IDトークンの中身と署名の検証）
+summary: GitHub ActionsからAzureへデプロイするとき、OIDCを使えばGitHubにパスワード（クライアントシークレット）を置かずに済みます。ワークフローは実行のたびにGitHubから「署名つきの身分証」＝IDトークン（JWT）を受け取り、Entra IDはGitHubの公開鍵で署名を確かめ、中身のsub（リポジトリ・ブランチ・環境）が事前に登録した条件と合うときだけ、短時間のアクセストークンを渡します。トークンに何が書いてあるか、なぜ中身を誰でも読めるのに偽造できないのか、受け取る側が何を確かめるのかを図で追います。
+status: draft
+visibility: public
+canvas: standard
+createdAt: "2026-12-08"
+updatedAt: "2026-12-08"
+tags:
+  - github-actions
+  - oidc
+  - oauth
+  - workload-identity
+  - entra-id
+  - security
+  - azure
+slides:
+  - id: opening
+    title: GitHubにパスワード、まだ置いてる？
+    durationInFrames: 300
+    notes: 答えを先に言う。GitHub ActionsからAzureにデプロイするとき、OIDCを使えばGitHubにパスワードを置かなくていい。代わりに、ワークフローが動くたびにGitHubが署名つきの身分証、IDトークンを発行する。Azure側のEntra IDは、GitHubの公開鍵でその署名を確かめて、本物だと分かったうえで、中身に書いてあるリポジトリやブランチが事前に登録した条件と合うかを見る。合えば1時間ほどだけ使えるアクセストークンを渡す。保管しっぱなしの秘密がどこにも残らない。今日はこの身分証の中身と、本物だと分かる仕組みを、ちゃんと説明する。
+  - id: old-way
+    title: これまでのやり方：合言葉を預ける
+    durationInFrames: 240
+    notes: これまでは、Entra IDのアプリ登録でクライアントシークレット、つまりパスワードを作って、それをGitHubのSecretsに入れていた。ワークフローは毎回それを読んでAzureにログインする。問題は3つ。漏れたら誰でもどこからでも使える。期限が1年や2年と長く、期限切れでCIが突然止まる。そして合言葉は「誰が言ったか」を証明しない。
+  - id: analogy
+    title: 合鍵と入館証
+    durationInFrames: 240
+    notes: 例えると、合言葉方式はビルの合鍵を業者に渡しっぱなしにする方法。OIDCは、業者が来るたびに所属会社が発行した当日限りの入館証を見せる方法。受付は「この会社のこの部署の人なら通す」と決めておくだけで、合鍵は誰にも渡していない。入館証が本物かは、会社の印鑑、つまり署名で確かめる。ここからはこの入館証、IDトークンの中身を見ていく。
+  - id: jwt-shape
+    title: IDトークンはJWT：3つの部品
+    durationInFrames: 300
+    notes: GitHubが発行する身分証はJWT、JSON Web Tokenという形式。見た目はeyJで始まる長い文字列だが、ドットで3つに区切られている。1つ目がヘッダーで、どの方式で署名したか。2つ目がペイロードで、身分証の本文。3つ目が署名。ヘッダーとペイロードはBase64URLという方法で文字に置き換えてあるだけで、暗号化はされていない。つまり誰でもデコードして読める。ここが最初の大事なポイント。
+  - id: jwt-payload
+    title: 本文に書いてあること
+    durationInFrames: 360
+    notes: これがGitHubの公式ドキュメントに載っているIDトークンの本文の例。issは発行者で、GitHubのOIDCの発行元のURL。subは誰についての身分証かで、リポジトリとブランチや環境が入る。audは宛先、つまりこの身分証を誰に見せるためのものか。Azureに見せる場合はapi://AzureADTokenExchange。repository、ref、workflow、run_id、actorといった、この実行についての詳しい情報も並ぶ。iat、nbf、expは時刻で、公式の例では発行から5分で期限切れになる。
+  - id: claims-groups
+    title: 項目を5つの問いで読む
+    durationInFrames: 300
+    notes: 項目がたくさんあるが、5つの問いに分けると読める。誰が発行したか、iss。誰についてか、subと、repositoryやrefなどの詳細。誰に見せるためか、aud。いつからいつまで有効か、iat・nbf・exp。そして同じものの使い回しを見分けるための一意のID、jti。受け取る側は主にこの5つを見る。
+  - id: why-not-forged
+    title: 誰でも読めるのに、なぜ偽造できない？
+    durationInFrames: 300
+    notes: ここで疑問が出るはず。中身を誰でも読めるなら、subを自分のリポジトリから他人のリポジトリに書き換えて使えるのでは？答えは、書き換えると署名が合わなくなるから。署名は、GitHubだけが持っている秘密鍵で、ヘッダーとペイロードから計算した値。中身が1文字でも変わると計算結果が変わる。そして秘密鍵を持っていない人は、書き換えた中身に合う新しい署名を作れない。
+  - id: sign-verify
+    title: 署名する鍵と、確かめる鍵は別
+    durationInFrames: 300
+    notes: 署名は公開鍵暗号の仕組みを使う。GitHubは秘密鍵で署名し、それは外に出さない。確かめる側は、対になる公開鍵で検証する。公開鍵は名前のとおり誰に見せてもいい鍵で、これでは署名を作れない。だからEntra IDやAWSは、GitHubと秘密を一切共有しないまま、署名が本物かどうかを確かめられる。合言葉方式との一番の違いはここ。
+  - id: jwks
+    title: 公開鍵はどこにある？
+    durationInFrames: 300
+    notes: 公開鍵はインターネットに公開されている。発行者のURLの後ろに/.well-known/openid-configurationを付けると設定情報が返り、そこのjwks_uriに公開鍵の一覧がある。実際に取ると、RS256用のRSAの鍵が並んでいる。IDトークンのヘッダーにあるkidで、どの鍵で署名したかを示すので、受け取る側はその鍵を選んで検証する。発行者のURL、つまりissさえ分かれば、検証に必要なものは全部取りに行ける。これがOIDCの「ディスカバリー」。
+  - id: verify-checks
+    title: 受付が確かめる5つのこと
+    durationInFrames: 300
+    notes: Entra IDがIDトークンを受け取ると、次の順に確かめる。署名が公開鍵で検証できるか。issが登録したGitHubの発行者と同じか。audが自分宛てか。期限内か。そしてsubが事前に登録した値と一致するか。最初の4つで本物のGitHubが自分宛てに今発行したものだと分かり、最後の1つで、その中でも自分が許したリポジトリとブランチの実行だと分かる。
+  - id: flow-map
+    title: 全体の流れ：登場人物
+    durationInFrames: 240
+    notes: ここから流れを図で追う。左上がGitHubのOIDCの発行元で、秘密鍵を持っている。左下がワークフローの実行、ランナー。右上がEntra ID、受付役。右下がデプロイ先のAzureのリソース。この配置のまま、1ステップずつ光らせていく。
+  - id: flow-trust
+    title: ① 先に信頼を登録する
+    durationInFrames: 240
+    notes: 最初に1回だけ、管理者がEntra IDのアプリ登録かマネージドIDに、フェデレーション資格情報を登録する。発行者はGitHub、subjectはこのリポジトリのmainブランチ、audienceはapi://AzureADTokenExchange。ここで登録するのは「どの身分証なら信じるか」という条件だけで、パスワードは作らない。
+  - id: flow-request
+    title: ② ワークフローが身分証を頼む
+    durationInFrames: 240
+    notes: ワークフローのジョブが動き出す。permissionsにid-token writeがあると、ランナーに身分証を頼むためのURLと一時的な鍵が環境変数で渡される。azure/loginはそれを使って、宛先をAzureにした身分証をGitHubに頼む。id-token writeが無いジョブは身分証を頼めない。
+  - id: flow-issue
+    title: ③ GitHubが署名して発行する
+    durationInFrames: 240
+    notes: GitHubは、このジョブについての情報、リポジトリ、ブランチ、ワークフロー、実行番号などを本文に書き、秘密鍵で署名してIDトークンとして返す。この身分証はジョブごとに毎回新しく作られ、数分で期限切れになる。
+  - id: flow-present
+    title: ④ Entra IDに提示する
+    durationInFrames: 240
+    notes: azure/loginは、受け取ったIDトークンをEntra IDのトークン発行の窓口に送る。パスワードの代わりに、この署名つきの身分証を「クライアントアサーション」として出す。送るのはクライアントIDとテナントIDと身分証だけ。
+  - id: flow-verify
+    title: ⑤ Entra IDが確かめる
+    durationInFrames: 240
+    notes: Entra IDは、issのURLから公開鍵を取りに行き、署名を検証する。そのうえで発行者、宛先、期限、subが登録した条件と合うかを見る。どれか1つでも違えば拒否する。
+  - id: flow-access
+    title: ⑥ 短時間のアクセストークンで操作する
+    durationInFrames: 240
+    notes: 合格すると、Entra IDは自分で発行したアクセストークンをランナーに渡す。これは1時間ほどで期限切れになる。ランナーはこれを使ってAzureのリソースにデプロイする。ジョブが終われば何も残らない。GitHubにもAzureにも、保管しっぱなしの秘密は最初から最後まで無かった。
+  - id: two-tokens
+    title: 2種類のトークンを混ぜない
+    durationInFrames: 300
+    notes: 今日の話には2種類のトークンが出てきた。GitHubが発行したIDトークンは「誰か」を証明するもので、Entra IDに見せるためのもの。Entra IDが発行したアクセストークンは「何をしてよいか」を表すもので、Azureのリソースに見せるためのもの。前者がOpenID Connect、後者がその土台のOAuth 2.0の役割。Microsoftはこの仕組みを、人ではなくプログラムの身元を外部の発行者に任せるという意味で、ワークロードIDフェデレーションと呼んでいる。
+  - id: workflow-yaml
+    title: ワークフローに書くのはこれだけ
+    durationInFrames: 300
+    notes: 実際のワークフロー。permissionsにid-token writeを書き、azure/loginにクライアントID、テナントID、サブスクリプションIDを渡す。この3つはただの識別子で、秘密ではない。Secretsに入れて管理することは多いが、漏れてもそれだけではログインできない。client-secretの行がどこにも無いのがポイント。
+  - id: sub-pitfalls
+    title: 守るべきものは「subの条件」に移る
+    durationInFrames: 300
+    notes: OIDCにすると、守るべきものがパスワードから「どの身分証を信じるか」という条件に移る。mainブランチだけ、production環境だけ、と絞れば、feature ブランチや他人のリポジトリからの実行は通らない。逆に条件をゆるくすると、意図しない実行にも鍵を渡すことになる。また、2026年7月15日以降に作ったリポジトリは、subの形が変わって、オーナーとリポジトリの名前の後ろに番号のIDが付く。名前を使い回されても別物と見分けるため。古い書き方の例をそのまま写すと一致しないので注意。
+  - id: summary
+    title: まとめ：今日から確かめること
+    durationInFrames: 300
+    notes: まとめ。OIDCは、合言葉を預けるのをやめて、発行者を信頼する仕組み。IDトークンの中身は誰でも読めるが、秘密鍵で署名されているので書き換えられない。受け取る側は公開鍵で確かめ、subで許す範囲を決める。今日やることは3つ。GitHubのSecretsにAZURE_CLIENT_SECRETやAZURE_CREDENTIALSが残っていないか見る。残っていればフェデレーション資格情報に切り替える。そして、登録したsubjectが必要なブランチや環境だけに絞れているかを確かめる。
+  - id: sources
+    title: 参考資料
+    durationInFrames: 180
+    notes: 参考資料。GitHubの公式ドキュメント、Microsoft Learn、OpenID ConnectとJWTの仕様。
