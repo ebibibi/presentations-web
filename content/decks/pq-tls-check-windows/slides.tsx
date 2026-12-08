@@ -175,7 +175,8 @@ function WhoSaysSlide({ frame }: SlideRenderContext) {
         steps={[
           { label: '7月', heading: 'Claude が耐量子署名の候補 HAWK を弱める', body: 'HAWK は NIST の候補から撤回' },
           { label: '11月30日', heading: 'Claude が格子暗号への理論上の攻撃を発見', body: '標準の ML-KEM は実用上影響なし' },
-          { label: '12月2日', heading: '米政府（ONCD・NSA・CISA）が警告', body: 'AI は量子と並ぶ別の脅威。差し迫ってはいないが移行を急げ。大手9社が支持' },
+          { label: '12月2日', heading: '米政府（ONCD・NSA・CISA）が警告', body: 'AI は量子と並ぶ別の脅威。差し迫ってはいないが移行を急げ' },
+          { label: '12月2日', heading: '大手9社が共同声明で支持', body: 'Amazon・Anthropic・Apple・Cloudflare・Google・Meta・Microsoft・OpenAI・Oracle が「できるだけ早く移行を」' },
           { label: '12月3日', heading: 'Cloudflare が完全移行を2027年末へ前倒し', body: 'AIを理由に、証明書も対象に。ドイツ BSI も「計画は縮むと考えよ」', accent: true },
         ]}
       />
