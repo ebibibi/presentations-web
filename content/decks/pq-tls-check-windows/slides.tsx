@@ -38,7 +38,7 @@ function OpeningSlide({ frame }: SlideRenderContext) {
         frame={frame}
         columns={[{ label: '要点', accent: true }]}
         rows={[
-          { label: '量子コンピュータ', cells: ['今の通信を録画しておき、将来まとめて解かれる'] },
+          { label: '量子コンピュータ', cells: ['今盗まれた暗号文が、将来まとめて解かれる'] },
           { label: 'AI', cells: ['人が知らなかった解き方を見つける。いつ来るか読めない'] },
           { label: '対策', cells: ['耐量子暗号と従来の暗号を組み合わせる（ハイブリッド）'] },
           { label: '確かめ方', cells: ['鍵交換が X25519MLKEM768 になっているか'] },
@@ -118,7 +118,7 @@ function PaintStep3Slide({ frame }: SlideRenderContext) {
         ]}
       />
       <Callout frame={frame} tone="warn" icon="⚛️" label="🟤 が共通鍵の元。通信路には一度も流れない">
-        <p>量子コンピュータは 🟠 から 🔴 を取り出せてしまう。だから録画された通信が危ない。</p>
+        <p>量子コンピュータは 🟠 から 🔴 を取り出せてしまう。だから今盗まれた暗号文が、将来読まれるおそれがある。</p>
       </Callout>
     </Slide>
   )
@@ -153,7 +153,7 @@ function TwoThreatsSlide({ frame }: SlideRenderContext) {
         rows={[
           { label: '何が起きる', cells: ['決まった解き方を高速に実行する', '人が知らなかった解き方を見つける'] },
           { label: 'いつ', cells: ['実機はまだ。各社は2029年ごろを目標に準備', 'いつ、どの暗号に来るか読めない'] },
-          { label: 'いまの状況', cells: ['「今録画して後で解く」が始まっているとされる', '見つかったのは耐量子の候補の弱点。実害はまだない'] },
+          { label: 'いまの状況', cells: ['「今盗んで、後で解く」攻撃が始まっているとされる', '見つかったのは耐量子の候補の弱点。実害はまだない'] },
         ]}
       />
       <Callout frame={frame} tone="good" icon="🛡️" label="答えは同じ">
