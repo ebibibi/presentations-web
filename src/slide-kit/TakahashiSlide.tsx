@@ -19,11 +19,16 @@ const LINE_HEIGHT = 1.12
 const MAX_FONT_SIZE = 220
 const MIN_FONT_SIZE = 96
 
-/** Width of one line in ems: full-width characters count 1, ASCII about 0.6. */
+/**
+ * Width of one line in ems at the 900 weight: full-width characters count 1,
+ * capitals and digits about 0.72, other ASCII about 0.58.
+ */
 function lineWidthEm(line: string) {
   let width = 0
   for (const char of line) {
-    width += char.charCodeAt(0) < 0x2000 ? 0.6 : 1
+    if (char.charCodeAt(0) >= 0x2000) width += 1
+    else if (/[A-Z0-9]/.test(char)) width += 0.72
+    else width += 0.58
   }
   return width
 }

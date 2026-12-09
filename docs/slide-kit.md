@@ -126,9 +126,10 @@ TakahashiSlide; TitleSlide works as its second slide.
 
 ### TakahashiSlide
 
-The first slide of every deck. A few words, as large as the canvas allows, and
-nothing else: no kicker, no lead, no table. It is read in one second and names
-the viewer and their situation in their own words.
+The opening run of every deck: one slide per short phrase, as large as the
+canvas allows, and nothing else: no kicker, no lead, no table. Several in a row
+tell the whole answer at a glance before the detailed slides start (see
+`pq-tls-check-windows`).
 
 ```tsx
 <TakahashiSlide frame={frame} heading={'パスワード\nまだ置いてる？'} />

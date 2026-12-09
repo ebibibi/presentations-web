@@ -1,7 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
-  AnswerSlide,
   Callout,
   ComparisonTable,
   DiagramFrame,
@@ -15,7 +14,14 @@ import {
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
-  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
+  { id: 'tk-quantum', render: (props) => <TakahashiSlide {...props} heading={'量子コンピュータ\n今盗んで\nあとで解く'} /> },
+  { id: 'tk-ai', render: (props) => <TakahashiSlide {...props} heading={'AIは\n新しい解き方を\n見つける'} /> },
+  { id: 'tk-answer', render: (props) => <TakahashiSlide {...props} heading={'答えは同じ\n耐量子暗号へ\n早く移る'} /> },
+  { id: 'tk-hybrid', render: (props) => <TakahashiSlide {...props} heading={'従来＋耐量子\nハイブリッド'} /> },
+  { id: 'tk-check', render: (props) => <TakahashiSlide {...props} heading={'確かめるのは\n鍵交換'} /> },
+  { id: 'tk-group', render: (props) => <TakahashiSlide {...props} heading={'X25519\nMLKEM768'} /> },
+  { id: 'tk-results', render: (props) => <TakahashiSlide {...props} heading={'Google・MSは対応\nGitHubはまだ'} /> },
+  { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\nしくみを解説'} /> },
   { id: 'tls-basics', render: (props) => <TlsBasicsSlide {...props} /> },
   { id: 'dh-1', render: (props) => <DhStep1Slide {...props} /> },
   { id: 'dh-2', render: (props) => <DhStep2Slide {...props} /> },
@@ -34,23 +40,6 @@ export const slides: SlideModule['slides'] = [
 
 function OpeningSlide({ frame }: SlideRenderContext) {
   return <TakahashiSlide frame={frame} heading={'その暗号\n量子とAIに\n耐える？'} />
-}
-
-function AnswerOpeningSlide({ frame }: SlideRenderContext) {
-  return (
-    <AnswerSlide frame={frame} kicker="耐量子暗号（PQC）2026年12月" heading="2つの脅威の答えは同じ。耐量子暗号へ早く移る">
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '要点', accent: true }]}
-        rows={[
-          { label: '量子コンピュータ', cells: ['今盗まれた暗号文が、将来まとめて解かれる'] },
-          { label: 'AI', cells: ['人が知らなかった解き方を見つける。いつ来るか読めない'] },
-          { label: '対策', cells: ['耐量子暗号と従来の暗号を組み合わせる（ハイブリッド）'] },
-          { label: '確かめ方', cells: ['鍵交換が X25519MLKEM768 になっているか'] },
-        ]}
-      />
-    </AnswerSlide>
-  )
 }
 
 function TlsBasicsSlide({ frame }: SlideRenderContext) {
