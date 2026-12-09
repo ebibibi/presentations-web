@@ -14,11 +14,39 @@ slides:
   - id: opening
     title: その暗号、量子とAIに耐える？
     durationInFrames: 150
-    notes: 大きな文字だけの1枚目。「その暗号 量子とAIに 耐える？」と問いかけ、答えは次のスライドで言う。
-  - id: answer
-    title: 2つの脅威の答えは同じ。耐量子暗号へ早く移る
-    durationInFrames: 300
-    notes: 暗号を揺るがす話が2つ並行している。1つは量子コンピュータ。暗号化された通信を今のうちに盗んで保存しておき、将来まとめて解く攻撃が心配されている。もう1つはAI。人が知らなかった数学の解き方を見つける力が出てきて、いつ、どの暗号に来るか読めない。どちらへの答えも同じで、耐量子暗号へ早く移ること。従来の暗号と組み合わせたハイブリッドにして、後から差し替えられるようにしておく。自分の通信が耐量子かどうかは、鍵交換が X25519MLKEM768 になっているかで確かめられる。
+    notes: 問いかけだけ。暗号を揺るがす話が2つ並行して進んでいる。
+  - id: tk-quantum
+    title: 量子コンピュータ：今盗んで、あとで解く
+    durationInFrames: 150
+    notes: 1つ目は量子コンピュータ。暗号化された通信を今のうちに盗んで保存しておき、将来まとめて解く攻撃が心配されている。
+  - id: tk-ai
+    title: AIは新しい解き方を見つける
+    durationInFrames: 150
+    notes: 2つ目はAI。人が知らなかった数学の解き方を見つける力が出てきた。いつ、どの暗号に来るか読めない。
+  - id: tk-answer
+    title: 答えは同じ。耐量子暗号へ早く移る
+    durationInFrames: 150
+    notes: どちらへの答えも同じで、耐量子暗号へ早く移ること。
+  - id: tk-hybrid
+    title: 従来＋耐量子のハイブリッド
+    durationInFrames: 150
+    notes: 従来の暗号と組み合わせたハイブリッドにして、後から差し替えられるようにしておく。
+  - id: tk-check
+    title: 確かめるのは鍵交換
+    durationInFrames: 150
+    notes: 自分の通信が耐量子かどうかは、鍵交換を見れば分かる。
+  - id: tk-group
+    title: X25519MLKEM768 なら耐量子
+    durationInFrames: 150
+    notes: 鍵交換が X25519MLKEM768 になっていれば耐量子。Windowsでの確かめ方は後半で実演する。
+  - id: tk-results
+    title: Google・Microsoftは対応、GitHubはまだ
+    durationInFrames: 150
+    notes: 2026年12月8日に測ったら、Google、Microsoft、Azureポータル、Cloudflare、Amazonは耐量子で繋がった。GitHubはまだ従来の方式だった。
+  - id: tk-next
+    title: ここからしくみを解説
+    durationInFrames: 150
+    notes: ここまでが結論。ここから、TLSの暗号のしくみ、鍵交換がどう変わってきたか、耐量子の鍵交換が何をしているかを順に説明する。
   - id: tls-basics
     title: TLS の暗号は3か所
     durationInFrames: 300
