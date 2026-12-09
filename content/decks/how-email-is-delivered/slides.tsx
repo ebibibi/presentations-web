@@ -1,7 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
-  AnswerSlide,
   Callout,
   CodeSlide,
   ComparisonTable,
@@ -17,7 +16,13 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
-  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
+  { id: 'tk-five', render: (props) => <TakahashiSlide {...props} heading={'答えは\n5つの段階'} /> },
+  { id: 'tk-submit', render: (props) => <TakahashiSlide {...props} heading={'① 預ける'} /> },
+  { id: 'tk-lookup', render: (props) => <TakahashiSlide {...props} heading={'② 調べる\nDNSで宛先を探す'} /> },
+  { id: 'tk-relay', render: (props) => <TakahashiSlide {...props} heading={'③ 配達'} /> },
+  { id: 'tk-check', render: (props) => <TakahashiSlide {...props} heading={'④ 確かめる\n本物の送り主？'} /> },
+  { id: 'tk-read', render: (props) => <TakahashiSlide {...props} heading={'⑤ 読む'} /> },
+  { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\n図で追う'} /> },
   { id: 'journey-map', render: (props) => <JourneySlide {...props} step={0} /> },
   { id: 'journey-submit', render: (props) => <JourneySlide {...props} step={1} /> },
   { id: 'journey-lookup', render: (props) => <JourneySlide {...props} step={2} /> },
@@ -87,24 +92,6 @@ const SOURCES = [
 
 function OpeningSlide({ frame }: SlideRenderContext) {
   return <TakahashiSlide frame={frame} heading={'メールは\nどこを通る？'} />
-}
-
-function AnswerOpeningSlide({ frame }: SlideRenderContext) {
-  return (
-    <AnswerSlide frame={frame} kicker="メールのしくみ 基礎から" heading="毎日使うのに、意外と知らない5つの段階">
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '答え', accent: true }]}
-        rows={[
-          { label: '① 預ける', cells: ['自分の送信サーバーにメールを渡す'] },
-          { label: '② 調べる', cells: ['宛先の受信サーバーをDNSのMXで探す'] },
-          { label: '③ 配達', cells: ['送信サーバーが相手の受信サーバーへ届ける'] },
-          { label: '④ 確かめる', cells: ['本物の送り主か（SPF・DKIM・DMARC）を調べる'] },
-          { label: '⑤ 読む', cells: ['相手がメールソフトで受信トレイを開く'] },
-        ]}
-      />
-    </AnswerSlide>
-  )
 }
 
 /* ---------- One email's journey: one fixed map, one step lit per slide ---------- */

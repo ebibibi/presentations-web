@@ -1,7 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideRenderContext, SlideModule } from '../../../src/types'
 import {
-  AnswerSlide,
   Callout,
   ComparisonTable,
   DiagramFrame,
@@ -18,7 +17,13 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
-  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
+  { id: 'tk-measured', render: (props) => <TakahashiSlide {...props} heading={'能力の伸びが\n前年の2倍'} /> },
+  { id: 'tk-cause', render: (props) => <TakahashiSlide {...props} heading={'理由は\nAIによる\n研究の自動化'} /> },
+  { id: 'tk-10x', render: (props) => <TakahashiSlide {...props} heading={'研究者は\n10倍速'} /> },
+  { id: 'tk-compound', render: (props) => <TakahashiSlide {...props} heading={'複利で効けば\n1年以内に\n超知能'} /> },
+  { id: 'tk-not-ready', render: (props) => <TakahashiSlide {...props} heading={'備えは\n追いついていない'} /> },
+  { id: 'tk-redacted', render: (props) => <TakahashiSlide {...props} heading={'肝心の証拠は\n黒塗り'} /> },
+  { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\n中身を解説'} /> },
   { id: 'source', render: (props) => <SourceSlide {...props} /> },
   { id: 'threshold', render: (props) => <ThresholdSlide {...props} /> },
   { id: 'findings', render: (props) => <FindingsSlide {...props} /> },
@@ -35,22 +40,6 @@ export const slides: SlideModule['slides'] = [
 
 function OpeningSlide({ frame }: SlideRenderContext) {
   return <TakahashiSlide frame={frame} heading={'AIの開発が\nAIで2倍速'} />
-}
-
-function AnswerOpeningSlide({ frame }: SlideRenderContext) {
-  return (
-    <AnswerSlide frame={frame} kicker="2026年11月 METRが報告書を公開" heading="素朴に外挿すると、1年以内に超知能">
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '記事の主張', accent: true }]}
-        rows={[
-          { label: '測定', cells: ['Anthropic の能力向上はこの1年で前年の約2倍速'] },
-          { label: '原因', cells: ['いまの速さの大部分はAIによる研究の自動化'] },
-          { label: '意味', cells: ['Anthropic 自身の「劇的な加速」の線はもう越えた'] },
-        ]}
-      />
-    </AnswerSlide>
-  )
 }
 
 function SourceSlide({ frame }: SlideRenderContext) {

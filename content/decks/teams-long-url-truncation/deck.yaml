@@ -14,13 +14,33 @@ tags:
   - ai-agent
 slides:
   - id: opening
-    title: Teamsで送ったリンクが開けない
+    title: "Teamsで送ったリンクが開けない"
     durationInFrames: 150
-    notes: 大きな文字だけの1枚目。「Teamsのリンク 相手は開けない」と問いかけ、答えは次のスライドで言う。
-  - id: answer
-    title: 犯人は「…」省略とコピー・引用の組み合わせ
-    durationInFrames: 300
-    notes: 冒頭で言い切る。Teamsで資料のURLを送ったのに、相手から「リンク先がない」と言われたことはないか。送った側のメッセージを開き直すと、ちゃんと開ける。でも相手の手元では開けない。原因は誰かの操作ミスではない。Teamsは長いURLを表示名にしていると、99文字と「…」で省略して表示する。そのメッセージがコピーや引用で運ばれると、運ばれるのは見えている文字。貼り付け先でTeamsがリンクを作り直した時点で、リンク先そのものが「…」で終わる、存在しないURLになる。Microsoftは仕様と回答していて、無効にする設定は無い。防ぎ方はシンプルで、長いURLには「資料はこちら」のような短い名前を付けてリンクにする。今日はこれが起きた経緯、仕組み、実際のデータ、防ぎ方を全部話す。
+    notes: "問いかけだけ。Teamsで資料のURLを送ったのに、相手から「リンク先がない」と言われたことはないか。"
+  - id: tk-ellipsis
+    title: "犯人は「…」の省略"
+    durationInFrames: 150
+    notes: "原因は誰かの操作ミスではない。Teamsは長いURLを表示名にしていると、99文字と「…」で省略して表示する。"
+  - id: tk-carried
+    title: "コピー・引用で「…」ごと運ばれる"
+    durationInFrames: 150
+    notes: "そのメッセージがコピーや引用で運ばれると、運ばれるのは見えている文字。"
+  - id: tk-broken
+    title: "リンク先が「…」で終わる"
+    durationInFrames: 150
+    notes: "貼り付け先でTeamsがリンクを作り直した時点で、リンク先そのものが「…」で終わる、存在しないURLになる。"
+  - id: tk-by-design
+    title: "Microsoftの回答は「仕様」"
+    durationInFrames: 150
+    notes: "Microsoftは仕様と回答していて、無効にする設定は無い。"
+  - id: tk-fix
+    title: "防ぎ方：短い名前を付けてリンクにする"
+    durationInFrames: 150
+    notes: "防ぎ方はシンプルで、長いURLには「資料はこちら」のような短い名前を付けてリンクにする。"
+  - id: tk-next
+    title: "ここから経緯と証拠"
+    durationInFrames: 150
+    notes: "ここまでが結論。ここから、これが起きた経緯、仕組み、実際のデータ、防ぎ方を全部話す。"
   - id: my-story
     title: 私のAIエージェントが送ったリンクが壊れた
     durationInFrames: 300

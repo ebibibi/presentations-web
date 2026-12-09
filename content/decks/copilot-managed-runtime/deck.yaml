@@ -14,18 +14,37 @@ tags:
   - microsoft
 slides:
   - id: opening
-    title: 前回の「誰か作って」は、もうあった
+    title: "前回の「誰か作って」は、もうあった"
     durationInFrames: 150
-    notes: 大きな文字だけの1枚目。「「誰か作って」 もうあった」と問いかけ、答えは次のスライドで言う。
-  - id: answer
-    title: Copilot Code ＋ Managed Runtime ─ 作る入口と、統制つきの置き場所
-    durationInFrames: 300
-    notes: |-
-      【えびフライ司会で入る】
-      えびフライ：「胡田さん、前回『誰か作ってみませんか』って言ってたよね？ それ、もうあるらしいよ！」
-      胡田：Microsoftの答えは、Copilot Codeで作って、Copilot Managed Runtimeで配る組み合わせでした。
-      9月にプレビューが始まり、11月17日のIgniteではRuntimeのGAと展開開始を発表。Codeは今後数週間でGA予定です。
-      最初に答えを出してから、前回の話、コメントで教えてもらった経緯、新発表、仕組みの順で話します。実機検証ではなく公式資料の調査です。
+    notes: "【えびフライ司会で入る】えびフライ：「胡田さん、前回『誰か作ってみませんか』って言ってたよね？ それ、もうあるらしいよ！」"
+  - id: tk-code
+    title: "Copilot Codeで作る"
+    durationInFrames: 150
+    notes: "Microsoftの答えは2つの組み合わせ。まずCopilot Codeで、自然言語でアプリを作る。"
+  - id: tk-runtime
+    title: "Copilot Managed Runtimeで配る"
+    durationInFrames: 150
+    notes: "作ったアプリは、Copilot Managed Runtimeという統制つきの置き場所で社内に配る。"
+  - id: tk-ga
+    title: "11月17日、RuntimeがGA"
+    durationInFrames: 150
+    notes: "9月にプレビューが始まり、11月17日のIgniteでRuntimeのGAと展開開始を発表。Codeは今後数週間でGA予定。"
+  - id: tk-governed
+    title: "通信もデータも最初から絞られている"
+    durationInFrames: 150
+    notes: "外への通信は既定で制限され、データ接続は許可されたコネクタだけ。共有してもデータの権限は渡らない。"
+  - id: tk-vs-azure
+    title: "Azureをそのまま渡すより統制が効く"
+    durationInFrames: 150
+    notes: "Azureのサブスクリプションを各自に渡すより、はるかに統制された形。前回ほしいと言ったものにかなり近い。"
+  - id: tk-money
+    title: "作るのと使うのは別のメーター"
+    durationInFrames: 150
+    notes: "お金は、作る側と使う側で別のメーター。コメントでいただいた「従量課金がもやっと」も後で詳しく見る。"
+  - id: tk-next
+    title: "ここから中身を解説"
+    durationInFrames: 150
+    notes: "ここまでが結論。ここから、前回の話、コメント、Igniteで変わったこと、中身と統制とお金を順に説明する。実機では試していない、ドキュメントだけの調査。"
   - id: last-time
     title: 前回の最後に言ったこと
     durationInFrames: 300

@@ -1,7 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
-  AnswerSlide,
   Callout,
   ComparisonTable,
   CtaSlide,
@@ -19,7 +18,12 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
-  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
+  { id: 'tk-ellipsis', render: (props) => <TakahashiSlide {...props} heading={'犯人は\n「…」の省略'} /> },
+  { id: 'tk-carried', render: (props) => <TakahashiSlide {...props} heading={'コピー・引用で\n「…」ごと運ばれる'} /> },
+  { id: 'tk-broken', render: (props) => <TakahashiSlide {...props} heading={'リンク先が\n「…」で終わる'} /> },
+  { id: 'tk-by-design', render: (props) => <TakahashiSlide {...props} heading={'Microsoftは\n「仕様」'} /> },
+  { id: 'tk-fix', render: (props) => <TakahashiSlide {...props} heading={'防ぎ方\n短い名前で\nリンクにする'} /> },
+  { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\n経緯と証拠'} /> },
   { id: 'my-story', render: (props) => <MyStorySlide {...props} /> },
   { id: 'two-faces', render: (props) => <TwoFacesSlide {...props} /> },
   { id: 'break-send', render: (props) => <BreakSlide {...props} active={0} /> },
@@ -160,23 +164,6 @@ function BreakFlow({ frame, active, steps }: { frame: number; active: number; st
 
 function OpeningSlide({ frame }: SlideRenderContext) {
   return <TakahashiSlide frame={frame} heading={'Teamsのリンク\n相手は開けない'} />
-}
-
-function AnswerOpeningSlide({ frame }: SlideRenderContext) {
-  return (
-    <AnswerSlide frame={frame} kicker="Microsoft Teams ─ 長いURLの「…」省略" heading="犯人は「…」省略とコピー・引用の組み合わせ">
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '結論', accent: true }]}
-        rows={[
-          { label: '何が起きる', cells: ['99文字＋「…」の表示が引用・コピーで運ばれ、「…」で終わるリンクに作り直される'] },
-          { label: '誰のせい', cells: ['送った人でも受け取った人でもない'] },
-          { label: 'Microsoft', cells: ['仕様（by design）。無効にする設定は無い'] },
-          { label: '防ぎ方', cells: ['「資料はこちら」のような短い名前を付けてリンクにする'] },
-        ]}
-      />
-    </AnswerSlide>
-  )
 }
 
 function MyStorySlide({ frame }: SlideRenderContext) {

@@ -1,7 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
-  AnswerSlide,
   Callout,
   ComparisonTable,
   CtaSlide,
@@ -16,7 +15,11 @@ import {
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
-  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
+  { id: 'tk-cant', render: (props) => <TakahashiSlide {...props} heading={'巧妙な標的型は\n人間には\n見抜けない'} /> },
+  { id: 'tk-evidence', render: (props) => <TakahashiSlide {...props} heading={'約2万人の実験\n訓練の効果は\nほぼゼロ'} /> },
+  { id: 'tk-fix', render: (props) => <TakahashiSlide {...props} heading={'だまされても\n被害が出ない\n認証へ'} /> },
+  { id: 'tk-passkey', render: (props) => <TakahashiSlide {...props} heading={'パスキー\nFIDO2'} /> },
+  { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\n詳しく話す'} /> },
   { id: 'cta-intro', render: (props) => <CtaSlide {...props} /> },
   { id: 'confession', render: (props) => <ConfessionSlide {...props} /> },
   { id: 'cant-notice', render: (props) => <CantNoticeSlide {...props} /> },
@@ -60,22 +63,6 @@ const SOURCES = [
 
 function OpeningSlide({ frame }: SlideRenderContext) {
   return <TakahashiSlide frame={frame} heading={'メール訓練は\n守ってるふり'} />
-}
-
-function AnswerOpeningSlide({ frame }: SlideRenderContext) {
-  return (
-    <AnswerSlide frame={frame} kicker="「怪しいと思ったら報告」はもう通用しない" heading="先にやるべきは、フィッシング耐性のある認証の強制">
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '答え', accent: true }]}
-        rows={[
-          { label: '気づけない', cells: ['巧妙な標的型は人間には見抜けない'] },
-          { label: '効かない', cells: ['約2万人の実験で効果はほぼゼロ'] },
-          { label: '先にやること', cells: ['だまされても被害が出ない認証'] },
-        ]}
-      />
-    </AnswerSlide>
-  )
 }
 
 function ConfessionSlide({ frame }: SlideRenderContext) {

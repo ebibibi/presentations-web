@@ -15,17 +15,33 @@ tags:
   - google
 slides:
   - id: opening
-    title: Claude CodeからGeminiを呼んでも、もうBANされない
+    title: "Claude CodeからGeminiを呼んでも、もうBANされない"
     durationInFrames: 150
-    notes: 大きな文字だけの1枚目。「Gemini呼んでも もうBANされない」と問いかけ、答えは次のスライドで言う。
-  - id: answer
-    title: agy -p をツールとして呼ぶのは、規約で明文の「許可」に
-    durationInFrames: 300
-    notes: |-
-      最初に言い切る。12月1日、Google Antigravityの利用規約が変わった。
-      Claude CodeやCodex CLIから、Antigravityを「ツール」や「サブエージェント」として呼ぶこと、CLIのヘッドレスモード、つまり agy -p で使うことが、規約に明文で「許可」と書かれた。
-      しかも、違反したときに止まるのはAntigravityだけ。Googleアカウント全体には影響しない、とまで書いてある。
-      ただし何でもOKではない。まだ禁止のことが3つある。今日はそこまで話す。
+    notes: "問いかけだけ。Claude CodeからGeminiを呼んでも、もうBANされない。"
+  - id: tk-changed
+    title: "12月1日、Antigravityの規約が変わった"
+    durationInFrames: 150
+    notes: "12月1日、Google Antigravityの利用規約が変わった。"
+  - id: tk-allowed
+    title: "agy -p をツールとして呼ぶのは明文で許可"
+    durationInFrames: 150
+    notes: "Claude CodeやCodex CLIから、Antigravityをツールやサブエージェントとして呼ぶこと、agy -p のヘッドレスモードで使うことが、規約に明文で許可と書かれた。"
+  - id: tk-account
+    title: "違反しても止まるのはAntigravityだけ"
+    durationInFrames: 150
+    notes: "違反したときに止まるのはAntigravityだけ。Googleアカウント全体には影響しない、とまで書いてある。"
+  - id: tk-ng
+    title: "まだ禁止：トークン抜き出し、中継、共有・転売"
+    durationInFrames: 150
+    notes: "ただし何でもOKではない。OAuthトークンの抜き出し、素のモデルプロキシ化、利用枠の共有や転売は禁止のまま。"
+  - id: tk-rule
+    title: "agy -p に仕事を丸ごと任せるのはOK"
+    durationInFrames: 150
+    notes: "覚え方は、agy -p に仕事を丸ごと任せるのはOK、agyをGeminiの安い中継にしてトークンだけ吸うのはNG。"
+  - id: tk-next
+    title: "ここから規約を読む"
+    durationInFrames: 150
+    notes: "ここまでが結論。ここから、きっかけのポスト、改定前後の条文、OKとNGの流れを順に見ていく。"
   - id: source
     title: きっかけはXのポスト
     durationInFrames: 240
