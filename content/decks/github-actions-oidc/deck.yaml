@@ -1,5 +1,5 @@
 slug: github-actions-oidc
-title: GitHub Actions × OIDC｜パスワードを置かずにAzureへデプロイできる理由（IDトークンの中身と署名の検証）
+title: OIDCって何？｜GitHub Actionsで理解する「署名つきの身分証」（IDトークンの中身と署名の検証）
 summary: GitHub ActionsからAzureへデプロイするとき、OIDCを使えばGitHubにパスワード（クライアントシークレット）を置かずに済みます。ワークフローは実行のたびにGitHubから「署名つきの身分証」＝IDトークン（JWT）を受け取り、Entra IDはGitHubの公開鍵で署名を確かめ、中身のsub（リポジトリ・ブランチ・環境）が事前に登録した条件と合うときだけ、短時間のアクセストークンを渡します。トークンに何が書いてあるか、なぜ中身を誰でも読めるのに偽造できないのか、受け取る側が何を確かめるのかを図で追います。
 status: draft
 visibility: public
@@ -16,9 +16,17 @@ tags:
   - azure
 slides:
   - id: opening
-    title: "GitHubにパスワード、まだ置いてる？"
+    title: "OIDCって何？"
     durationInFrames: 150
-    notes: "問いかけだけ。GitHub ActionsからAzureにデプロイするのに、GitHubにパスワードを置いていないか。"
+    notes: "問いかけだけ。OIDC、OpenID Connect。よく聞くけれど、何者なのかを説明できるだろうか。"
+  - id: tk-answer
+    title: "「誰か」を証明するしくみ"
+    durationInFrames: 150
+    notes: "答えを先に言う。OIDCは、相手が誰なのかを、署名つきの身分証で証明するしくみ。パスワードを見せる代わりに、信頼できる発行元が出した身分証を見せる。"
+  - id: tk-subject
+    title: "今日の題材はGitHub Actions"
+    durationInFrames: 150
+    notes: "抽象的に話すと分かりにくいので、今日はGitHub ActionsからAzureにデプロイする場面を題材にする。ここでOIDCを使うと何が起きるのかを追う。"
   - id: tk-no-password
     title: "GitHubからAzureへ、パスワードは要らない"
     durationInFrames: 150

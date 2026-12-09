@@ -17,6 +17,8 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'tk-answer', render: (props) => <TakahashiSlide {...props} heading={'「誰か」を\n証明する\nしくみ'} /> },
+  { id: 'tk-subject', render: (props) => <TakahashiSlide {...props} heading={'題材は\nGitHub Actions'} /> },
   { id: 'tk-no-password', render: (props) => <TakahashiSlide {...props} heading={'GitHubから\nAzureへ\nパスワード不要'} /> },
   { id: 'tk-id-card', render: (props) => <TakahashiSlide {...props} heading={'代わりに\n署名つきの\n身分証'} /> },
   { id: 'tk-verify', render: (props) => <TakahashiSlide {...props} heading={'Entra IDが\n公開鍵で\n確かめる'} /> },
@@ -74,7 +76,7 @@ const SOURCES = [
 ]
 
 function OpeningSlide({ frame }: SlideRenderContext) {
-  return <TakahashiSlide frame={frame} heading={'パスワード\nまだ置いてる？'} />
+  return <TakahashiSlide frame={frame} heading={'OIDCって\n何？'} />
 }
 
 function OldWaySlide({ frame }: SlideRenderContext) {
