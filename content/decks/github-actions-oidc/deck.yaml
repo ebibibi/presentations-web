@@ -1,8 +1,9 @@
 slug: github-actions-oidc
 title: OIDCって何？｜GitHub Actionsで理解する「署名つきの身分証」（IDトークンの中身と署名の検証）
 summary: GitHub ActionsからAzureへデプロイするとき、OIDCを使えばGitHubにパスワード（クライアントシークレット）を置かずに済みます。ワークフローは実行のたびにGitHubから「署名つきの身分証」＝IDトークン（JWT）を受け取り、Entra IDはGitHubの公開鍵で署名を確かめ、中身のsub（リポジトリ・ブランチ・環境）が事前に登録した条件と合うときだけ、短時間のアクセストークンを渡します。トークンに何が書いてあるか、なぜ中身を誰でも読めるのに偽造できないのか、受け取る側が何を確かめるのかを図で追います。
-status: draft
+status: public
 visibility: public
+thumbnail: /thumbs/github-actions-oidc.jpg
 canvas: standard
 createdAt: "2026-12-08"
 updatedAt: "2026-12-08"
