@@ -136,6 +136,35 @@
   margin-top: 10px;
 }
 
+/* ── Takahashi slide ─────────────────────────────────────────────────── */
+
+.sk-takahashi-slide {
+  align-items: center;
+  text-align: center;
+}
+
+.sk-takahashi {
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  margin: 0;
+  max-width: none;
+  position: relative;
+  z-index: 2;
+}
+
+.sk-takahashi .sk-line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* ── Answer slide ───────────────────────────────────────────────────── */
+
+.sk-answer-detail {
+  margin-top: 40px;
+  position: relative;
+  z-index: 2;
+}
+
 /* ── Hook slide ──────────────────────────────────────────────────────── */
 
 .sk-hook {

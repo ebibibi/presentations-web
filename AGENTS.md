@@ -124,12 +124,15 @@ When asked to create a new deck:
 
 Order the slides for retention, not for completeness. This ordering held viewers at roughly twice the channel's usual rate:
 
-1. State the answer to the title in the first one or two slides: what happened and why it matters. Move introductions later.
-   Write the concrete answers on the slide ("change the password, call the card issuer"), not section labels
-   ("what to do right after"); `TitleSlide` points pull toward labels, so do not use it for this slide.
-   Use `HookSlide`: the biggest text on the first slide names the viewer and their situation
-   ("あなたの個人情報が漏れたら？"), so viewers recognise it is about them before anything else.
-   The answer goes directly under it. This applies to every deck that backs a video.
+1. Open in the Takahashi method, then answer on the second slide.
+   The first slide is `TakahashiSlide`: a few words, two or three short lines, set as large as the canvas allows,
+   and nothing else — no kicker, no lead, no table. It names the viewer and their situation in their own words
+   ("パスワード\nまだ置いてる？"), so they recognise it is about them in one second.
+   The second slide is `AnswerSlide`: the answer to that question as the headline, with the detail under it.
+   Write the concrete answers on it ("change the password, call the card issuer"), not section labels
+   ("what to do right after"). Do not put the answer table on the first slide (`HookSlide` did, and it read as
+   a wall of text), and do not open with `TitleSlide` points. This applies to every deck, not only decks that
+   back a video.
 2. Include a personal-stake slide when there is one ("I used to recommend the opposite").
 3. Tell the core as a timeline (trigger, escalation, official announcement) so each slide raises "what happened next?".
 4. Keep generic design advice short and close with a short "check this today" list.

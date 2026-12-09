@@ -1,13 +1,14 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideRenderContext, SlideModule } from '../../../src/types'
 import {
+  AnswerSlide,
   Callout,
   ComparisonTable,
   DiagramFrame,
   FlowDiagram,
-  HookSlide,
   Slide,
   SlideHeading,
+  TakahashiSlide,
   Terminal,
   Timeline,
   useEnter,
@@ -17,6 +18,7 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
   { id: 'old-way', render: (props) => <OldWaySlide {...props} /> },
   { id: 'analogy', render: (props) => <AnalogySlide {...props} /> },
   { id: 'jwt-shape', render: (props) => <JwtShapeSlide {...props} /> },
@@ -67,13 +69,12 @@ const SOURCES = [
 ]
 
 function OpeningSlide({ frame }: SlideRenderContext) {
+  return <TakahashiSlide frame={frame} heading={'パスワード\nまだ置いてる？'} />
+}
+
+function AnswerOpeningSlide({ frame }: SlideRenderContext) {
   return (
-    <HookSlide
-      frame={frame}
-      kicker="GitHub Actions × OIDC"
-      heading={'GitHubに\nパスワード、まだ置いてる？'}
-      lead="毎回その場で発行される「署名つきの身分証」でログインできる"
-    >
+    <AnswerSlide frame={frame} kicker="GitHub Actions × OIDC" heading="毎回その場で発行される「署名つきの身分証」でログインできる">
       <ComparisonTable
         frame={frame}
         columns={[{ label: '答え', accent: true }]}
@@ -84,7 +85,7 @@ function OpeningSlide({ frame }: SlideRenderContext) {
           { label: '残る秘密', cells: ['なし。身分証は数分、アクセストークンは1時間ほどで切れる'] },
         ]}
       />
-    </HookSlide>
+    </AnswerSlide>
   )
 }
 

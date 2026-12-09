@@ -14,7 +14,11 @@ tags:
 slides:
   - id: opening
     title: 標的型メール訓練はもう通用しない
-    durationInFrames: 240
+    durationInFrames: 150
+    notes: 大きな文字だけの1枚目。「メール訓練は 守ってるふり」と問いかけ、答えは次のスライドで言う。
+  - id: answer
+    title: 先にやるべきは、フィッシング耐性のある認証の強制
+    durationInFrames: 300
     notes: 冒頭で言い切る。人間は巧妙な標的型に気づけない。訓練と報告で守っているふりをする前に、フィッシング耐性のある認証を強制せよ。
   - id: cta-intro
     title: 応援お願いします！

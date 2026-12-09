@@ -14,7 +14,11 @@ tags:
 slides:
   - id: opening
     title: AIが、AIを作る速さを2倍にした
-    durationInFrames: 240
+    durationInFrames: 150
+    notes: 大きな文字だけの1枚目。「AIの開発が AIで2倍速」と問いかけ、答えは次のスライドで言う。
+  - id: answer
+    title: 素朴に外挿すると、1年以内に超知能
+    durationInFrames: 300
     notes: 冒頭で言い切る。METR の報告書によると、Anthropic の能力向上はこの1年で前年の約2倍速になり、いまの速さの大部分は AI による自動化のおかげ。著者の Ajeya Cotra 氏は、これで Anthropic 自身の「劇的な加速」のしきい値はもう越えたと読む。加速が複利で効けば、素朴な外挿では1年以内に超知能。
   - id: source
     title: 元ネタ：落合陽一さんの「さようならホモサピエンス」

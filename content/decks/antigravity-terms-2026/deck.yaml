@@ -16,6 +16,10 @@ tags:
 slides:
   - id: opening
     title: Claude CodeからGeminiを呼んでも、もうBANされない
+    durationInFrames: 150
+    notes: 大きな文字だけの1枚目。「Gemini呼んでも もうBANされない」と問いかけ、答えは次のスライドで言う。
+  - id: answer
+    title: agy -p をツールとして呼ぶのは、規約で明文の「許可」に
     durationInFrames: 300
     notes: |-
       最初に言い切る。12月1日、Google Antigravityの利用規約が変わった。

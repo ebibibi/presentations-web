@@ -1,19 +1,21 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
+  AnswerSlide,
   Callout,
   ComparisonTable,
   DiagramFrame,
   FlowDiagram,
-  HookSlide,
   Slide,
   SlideHeading,
+  TakahashiSlide,
   Terminal,
   Timeline,
 } from '../../../src/slide-kit'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
   { id: 'tls-basics', render: (props) => <TlsBasicsSlide {...props} /> },
   { id: 'dh-1', render: (props) => <DhStep1Slide {...props} /> },
   { id: 'dh-2', render: (props) => <DhStep2Slide {...props} /> },
@@ -31,13 +33,12 @@ export const slides: SlideModule['slides'] = [
 ]
 
 function OpeningSlide({ frame }: SlideRenderContext) {
+  return <TakahashiSlide frame={frame} heading={'その暗号\n量子とAIに\n耐える？'} />
+}
+
+function AnswerOpeningSlide({ frame }: SlideRenderContext) {
   return (
-    <HookSlide
-      frame={frame}
-      kicker="耐量子暗号（PQC）2026年12月"
-      heading={'その暗号、\n量子とAIに耐える？'}
-      lead="2つの脅威の答えは同じ。耐量子暗号へ早く移る"
-    >
+    <AnswerSlide frame={frame} kicker="耐量子暗号（PQC）2026年12月" heading="2つの脅威の答えは同じ。耐量子暗号へ早く移る">
       <ComparisonTable
         frame={frame}
         columns={[{ label: '要点', accent: true }]}
@@ -48,7 +49,7 @@ function OpeningSlide({ frame }: SlideRenderContext) {
           { label: '確かめ方', cells: ['鍵交換が X25519MLKEM768 になっているか'] },
         ]}
       />
-    </HookSlide>
+    </AnswerSlide>
   )
 }
 

@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
+  AnswerSlide,
   Callout,
   ComparisonTable,
   CtaSlide,
@@ -9,12 +10,13 @@ import {
   Quote,
   Slide,
   SlideHeading,
+  TakahashiSlide,
   Timeline,
-  TitleSlide,
 } from '../../../src/slide-kit'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
   { id: 'cta-intro', render: (props) => <CtaSlide {...props} /> },
   { id: 'confession', render: (props) => <ConfessionSlide {...props} /> },
   { id: 'cant-notice', render: (props) => <CantNoticeSlide {...props} /> },
@@ -57,18 +59,22 @@ const SOURCES = [
 ]
 
 function OpeningSlide({ frame }: SlideRenderContext) {
+  return <TakahashiSlide frame={frame} heading={'メール訓練は\n守ってるふり'} />
+}
+
+function AnswerOpeningSlide({ frame }: SlideRenderContext) {
   return (
-    <TitleSlide
-      frame={frame}
-      kicker="「怪しいと思ったら報告」はもう通用しない"
-      heading={'標的型メール訓練は\n守っているふり'}
-      lead="先にやるべきは、フィッシング耐性のある認証の強制"
-      points={[
-        { step: '01', heading: '気づけない', body: '巧妙な標的型は人間には見抜けない' },
-        { step: '02', heading: '効かない', body: '約2万人の実験で効果はほぼゼロ' },
-        { step: '03', heading: '先にやること', body: 'だまされても被害が出ない認証' },
-      ]}
-    />
+    <AnswerSlide frame={frame} kicker="「怪しいと思ったら報告」はもう通用しない" heading="先にやるべきは、フィッシング耐性のある認証の強制">
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '答え', accent: true }]}
+        rows={[
+          { label: '気づけない', cells: ['巧妙な標的型は人間には見抜けない'] },
+          { label: '効かない', cells: ['約2万人の実験で効果はほぼゼロ'] },
+          { label: '先にやること', cells: ['だまされても被害が出ない認証'] },
+        ]}
+      />
+    </AnswerSlide>
   )
 }
 

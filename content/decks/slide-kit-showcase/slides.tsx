@@ -15,6 +15,7 @@ import {
   SectionDivider,
   Slide,
   SlideHeading,
+  TakahashiSlide,
   Timeline,
   TitleSlide,
   VideoSlide
@@ -26,6 +27,7 @@ import {
  */
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'title', render: (props) => <TitleDemoSlide {...props} /> },
   { id: 'hook', render: (props) => <HookShowcaseSlide {...props} /> },
   { id: 'why', render: (props) => <WhySlide {...props} /> },
   { id: 'divider-structure', render: (props) => <DividerSlide {...props} /> },
@@ -43,6 +45,10 @@ export const slides: SlideModule['slides'] = [
 ]
 
 function OpeningSlide({ frame }: SlideRenderContext) {
+  return <TakahashiSlide frame={frame} heading={'スライドは\n部品で作る'} />
+}
+
+function TitleDemoSlide({ frame }: SlideRenderContext) {
   return (
     <TitleSlide
       frame={frame}

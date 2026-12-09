@@ -1,14 +1,15 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
+  AnswerSlide,
   Callout,
   CodeSlide,
   ComparisonTable,
   DiagramFrame,
   FlowDiagram,
-  HookSlide,
   Slide,
   SlideHeading,
+  TakahashiSlide,
   Timeline,
   useEnter,
 } from '../../../src/slide-kit'
@@ -16,6 +17,7 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
   { id: 'journey-map', render: (props) => <JourneySlide {...props} step={0} /> },
   { id: 'journey-submit', render: (props) => <JourneySlide {...props} step={1} /> },
   { id: 'journey-lookup', render: (props) => <JourneySlide {...props} step={2} /> },
@@ -84,13 +86,12 @@ const SOURCES = [
 ]
 
 function OpeningSlide({ frame }: SlideRenderContext) {
+  return <TakahashiSlide frame={frame} heading={'メールは\nどこを通る？'} />
+}
+
+function AnswerOpeningSlide({ frame }: SlideRenderContext) {
   return (
-    <HookSlide
-      frame={frame}
-      kicker="メールのしくみ 基礎から"
-      heading={'送信ボタンのあと、\nメールはどこを通る？'}
-      lead="毎日使うのに、意外と知らない5つの段階"
-    >
+    <AnswerSlide frame={frame} kicker="メールのしくみ 基礎から" heading="毎日使うのに、意外と知らない5つの段階">
       <ComparisonTable
         frame={frame}
         columns={[{ label: '答え', accent: true }]}
@@ -102,7 +103,7 @@ function OpeningSlide({ frame }: SlideRenderContext) {
           { label: '⑤ 読む', cells: ['相手がメールソフトで受信トレイを開く'] },
         ]}
       />
-    </HookSlide>
+    </AnswerSlide>
   )
 }
 

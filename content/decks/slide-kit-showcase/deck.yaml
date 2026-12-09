@@ -13,6 +13,10 @@ tags:
 slides:
   - id: opening
     title: スライド部品ライブラリ
+    durationInFrames: 150
+    notes: TakahashiSlide の見本。1枚目は大きな文字だけ。
+  - id: title
+    title: TitleSlide
     durationInFrames: 170
     notes: src/slide-kit の入口。このデッキ自体が部品の実物見本で、docs/slide-kit.md と対で読む。29デッキ中24デッキが同じ entrance / lift をコピーしていた状態を、共通部品に寄せるのが目的。
   - id: hook

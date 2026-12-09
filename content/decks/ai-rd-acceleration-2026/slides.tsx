@@ -1,15 +1,16 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideRenderContext, SlideModule } from '../../../src/types'
 import {
+  AnswerSlide,
   Callout,
   ComparisonTable,
   DiagramFrame,
   FlowDiagram,
-  HookSlide,
   Quote,
   SectionDivider,
   Slide,
   SlideHeading,
+  TakahashiSlide,
   Timeline,
   useStagger,
 } from '../../../src/slide-kit'
@@ -17,6 +18,7 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
   { id: 'source', render: (props) => <SourceSlide {...props} /> },
   { id: 'threshold', render: (props) => <ThresholdSlide {...props} /> },
   { id: 'findings', render: (props) => <FindingsSlide {...props} /> },
@@ -32,13 +34,12 @@ export const slides: SlideModule['slides'] = [
 ]
 
 function OpeningSlide({ frame }: SlideRenderContext) {
+  return <TakahashiSlide frame={frame} heading={'AIの開発が\nAIで2倍速'} />
+}
+
+function AnswerOpeningSlide({ frame }: SlideRenderContext) {
   return (
-    <HookSlide
-      frame={frame}
-      kicker="2026年11月 METRが報告書を公開"
-      heading={'AIが、AIを作る\n速さを2倍にした'}
-      lead="素朴に外挿すると、1年以内に超知能"
-    >
+    <AnswerSlide frame={frame} kicker="2026年11月 METRが報告書を公開" heading="素朴に外挿すると、1年以内に超知能">
       <ComparisonTable
         frame={frame}
         columns={[{ label: '記事の主張', accent: true }]}
@@ -48,7 +49,7 @@ function OpeningSlide({ frame }: SlideRenderContext) {
           { label: '意味', cells: ['Anthropic 自身の「劇的な加速」の線はもう越えた'] },
         ]}
       />
-    </HookSlide>
+    </AnswerSlide>
   )
 }
 
