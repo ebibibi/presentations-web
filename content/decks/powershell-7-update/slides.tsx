@@ -1,7 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
-  AnswerSlide,
   Callout,
   CodeSlide,
   ComparisonTable,
@@ -17,7 +16,12 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
-  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
+  { id: 'tk-51', render: (props) => <TakahashiSlide {...props} heading={'5.1は\n7にならない'} /> },
+  { id: 'tk-eol', render: (props) => <TakahashiSlide {...props} heading={'7.4・7.5は\nサポート終了'} /> },
+  { id: 'tk-no-msi', render: (props) => <TakahashiSlide {...props} heading={'7.7から\nMSIがない'} /> },
+  { id: 'tk-stuck', render: (props) => <TakahashiSlide {...props} heading={'MSIの人は\nwinget upgradeで\n止まる'} /> },
+  { id: 'tk-check', render: (props) => <TakahashiSlide {...props} heading={'まず確かめる\n$PSVersionTable'} /> },
+  { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\n実機で解説'} /> },
   { id: 'confession', render: (props) => <ConfessionSlide {...props} /> },
   { id: 'lanes-1', render: (props) => <LaneStepSlide {...props} active={0} /> },
   { id: 'lanes-2', render: (props) => <LaneStepSlide {...props} active={1} /> },
@@ -292,23 +296,6 @@ function ReinstallStepSlide({ frame, active }: SlideRenderContext & { active: nu
 
 function OpeningSlide({ frame }: SlideRenderContext) {
   return <TakahashiSlide frame={frame} heading={'PowerShell\n最新のつもり？'} />
-}
-
-function AnswerOpeningSlide({ frame }: SlideRenderContext) {
-  return (
-    <AnswerSlide frame={frame} kicker="2026年12月 PowerShell 7 の更新" heading="MSI なら、winget upgrade で 7.7 に上がらない">
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '結論', accent: true }]}
-        rows={[
-          { label: '5.1 は', cells: ['更新しても 7 にならない。7 は横に並べて入れる別のソフト'] },
-          { label: '7.4・7.5 は', cells: ['2026年11月10日でサポート終了。いまの LTS は 7.6'] },
-          { label: 'MSI の人は', cells: ['winget upgrade の一覧に 7.7 が出るのに、実行すると止まる'] },
-          { label: '今日やること', cells: ['$PSVersionTable と $PSHOME を見る'] },
-        ]}
-      />
-    </AnswerSlide>
-  )
 }
 
 function ConfessionSlide({ frame }: SlideRenderContext) {

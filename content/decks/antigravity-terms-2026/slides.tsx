@@ -1,7 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
-  AnswerSlide,
   Callout,
   ComparisonTable,
   Slide,
@@ -14,7 +13,12 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
-  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
+  { id: 'tk-changed', render: (props) => <TakahashiSlide {...props} heading={'12月1日\n規約が変わった'} /> },
+  { id: 'tk-allowed', render: (props) => <TakahashiSlide {...props} heading={'agy -p を\nツールとして呼ぶ\n明文で許可'} /> },
+  { id: 'tk-account', render: (props) => <TakahashiSlide {...props} heading={'止まっても\nGoogleアカウントは\n無事'} /> },
+  { id: 'tk-ng', render: (props) => <TakahashiSlide {...props} heading={'まだNG\nトークン抜き出し\n中継・転売'} /> },
+  { id: 'tk-rule', render: (props) => <TakahashiSlide {...props} heading={'仕事を丸ごと\n任せるならOK'} /> },
+  { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\n規約を読む'} /> },
   { id: 'source', render: (props) => <SourceSlide {...props} /> },
   { id: 'confession', render: (props) => <ConfessionSlide {...props} /> },
   { id: 'timeline', render: (props) => <TimelineSlide {...props} /> },
@@ -57,22 +61,6 @@ const SOURCES = [
 
 function OpeningSlide({ frame }: SlideRenderContext) {
   return <TakahashiSlide frame={frame} heading={'Gemini呼んでも\nもうBANされない'} />
-}
-
-function AnswerOpeningSlide({ frame }: SlideRenderContext) {
-  return (
-    <AnswerSlide frame={frame} kicker="2026年12月1日 Google Antigravity 規約改定" heading="agy -p をツールとして呼ぶのは、規約で明文の「許可」に">
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '結論', accent: true }]}
-        rows={[
-          { label: '解禁', cells: ['改変しないAntigravityを、別のエージェントからツール・サブエージェントとして呼ぶ'] },
-          { label: '止まる範囲', cells: ['違反してもAntigravityだけ。Googleアカウント全体には影響しない'] },
-          { label: 'まだ禁止', cells: ['トークンの抜き出し／素のモデルプロキシ化／利用枠の共有・転売'] },
-        ]}
-      />
-    </AnswerSlide>
-  )
 }
 
 function SourceSlide({ frame }: SlideRenderContext) {

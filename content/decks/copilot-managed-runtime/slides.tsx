@@ -1,7 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
-  AnswerSlide,
   Callout,
   ComparisonTable,
   DiagramFrame,
@@ -16,7 +15,13 @@ import {
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
-  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
+  { id: 'tk-code', render: (props) => <TakahashiSlide {...props} heading={'Copilot Codeで\n作る'} /> },
+  { id: 'tk-runtime', render: (props) => <TakahashiSlide {...props} heading={'Managed Runtimeで\n配る'} /> },
+  { id: 'tk-ga', render: (props) => <TakahashiSlide {...props} heading={'11月17日\nRuntimeがGA'} /> },
+  { id: 'tk-governed', render: (props) => <TakahashiSlide {...props} heading={'通信もデータも\n最初から\n絞られている'} /> },
+  { id: 'tk-vs-azure', render: (props) => <TakahashiSlide {...props} heading={'Azureを渡すより\n統制が効く'} /> },
+  { id: 'tk-money', render: (props) => <TakahashiSlide {...props} heading={'作るのと\n使うのは\n別料金'} /> },
+  { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\n中身を解説'} /> },
   { id: 'last-time', render: (props) => <LastTimeSlide {...props} /> },
   { id: 'not-studied', render: (props) => <NotStudiedSlide {...props} /> },
   { id: 'comment', render: (props) => <CommentSlide {...props} /> },
@@ -85,19 +90,6 @@ function EbiFry({ frame, pose, quote, delay = 24 }: { frame: number; pose: Pose;
 
 function OpeningSlide({ frame }: SlideRenderContext) {
   return <TakahashiSlide frame={frame} heading={'「誰か作って」\nもうあった'} />
-}
-
-function AnswerOpeningSlide({ frame }: SlideRenderContext) {
-  return (
-    <AnswerSlide frame={frame} kicker="前回の続き ─ えびフライの司会でお送りします" heading="Copilot Code ＋ Managed Runtime ─ 作る入口と、統制つきの置き場所">
-      <EbiFry
-        frame={frame}
-        pose="face-up"
-        quote="胡田さん、前回の最後で「誰か作ってみませんか」って言ってたよね？ それ、もうあるらしいよ！"
-        delay={40}
-      />
-    </AnswerSlide>
-  )
 }
 
 function LastTimeSlide({ frame }: SlideRenderContext) {

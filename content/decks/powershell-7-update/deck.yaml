@@ -12,13 +12,33 @@ tags:
   - microsoft
 slides:
   - id: opening
-    title: PowerShell、最新のつもり？
+    title: "PowerShell、最新のつもり？"
     durationInFrames: 150
-    notes: 大きな文字だけの1枚目。「PowerShell 最新のつもり？」と問いかけ、答えは次のスライドで言う。
-  - id: answer
-    title: MSI なら、winget upgrade で 7.7 に上がらない
-    durationInFrames: 300
-    notes: 冒頭で答えを3つ言い切る。1つ目、Windowsに最初から入っているWindows PowerShell 5.1は、何をしても7にはならない。7は横に並べて入れる別のソフト。2つ目、PowerShell 7.4と7.5のサポートは2026年11月10日で終わった。いまサポートされている長期サポート版は7.6。3つ目、同じ11月10日に出た7.7からMSIがなくなった。MSIで7.6を入れている人がwinget upgradeを打つと、一覧には7.7が出てくるのに、実行すると止まる。これは実際に検証用のWindows 11で確かめた。今日やることは、いま開いているPowerShellで$PSVersionTableと$PSHOMEを見ること。
+    notes: "問いかけだけ。そのPowerShell、最新のつもりになっていないか。"
+  - id: tk-51
+    title: "5.1は何をしても7にならない"
+    durationInFrames: 150
+    notes: "Windowsに最初から入っているWindows PowerShell 5.1は、何をしても7にはならない。7は横に並べて入れる別のソフト。"
+  - id: tk-eol
+    title: "7.4・7.5はサポート終了"
+    durationInFrames: 150
+    notes: "PowerShell 7.4と7.5のサポートは2026年11月10日で終わった。いまサポートされている長期サポート版は7.6。"
+  - id: tk-no-msi
+    title: "7.7からMSIがない"
+    durationInFrames: 150
+    notes: "同じ11月10日に出た7.7からMSIがなくなった。"
+  - id: tk-stuck
+    title: "MSIの人は winget upgrade で止まる"
+    durationInFrames: 150
+    notes: "MSIで7.6を入れている人がwinget upgradeを打つと、一覧には7.7が出てくるのに、実行すると止まる。検証用のWindows 11で確かめた。"
+  - id: tk-check
+    title: "まず $PSVersionTable を確かめる"
+    durationInFrames: 150
+    notes: "今日やることは、いま開いているPowerShellで$PSVersionTableと$PSHOMEを見ること。"
+  - id: tk-next
+    title: "ここから実機で解説"
+    durationInFrames: 150
+    notes: "ここまでが結論。ここから、前の動画で話したこと、5.1と7の関係、実機での確認と入れ直しの手順を順に説明する。"
   - id: confession
     title: 前の動画で話したこと
     durationInFrames: 270
