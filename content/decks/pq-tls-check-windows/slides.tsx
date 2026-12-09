@@ -19,7 +19,9 @@ export const slides: SlideModule['slides'] = [
   { id: 'dh-2', render: (props) => <DhStep2Slide {...props} /> },
   { id: 'dh-3', render: (props) => <DhStep3Slide {...props} /> },
   { id: 'mlkem-1', render: (props) => <MlKemIdeaSlide {...props} /> },
-  { id: 'mlkem-2', render: (props) => <MlKemNumbersSlide {...props} /> },
+  { id: 'mlkem-2', render: (props) => <MlKemStep1Slide {...props} /> },
+  { id: 'mlkem-3', render: (props) => <MlKemStep2Slide {...props} /> },
+  { id: 'mlkem-4', render: (props) => <MlKemStep3Slide {...props} /> },
   { id: 'history', render: (props) => <HistorySlide {...props} /> },
   { id: 'two-threats', render: (props) => <TwoThreatsSlide {...props} /> },
   { id: 'who-says', render: (props) => <WhoSaysSlide {...props} /> },
@@ -149,22 +151,58 @@ function MlKemIdeaSlide({ frame }: SlideRenderContext) {
   )
 }
 
-function MlKemNumbersSlide({ frame }: SlideRenderContext) {
+function MlKemStep1Slide({ frame }: SlideRenderContext) {
   return (
     <Slide>
-      <SlideHeading frame={frame} kicker="ML-KEM を小さな数字で（97 で割った余り）" heading="ずれを丸めて取り出す" />
+      <SlideHeading frame={frame} kicker="ML-KEM を小さな数字で 1/3" heading="ずれを混ぜた公開鍵" />
       <ComparisonTable
         frame={frame}
         columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
         rows={[
-          { label: '① 決める', cells: ['🔒 3（秘密）', '41（公開）', '—'] },
-          { label: '② 公開鍵', cells: ['41×3＋ずれ1→27', '27 が見える', '受け取る'] },
-          { label: '③ 箱', cells: ['受け取る', '83 と 4 が見える', '🔒 1を48で表す→83と4'] },
-          { label: '④ 開ける', cells: ['4−3×83→46', '3 がないと開けられない', '🔒 1'] },
+          { label: '① 公開鍵', cells: ['🔒 秘密3 → 24', '41 と 24 が見える', '受け取る'] },
         ]}
       />
-      <Callout frame={frame} icon="📦" label="46 は真ん中の 48 に近い → 送られたのは「1」">
-        <p>本物は 3329 で割り、256 回並べて 32 バイトの鍵の元を送る。</p>
+      <Callout frame={frame} icon="🕐" label="目盛り100の時計で計算する（100を超えたら一周）">
+        <p>秘密は 3。41×3＝123 に小さなずれ 1 を足すと 124、一周して 24。ずれがあるので 24 から 3 を逆算できない。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function MlKemStep2Slide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="ML-KEM を小さな数字で 2/3" heading="送りたい「1」を包む" />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
+        rows={[
+          { label: '① 公開鍵', cells: ['🔒 秘密3 → 24', '41 と 24 が見える', '受け取る'] },
+          { label: '② 包む', cells: ['受け取る', '83 と 97 が見える', '🔒「1」→ 50 にして包む'] },
+        ]}
+      />
+      <Callout frame={frame} icon="📦" label="0 なら端（0）、1 なら真ん中（50）に置く">
+        <p>サーバーは公開鍵の 41 と 24 と自分の小さな数で、50 を包んで送る。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function MlKemStep3Slide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading frame={frame} kicker="ML-KEM を小さな数字で 3/3" heading="秘密の 3 でほどく" />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
+        rows={[
+          { label: '① 公開鍵', cells: ['🔒 秘密3 → 24', '41 と 24 が見える', '受け取る'] },
+          { label: '② 包む', cells: ['受け取る', '83 と 97 が見える', '🔒「1」→ 50 にして包む'] },
+          { label: '③ ほどく', cells: ['97−3×83 → 48', '3 がないとほどけない', '—'] },
+        ]}
+      />
+      <Callout frame={frame} tone="warn" icon="🎯" label="48 は真ん中の 50 に近い → 送られたのは「1」">
+        <p>「0」なら 98（端の近く）。本物は 3329 目盛りで 256 回並べる。</p>
       </Callout>
     </Slide>
   )
