@@ -1,7 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideRenderContext, SlideModule } from '../../../src/types'
 import {
-  AnswerSlide,
   Callout,
   ComparisonTable,
   DiagramFrame,
@@ -18,7 +17,13 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
-  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
+  { id: 'tk-no-password', render: (props) => <TakahashiSlide {...props} heading={'GitHubから\nAzureへ\nパスワード不要'} /> },
+  { id: 'tk-id-card', render: (props) => <TakahashiSlide {...props} heading={'代わりに\n署名つきの\n身分証'} /> },
+  { id: 'tk-verify', render: (props) => <TakahashiSlide {...props} heading={'Entra IDが\n公開鍵で\n確かめる'} /> },
+  { id: 'tk-short-token', render: (props) => <TakahashiSlide {...props} heading={'合えば\n1時間だけの鍵'} /> },
+  { id: 'tk-zero-secret', render: (props) => <TakahashiSlide {...props} heading={'保管する秘密は\nゼロ'} /> },
+  { id: 'tk-today', render: (props) => <TakahashiSlide {...props} heading={'Secretsに\nパスワード\n残ってない？'} /> },
+  { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\nしくみを解説'} /> },
   { id: 'old-way', render: (props) => <OldWaySlide {...props} /> },
   { id: 'analogy', render: (props) => <AnalogySlide {...props} /> },
   { id: 'jwt-shape', render: (props) => <JwtShapeSlide {...props} /> },
@@ -70,23 +75,6 @@ const SOURCES = [
 
 function OpeningSlide({ frame }: SlideRenderContext) {
   return <TakahashiSlide frame={frame} heading={'パスワード\nまだ置いてる？'} />
-}
-
-function AnswerOpeningSlide({ frame }: SlideRenderContext) {
-  return (
-    <AnswerSlide frame={frame} kicker="GitHub Actions × OIDC" heading="毎回その場で発行される「署名つきの身分証」でログインできる">
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '答え', accent: true }]}
-        rows={[
-          { label: '見せるもの', cells: ['GitHubが発行するIDトークン（JWT）。ジョブごとに新しく作られる'] },
-          { label: '本物の判定', cells: ['GitHubの公開鍵で署名を確かめる。秘密は共有しない'] },
-          { label: '誰を通すか', cells: ['トークンの sub（リポジトリ・ブランチ・環境）で決める'] },
-          { label: '残る秘密', cells: ['なし。身分証は数分、アクセストークンは1時間ほどで切れる'] },
-        ]}
-      />
-    </AnswerSlide>
-  )
 }
 
 function OldWaySlide({ frame }: SlideRenderContext) {

@@ -16,13 +16,37 @@ tags:
   - azure
 slides:
   - id: opening
-    title: GitHubにパスワード、まだ置いてる？
+    title: "GitHubにパスワード、まだ置いてる？"
     durationInFrames: 150
-    notes: 大きな文字だけの1枚目。「パスワード まだ置いてる？」と問いかけ、答えは次のスライドで言う。
-  - id: answer
-    title: 毎回その場で発行される「署名つきの身分証」でログインできる
-    durationInFrames: 300
-    notes: 答えを先に言う。GitHub ActionsからAzureにデプロイするとき、OIDCを使えばGitHubにパスワードを置かなくていい。代わりに、ワークフローが動くたびにGitHubが署名つきの身分証、IDトークンを発行する。Azure側のEntra IDは、GitHubの公開鍵でその署名を確かめて、本物だと分かったうえで、中身に書いてあるリポジトリやブランチが事前に登録した条件と合うかを見る。合えば1時間ほどだけ使えるアクセストークンを渡す。保管しっぱなしの秘密がどこにも残らない。今日はこの身分証の中身と、本物だと分かる仕組みを、ちゃんと説明する。
+    notes: "問いかけだけ。GitHub ActionsからAzureにデプロイするのに、GitHubにパスワードを置いていないか。"
+  - id: tk-no-password
+    title: "GitHubからAzureへ、パスワードは要らない"
+    durationInFrames: 150
+    notes: "OIDCを使えば、GitHubにパスワードを置かなくていい。"
+  - id: tk-id-card
+    title: "代わりに署名つきの身分証"
+    durationInFrames: 150
+    notes: "代わりに、ワークフローが動くたびにGitHubが署名つきの身分証、IDトークンを発行する。"
+  - id: tk-verify
+    title: "Entra IDが公開鍵で確かめる"
+    durationInFrames: 150
+    notes: "Azure側のEntra IDは、GitHubの公開鍵でその署名を確かめる。本物だと分かったうえで、リポジトリやブランチが事前に登録した条件と合うかを見る。"
+  - id: tk-short-token
+    title: "合えば1時間だけの鍵"
+    durationInFrames: 150
+    notes: "合えば、1時間ほどだけ使えるアクセストークンを渡す。"
+  - id: tk-zero-secret
+    title: "保管する秘密はゼロ"
+    durationInFrames: 150
+    notes: "保管しっぱなしの秘密が、GitHubにもAzureにもどこにも残らない。"
+  - id: tk-today
+    title: "今日やること：Secretsにパスワードが残っていないか"
+    durationInFrames: 150
+    notes: "今日やること。GitHubのSecretsにAZURE_CLIENT_SECRETやAZURE_CREDENTIALSが残っていないか見る。残っていればフェデレーション資格情報に切り替える。"
+  - id: tk-next
+    title: "ここからしくみを解説"
+    durationInFrames: 150
+    notes: "ここまでが結論。ここから、これまでのやり方、身分証の中身、本物だと分かる仕組み、全体の流れを順に説明する。"
   - id: old-way
     title: これまでのやり方：合言葉を預ける
     durationInFrames: 240
