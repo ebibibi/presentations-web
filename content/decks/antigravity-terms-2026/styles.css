@@ -1,16 +1,3 @@
-.agy-opening {
-  display: contents;
-}
-
-/* Opening: the three-line hook needs a little less than the kit's 124px. */
-.agy-opening .sk-hook h1 {
-  font-size: 104px;
-}
-
-.agy-opening .sk-hook-slide .sk-hook-answer {
-  font-size: 44px;
-}
-
 .remotion-slide .agy-url {
   font-size: 22px;
   margin-top: 8px;

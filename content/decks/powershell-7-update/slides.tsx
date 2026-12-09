@@ -1,14 +1,15 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
+  AnswerSlide,
   Callout,
   CodeSlide,
   ComparisonTable,
-  HookSlide,
   Quote,
   SectionDivider,
   Slide,
   SlideHeading,
+  TakahashiSlide,
   Timeline,
   useStagger,
 } from '../../../src/slide-kit'
@@ -16,6 +17,7 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
   { id: 'confession', render: (props) => <ConfessionSlide {...props} /> },
   { id: 'lanes-1', render: (props) => <LaneStepSlide {...props} active={0} /> },
   { id: 'lanes-2', render: (props) => <LaneStepSlide {...props} active={1} /> },
@@ -289,13 +291,12 @@ function ReinstallStepSlide({ frame, active }: SlideRenderContext & { active: nu
 /* ------------------------------------------------------------------ */
 
 function OpeningSlide({ frame }: SlideRenderContext) {
+  return <TakahashiSlide frame={frame} heading={'PowerShell\n最新のつもり？'} />
+}
+
+function AnswerOpeningSlide({ frame }: SlideRenderContext) {
   return (
-    <HookSlide
-      frame={frame}
-      kicker="2026年12月 PowerShell 7 の更新"
-      heading={'PowerShell、\n最新のつもり？'}
-      lead="MSI なら、winget upgrade で 7.7 に上がらない"
-    >
+    <AnswerSlide frame={frame} kicker="2026年12月 PowerShell 7 の更新" heading="MSI なら、winget upgrade で 7.7 に上がらない">
       <ComparisonTable
         frame={frame}
         columns={[{ label: '結論', accent: true }]}
@@ -306,7 +307,7 @@ function OpeningSlide({ frame }: SlideRenderContext) {
           { label: '今日やること', cells: ['$PSVersionTable と $PSHOME を見る'] },
         ]}
       />
-    </HookSlide>
+    </AnswerSlide>
   )
 }
 

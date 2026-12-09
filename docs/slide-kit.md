@@ -106,9 +106,10 @@ Opening slide: title, promise, and up to three things the viewer will get.
 
 `points` read as a table of contents, so this is the right opening for a course
 episode and the wrong one for a deck that has an answer. When the deck exists to
-tell the viewer what to do or what changed, open with [HookSlide](#hookslide)
-and state the answers themselves. Test:
-a viewer who sees only the first slide can act on it.
+tell the viewer what to do or what changed, open with
+[TakahashiSlide](#takahashislide) and state the answers on the
+[AnswerSlide](#answerslide) right after it. Even a course episode opens with a
+TakahashiSlide; TitleSlide works as its second slide.
 
 ```tsx
 <TitleSlide
@@ -123,7 +124,38 @@ a viewer who sees only the first slide can act on it.
 />
 ```
 
+### TakahashiSlide
+
+The first slide of every deck. A few words, as large as the canvas allows, and
+nothing else: no kicker, no lead, no table. It is read in one second and names
+the viewer and their situation in their own words.
+
+```tsx
+<TakahashiSlide frame={frame} heading={'パスワード\nまだ置いてる？'} />
+```
+
+Split the copy into two or three short lines with `\n`; the type is sized from
+the longest line (up to 220px, down to 96px) so it fills the 1280px canvas. If it
+lands near the bottom of that range, the copy is too long: cut words rather than
+adding a line. Give the slide at least 150 frames in `deck.yaml`: the viewer
+settles 112 frames into a slide, and the last 24 are the transition.
+
+### AnswerSlide
+
+The second slide: the answer to the TakahashiSlide's question as a normal-size
+headline, and the detail under it, usually a `ComparisonTable`.
+
+```tsx
+<AnswerSlide frame={frame} kicker="2026年12月 PowerShell 7 の更新" heading="MSI なら、winget upgrade で 7.7 に上がらない">
+  <ComparisonTable frame={frame} columns={[{ label: '結論', accent: true }]} rows={[…]} />
+</AnswerSlide>
+```
+
 ### HookSlide
+
+Superseded as an opening by TakahashiSlide + AnswerSlide: a 124px hook, an
+answer line and a table on one slide read as a wall of text. Kept for decks
+that are already published.
 
 Opening slide for a deck that has an answer — a YouTube explainer, a "what to
 do" deck. The hook is the biggest text in the deck and names the viewer and

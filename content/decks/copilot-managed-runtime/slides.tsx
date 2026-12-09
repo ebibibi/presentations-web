@@ -1,20 +1,22 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
+  AnswerSlide,
   Callout,
   ComparisonTable,
   DiagramFrame,
   FlowDiagram,
-  HookSlide,
   KineticTitle,
   Quote,
   Slide,
   SlideHeading,
+  TakahashiSlide,
   useEnter,
 } from '../../../src/slide-kit'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
   { id: 'last-time', render: (props) => <LastTimeSlide {...props} /> },
   { id: 'not-studied', render: (props) => <NotStudiedSlide {...props} /> },
   { id: 'comment', render: (props) => <CommentSlide {...props} /> },
@@ -82,20 +84,19 @@ function EbiFry({ frame, pose, quote, delay = 24 }: { frame: number; pose: Pose;
 }
 
 function OpeningSlide({ frame }: SlideRenderContext) {
+  return <TakahashiSlide frame={frame} heading={'「誰か作って」\nもうあった'} />
+}
+
+function AnswerOpeningSlide({ frame }: SlideRenderContext) {
   return (
-    <HookSlide
-      frame={frame}
-      kicker="前回の続き ─ えびフライの司会でお送りします"
-      heading={'「誰か作って」と\n言った基盤、もうあった'}
-      lead="Copilot Code ＋ Managed Runtime ─ 作る入口と、統制つきの置き場所"
-    >
+    <AnswerSlide frame={frame} kicker="前回の続き ─ えびフライの司会でお送りします" heading="Copilot Code ＋ Managed Runtime ─ 作る入口と、統制つきの置き場所">
       <EbiFry
         frame={frame}
         pose="face-up"
         quote="胡田さん、前回の最後で「誰か作ってみませんか」って言ってたよね？ それ、もうあるらしいよ！"
         delay={40}
       />
-    </HookSlide>
+    </AnswerSlide>
   )
 }
 

@@ -1,11 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
+  AnswerSlide,
   Callout,
   ComparisonTable,
-  HookSlide,
   Slide,
   SlideHeading,
+  TakahashiSlide,
   Timeline,
   useEnter,
 } from '../../../src/slide-kit'
@@ -13,6 +14,7 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
   { id: 'source', render: (props) => <SourceSlide {...props} /> },
   { id: 'confession', render: (props) => <ConfessionSlide {...props} /> },
   { id: 'timeline', render: (props) => <TimelineSlide {...props} /> },
@@ -54,25 +56,22 @@ const SOURCES = [
 ]
 
 function OpeningSlide({ frame }: SlideRenderContext) {
+  return <TakahashiSlide frame={frame} heading={'Gemini呼んでも\nもうBANされない'} />
+}
+
+function AnswerOpeningSlide({ frame }: SlideRenderContext) {
   return (
-    <div className="agy-opening">
-      <HookSlide
+    <AnswerSlide frame={frame} kicker="2026年12月1日 Google Antigravity 規約改定" heading="agy -p をツールとして呼ぶのは、規約で明文の「許可」に">
+      <ComparisonTable
         frame={frame}
-        kicker="2026年12月1日 Google Antigravity 規約改定"
-        heading={'Claude Codeから\nGeminiを呼んでも\nもうBANされない'}
-        lead="agy -p をツールとして呼ぶのは、規約で明文の「許可」に"
-      >
-        <ComparisonTable
-          frame={frame}
-          columns={[{ label: '結論', accent: true }]}
-          rows={[
-            { label: '解禁', cells: ['改変しないAntigravityを、別のエージェントからツール・サブエージェントとして呼ぶ'] },
-            { label: '止まる範囲', cells: ['違反してもAntigravityだけ。Googleアカウント全体には影響しない'] },
-            { label: 'まだ禁止', cells: ['トークンの抜き出し／素のモデルプロキシ化／利用枠の共有・転売'] },
-          ]}
-        />
-      </HookSlide>
-    </div>
+        columns={[{ label: '結論', accent: true }]}
+        rows={[
+          { label: '解禁', cells: ['改変しないAntigravityを、別のエージェントからツール・サブエージェントとして呼ぶ'] },
+          { label: '止まる範囲', cells: ['違反してもAntigravityだけ。Googleアカウント全体には影響しない'] },
+          { label: 'まだ禁止', cells: ['トークンの抜き出し／素のモデルプロキシ化／利用枠の共有・転売'] },
+        ]}
+      />
+    </AnswerSlide>
   )
 }
 

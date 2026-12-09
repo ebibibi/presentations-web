@@ -15,6 +15,10 @@ tags:
 slides:
   - id: opening
     title: 前回の「誰か作って」は、もうあった
+    durationInFrames: 150
+    notes: 大きな文字だけの1枚目。「「誰か作って」 もうあった」と問いかけ、答えは次のスライドで言う。
+  - id: answer
+    title: Copilot Code ＋ Managed Runtime ─ 作る入口と、統制つきの置き場所
     durationInFrames: 300
     notes: |-
       【えびフライ司会で入る】

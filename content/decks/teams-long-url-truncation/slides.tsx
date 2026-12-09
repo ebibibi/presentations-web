@@ -1,15 +1,16 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { SlideModule, SlideRenderContext } from '../../../src/types'
 import {
+  AnswerSlide,
   Callout,
   ComparisonTable,
   CtaSlide,
   DiagramFrame,
   FlowDiagram,
-  HookSlide,
   Quote,
   Slide,
   SlideHeading,
+  TakahashiSlide,
   Timeline,
   useEnter,
   useStagger,
@@ -18,6 +19,7 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'answer', render: (props) => <AnswerOpeningSlide {...props} /> },
   { id: 'my-story', render: (props) => <MyStorySlide {...props} /> },
   { id: 'two-faces', render: (props) => <TwoFacesSlide {...props} /> },
   { id: 'break-send', render: (props) => <BreakSlide {...props} active={0} /> },
@@ -157,13 +159,12 @@ function BreakFlow({ frame, active, steps }: { frame: number; active: number; st
 }
 
 function OpeningSlide({ frame }: SlideRenderContext) {
+  return <TakahashiSlide frame={frame} heading={'Teamsのリンク\n相手は開けない'} />
+}
+
+function AnswerOpeningSlide({ frame }: SlideRenderContext) {
   return (
-    <HookSlide
-      frame={frame}
-      kicker="Microsoft Teams ─ 長いURLの「…」省略"
-      heading={'Teamsで送ったリンクが\n相手の手元で開けない'}
-      lead="犯人は「…」省略とコピー・引用の組み合わせ"
-    >
+    <AnswerSlide frame={frame} kicker="Microsoft Teams ─ 長いURLの「…」省略" heading="犯人は「…」省略とコピー・引用の組み合わせ">
       <ComparisonTable
         frame={frame}
         columns={[{ label: '結論', accent: true }]}
@@ -174,7 +175,7 @@ function OpeningSlide({ frame }: SlideRenderContext) {
           { label: '防ぎ方', cells: ['「資料はこちら」のような短い名前を付けてリンクにする'] },
         ]}
       />
-    </HookSlide>
+    </AnswerSlide>
   )
 }
 
