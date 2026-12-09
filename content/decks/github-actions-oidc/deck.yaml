@@ -6,7 +6,7 @@ visibility: public
 thumbnail: /thumbs/github-actions-oidc.jpg
 canvas: standard
 createdAt: "2026-12-08"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-09"
 tags:
   - github-actions
   - oidc
@@ -15,6 +15,11 @@ tags:
   - entra-id
   - security
   - azure
+youtube:
+  id: Ok8cLUl2HVc
+  url: https://www.youtube.com/watch?v=Ok8cLUl2HVc
+  title: "GitHub ActionsからAzureへ、もうパスワードは要らない｜OIDC（OpenID Connect）のしくみを図解で理解"
+  publishedAt: "2026-12-09"
 slides:
   - id: opening
     title: "OIDCって何？"
