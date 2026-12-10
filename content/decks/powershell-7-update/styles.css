@@ -1,0 +1,183 @@
+/* PowerShell 7 update deck: step-through diagrams drawn once, lit one step per slide. */
+
+/* ---- Flow 1: two lanes (Windows PowerShell 5.1 / PowerShell 7) ---- */
+.ps7-lanes {
+  display: grid;
+  gap: 26px 84px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 18px;
+  position: relative;
+  width: 100%;
+}
+
+.remotion-slide .ps7-lane-title {
+  border-bottom: 2px solid var(--line, rgba(23, 32, 27, 0.14));
+  color: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 24px;
+  font-weight: 700;
+  padding-bottom: 8px;
+}
+
+.ps7-lane-cell { display: flex; }
+.ps7-lane-cell > .ps7-lane-node { flex: 1; }
+
+.ps7-lane-node {
+  background: var(--sk-card-bg, var(--surface, #fffdf6));
+  border: 2px solid var(--line, rgba(23, 32, 27, 0.14));
+  border-radius: 18px;
+  min-height: 270px;
+  padding: 28px 30px;
+}
+
+.ps7-lane-left { grid-column: 1; }
+.ps7-lane-right { grid-column: 2; }
+
+.remotion-slide .ps7-node-label {
+  color: var(--mustard, #a07a2c);
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.remotion-slide .ps7-lane-node strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.25;
+  max-width: none;
+}
+
+.remotion-slide .ps7-lane-node p {
+  color: var(--sk-body, var(--muted, rgba(23, 32, 27, 0.66)));
+  font-family: inherit;
+  font-size: 25px;
+  line-height: 1.45;
+  margin: 12px 0 0;
+  max-width: none;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.remotion-slide .ps7-lane-wall {
+  color: var(--teal, #14756f);
+  font-size: 26px;
+  font-weight: 800;
+  left: 50%;
+  opacity: 0;
+  position: absolute;
+  text-align: center;
+  top: 70px;
+  transform: translateX(-50%);
+  width: 72px;
+  writing-mode: vertical-rl;
+}
+
+.ps7-lane-wall.is-shown { opacity: 1; }
+
+/* ---- Flows 2 and 3: command → result rows ---- */
+.ps7-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 18px;
+  width: 100%;
+}
+
+.ps7-row {
+  align-items: stretch;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1.15fr) 44px minmax(0, 1fr);
+}
+
+.ps7-row-action,
+.ps7-row-result {
+  background: var(--sk-card-bg, var(--surface, #fffdf6));
+  border: 2px solid var(--line, rgba(23, 32, 27, 0.14));
+  border-radius: 16px;
+  padding: 24px 24px;
+}
+
+.ps7-row-action {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+}
+
+.remotion-slide .ps7-row-step {
+  color: var(--teal, #14756f);
+  flex: 0 0 auto;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.remotion-slide .ps7-row-action strong,
+.remotion-slide .ps7-row-result strong {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.remotion-slide .ps7-row-action p,
+.remotion-slide .ps7-row-result p {
+  color: var(--sk-body, var(--muted, rgba(23, 32, 27, 0.66)));
+  font-size: 23px;
+  line-height: 1.35;
+  margin: 4px 0 0;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.remotion-slide .ps7-row-arrow {
+  align-self: center;
+  color: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ---- Shared step states ---- */
+.ps7-lane-node.is-done,
+.ps7-row.is-done .ps7-row-action,
+.ps7-row.is-done .ps7-row-result,
+.ps7-row.is-done .ps7-row-arrow {
+  opacity: 0.42;
+}
+
+.ps7-lane-node.is-future,
+.ps7-row.is-future .ps7-row-action,
+.ps7-row.is-future .ps7-row-result,
+.ps7-row.is-future .ps7-row-arrow {
+  opacity: 0.12;
+}
+
+.ps7-lane-node.is-active,
+.ps7-row.is-active .ps7-row-action {
+  border-color: var(--teal, #14756f);
+  box-shadow: 0 0 0 4px var(--sk-accent-ring, rgba(20, 117, 111, 0.18));
+}
+
+.ps7-row.is-active .ps7-row-result {
+  background: var(--sk-table-accent-bg, rgba(20, 117, 111, 0.1));
+  border-color: var(--teal, #14756f);
+}
+
+.ps7-row.is-active .ps7-row-arrow { color: var(--teal, #14756f); }
+
+/* A step that stopped: the result reads as an error even after it is done. */
+.ps7-row.is-stop.is-active .ps7-row-result,
+.ps7-row.is-stop.is-done .ps7-row-result {
+  border-style: dashed;
+}
+
+.ps7-row.is-stop .ps7-row-result strong { color: var(--coral, #c2502f); }
+
+/* ---- Sources ---- */
+.remotion-slide .ps7-sources li {
+  font-size: 22px;
+  line-height: 1.4;
+}

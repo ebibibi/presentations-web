@@ -9,12 +9,17 @@ import {
   Quote,
   Slide,
   SlideHeading,
+  TakahashiSlide,
   Timeline,
-  TitleSlide,
 } from '../../../src/slide-kit'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'tk-cant', render: (props) => <TakahashiSlide {...props} heading={'巧妙な標的型は\n人間には\n見抜けない'} /> },
+  { id: 'tk-evidence', render: (props) => <TakahashiSlide {...props} heading={'約2万人の実験\n訓練の効果は\nほぼゼロ'} /> },
+  { id: 'tk-fix', render: (props) => <TakahashiSlide {...props} heading={'だまされても\n被害が出ない\n認証へ'} /> },
+  { id: 'tk-passkey', render: (props) => <TakahashiSlide {...props} heading={'パスキー\nFIDO2'} /> },
+  { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\n詳しく話す'} /> },
   { id: 'cta-intro', render: (props) => <CtaSlide {...props} /> },
   { id: 'confession', render: (props) => <ConfessionSlide {...props} /> },
   { id: 'cant-notice', render: (props) => <CantNoticeSlide {...props} /> },
@@ -57,19 +62,7 @@ const SOURCES = [
 ]
 
 function OpeningSlide({ frame }: SlideRenderContext) {
-  return (
-    <TitleSlide
-      frame={frame}
-      kicker="「怪しいと思ったら報告」はもう通用しない"
-      heading={'標的型メール訓練は\n守っているふり'}
-      lead="先にやるべきは、フィッシング耐性のある認証の強制"
-      points={[
-        { step: '01', heading: '気づけない', body: '巧妙な標的型は人間には見抜けない' },
-        { step: '02', heading: '効かない', body: '約2万人の実験で効果はほぼゼロ' },
-        { step: '03', heading: '先にやること', body: 'だまされても被害が出ない認証' },
-      ]}
-    />
-  )
+  return <TakahashiSlide frame={frame} heading={'メール訓練は\n守ってるふり'} />
 }
 
 function ConfessionSlide({ frame }: SlideRenderContext) {

@@ -24,7 +24,10 @@ This repository is intended to be public. Use English for code comments, README 
   Function, so ranges come from the build-time index (`scripts/build-text-index.mjs`)
   and are re-verified with `resolveRange`; encoding lives in `shared/deck-text-rewrite.mjs`
   and must stay dependency free.
-- Saving from the editor commits and pushes by default (`vite-plugins/deck-git.mjs`).
+- Saving from the editor commits and publishes by default (`vite-plugins/deck-git.mjs`).
+  `main` takes no direct push (ruleset: PR closing an issue), so a save on `main`
+  goes out through its own branch + issue + PR with auto-merge; keep it that way
+  and keep `npm run test:deck-git` passing.
   Keep git calls path-scoped to the files a save wrote: the checkout may hold
   unrelated work.
 - The extractor and rewriter are `scripts/deck-text-core.mjs`; changes there must keep
@@ -76,6 +79,10 @@ This repository is intended to be public. Use English for code comments, README 
   playable for a signed-out viewer. Do not flip `status` by hand for a deck whose video
   is still members-only.
 - Read [docs/ai-deck-authoring.md](docs/ai-deck-authoring.md) before creating or heavily editing a deck.
+- Slide colours and motion come from a theme (`src/themes/`). A deck without `theme:`
+  takes the newest theme whose `from` date is on or before its `createdAt`; older decks
+  stay `classic`, so published decks never change. The look changes about once a month:
+  follow "Adding next month's theme" in docs/ai-deck-authoring.md.
 - Slide copy reaches a `src/slide-kit` component as a prop, and only the prop
   names in `COPY_ATTRIBUTES` (`scripts/deck-text-core.mjs`) are extracted. Copy
   passed under any other name renders fine and then disappears from the
@@ -117,7 +124,13 @@ When asked to create a new deck:
 
 Order the slides for retention, not for completeness. This ordering held viewers at roughly twice the channel's usual rate:
 
-1. State the answer to the title in the first one or two slides: what happened and why it matters. Move introductions later.
+1. Open with a Takahashi-method run, then explain in depth.
+   The opening is a run of `TakahashiSlide`s, one short phrase each, as large as the canvas allows and
+   nothing else: the question, the trigger, the answer, what to do, how to check, and what was found —
+   the whole story up to a natural break, readable at a glance, so viewers do not leave in the first
+   minute. End the run with a bridge slide ("ここから\nしくみを解説") and only then start the detailed
+   slides (diagrams, tables, demos). Write concrete answers, not section labels. Do not put a table or
+   a wall of text in the opening run. `pq-tls-check-windows` is the reference deck.
 2. Include a personal-stake slide when there is one ("I used to recommend the opposite").
 3. Tell the core as a timeline (trigger, escalation, official announcement) so each slide raises "what happened next?".
 4. Keep generic design advice short and close with a short "check this today" list.

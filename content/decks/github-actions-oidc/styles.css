@@ -1,0 +1,170 @@
+/* JWT: one token string split into its three colour-coded parts. */
+.oidc-jwt-token {
+  margin: 8px 0 18px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--sk-card-bg, var(--surface, #fffdf6));
+  border: 2px solid var(--line, rgba(23, 32, 27, 0.2));
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 24px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.oidc-jwt-dot {
+  padding: 0 6px;
+  color: var(--ink, #17201b);
+  font-size: 40px;
+}
+
+.oidc-jwt-seg.oidc-jwt-header,
+.oidc-jwt-card.oidc-jwt-header .oidc-jwt-label {
+  color: #c0392b;
+}
+
+.oidc-jwt-seg.oidc-jwt-payload,
+.oidc-jwt-card.oidc-jwt-payload .oidc-jwt-label {
+  color: #7a3fb0;
+}
+
+.oidc-jwt-seg.oidc-jwt-signature,
+.oidc-jwt-card.oidc-jwt-signature .oidc-jwt-label {
+  color: #1f7ab8;
+}
+
+.oidc-jwt-parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.oidc-jwt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--sk-card-bg, var(--surface, #fffdf6));
+  border: 2px solid var(--line, rgba(23, 32, 27, 0.2));
+  border-top-width: 8px;
+}
+
+.oidc-jwt-card.oidc-jwt-header { border-top-color: #c0392b; }
+.oidc-jwt-card.oidc-jwt-payload { border-top-color: #7a3fb0; }
+.oidc-jwt-card.oidc-jwt-signature { border-top-color: #1f7ab8; }
+
+.oidc-jwt-label {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.oidc-jwt-card strong {
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.remotion-slide .oidc-jwt-card p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--muted, rgba(23, 32, 27, 0.66));
+}
+
+/* Payload: code on the left, meaning on the right. */
+.oidc-payload-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.oidc-payload-slide .sk-terminal-line {
+  font-size: 19px;
+}
+
+/* Sequence diagram: fixed actors, one message lit per slide, past ones faded. */
+.oidc-seq {
+  display: block;
+  width: 100%;
+  margin: 4px 0 12px;
+}
+
+.oidc-seq-actor rect {
+  fill: var(--sk-card-bg, var(--surface, #fffdf6));
+  stroke: var(--line, rgba(23, 32, 27, 0.2));
+  stroke-width: 2;
+}
+
+.oidc-seq-actor text {
+  fill: currentColor;
+}
+
+.oidc-seq-heading {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.oidc-seq-body {
+  fill: var(--muted, rgba(23, 32, 27, 0.66)) !important;
+  font-size: 17px;
+}
+
+.oidc-seq-life {
+  stroke: var(--line, rgba(23, 32, 27, 0.25));
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+}
+
+.oidc-seq-actor.is-off rect,
+.oidc-seq-actor.is-off text {
+  opacity: 0.35;
+}
+
+.oidc-seq-actor.is-on rect {
+  stroke: var(--teal, #14756f);
+  stroke-width: 4;
+}
+
+.oidc-seq-msg line {
+  stroke: var(--teal, #14756f);
+  stroke-width: 5;
+}
+
+.oidc-seq-msg text {
+  fill: var(--teal, #14756f);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.oidc-seq-head {
+  fill: var(--teal, #14756f);
+}
+
+.oidc-seq-msg.is-done {
+  opacity: 0.3;
+}
+
+.oidc-seq-msg.is-done line {
+  stroke-width: 3;
+}
+
+.oidc-seq-msg.is-hidden {
+  opacity: 0;
+}
+
+.remotion-slide .oidc-sources li {
+  font-size: 22px;
+  line-height: 1.36;
+}
+
+.oidc-code-slide .sk-terminal-line {
+  font-size: 20px;
+}
+
+.oidc-code-grid {
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 20px;
+  align-items: start;
+}

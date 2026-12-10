@@ -104,6 +104,13 @@ where the author decided and stays one editable string.
 
 Opening slide: title, promise, and up to three things the viewer will get.
 
+`points` read as a table of contents, so this is the right opening for a course
+episode and the wrong one for a deck that has an answer. When the deck exists to
+tell the viewer what to do or what changed, open with
+[TakahashiSlide](#takahashislide) and state the answers on the
+[AnswerSlide](#answerslide) right after it. Even a course episode opens with a
+TakahashiSlide; TitleSlide works as its second slide.
+
 ```tsx
 <TitleSlide
   frame={frame}
@@ -116,6 +123,58 @@ Opening slide: title, promise, and up to three things the viewer will get.
   ]}
 />
 ```
+
+### TakahashiSlide
+
+The opening run of every deck: one slide per short phrase, as large as the
+canvas allows, and nothing else: no kicker, no lead, no table. Several in a row
+tell the whole answer at a glance before the detailed slides start (see
+`pq-tls-check-windows`).
+
+```tsx
+<TakahashiSlide frame={frame} heading={'パスワード\nまだ置いてる？'} />
+```
+
+Split the copy into two or three short lines with `\n`; the type is sized from
+the longest line (up to 220px, down to 96px) so it fills the 1280px canvas. If it
+lands near the bottom of that range, the copy is too long: cut words rather than
+adding a line. Give the slide at least 150 frames in `deck.yaml`: the viewer
+settles 112 frames into a slide, and the last 24 are the transition.
+
+### AnswerSlide
+
+The second slide: the answer to the TakahashiSlide's question as a normal-size
+headline, and the detail under it, usually a `ComparisonTable`.
+
+```tsx
+<AnswerSlide frame={frame} kicker="2026年12月 PowerShell 7 の更新" heading="MSI なら、winget upgrade で 7.7 に上がらない">
+  <ComparisonTable frame={frame} columns={[{ label: '結論', accent: true }]} rows={[…]} />
+</AnswerSlide>
+```
+
+### HookSlide
+
+Superseded as an opening by TakahashiSlide + AnswerSlide: a 124px hook, an
+answer line and a table on one slide read as a wall of text. Kept for decks
+that are already published.
+
+Opening slide for a deck that has an answer — a YouTube explainer, a "what to
+do" deck. The hook is the biggest text in the deck and names the viewer and
+their situation, so they know in the first second that this is about them. The
+answer follows in one line, and the children carry the detail.
+
+```tsx
+<HookSlide
+  frame={frame}
+  kicker="2026年10月 IPAが対処法を公開"
+  heading={'あなたの個人情報が\n漏れたら、どうする？'}
+  lead="パスワードを変える。そして、パスワードをやめる。"
+>
+  <ComparisonTable frame={frame} columns={[{ label: 'やること', accent: true }]} rows={[…]} />
+</HookSlide>
+```
+
+Keep the hook to two short lines; it is set at 124px.
 
 ### SectionDivider
 
@@ -362,6 +421,15 @@ const styles = useStagger(frame, items.length) // one style per list item
 `entrance` and `lift` are the raw functions behind them, for a slide that needs
 its own timing. Hooks cannot run in a loop, which is why `useStagger` returns the
 whole array at once.
+
+`useEnter` and `useStagger` follow the deck theme: under a theme with
+`motion: 'lively'` (see `src/themes/registry.ts`) they rise further, overshoot
+a touch and clear a blur as they land, and they set `--sk-enter` (0..1) so the
+theme stylesheet can draw rules and timeline rails in with the element. The
+settled frame is identical to the resting style. `entrance` and `lift` stay the
+calm originals. Colours in kit CSS go through theme custom properties (`--sk-*`
+plus the site names `--ink`, `--teal`, …); add a property with the `classic`
+value as its fallback rather than hard-coding a colour.
 
 ### Beats and easing
 

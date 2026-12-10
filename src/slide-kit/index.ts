@@ -40,6 +40,15 @@ export { renderLines } from './lines'
 export { SlideHeading } from './SlideHeading'
 export type { SlideHeadingProps } from './SlideHeading'
 
+export { HookSlide } from './HookSlide'
+export type { HookSlideProps } from './HookSlide'
+
+export { TakahashiSlide } from './TakahashiSlide'
+export type { TakahashiSlideProps } from './TakahashiSlide'
+
+export { AnswerSlide } from './AnswerSlide'
+export type { AnswerSlideProps } from './AnswerSlide'
+
 export { TitleSlide } from './TitleSlide'
 export type { TitlePoint, TitleSlideProps } from './TitleSlide'
 

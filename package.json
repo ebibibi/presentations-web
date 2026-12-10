@@ -26,6 +26,8 @@
     "build:text-index": "node scripts/build-text-index.mjs",
     "check:source-editor": "node scripts/check-source-editor.mjs",
     "test:prerender": "node --test scripts/prerender-decks.test.mjs",
+    "test:deck-git": "node --test vite-plugins/deck-git.test.mjs",
+    "test": "node --test scripts/prerender-decks.test.mjs vite-plugins/deck-git.test.mjs vite-plugins/deck-text-editor.test.mjs",
     "prerender": "node scripts/prerender-decks.mjs",
     "capture:video": "node scripts/capture-deck-for-video.mjs"
   },
@@ -36,7 +38,7 @@
     "react-dom": "^19.2.7",
     "remotion": "^4.0.481",
     "yaml": "^2.9.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -50,7 +52,7 @@
     "globals": "^17.6.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.61.1",
-    "vite": "^8.0.16",
-    "wrangler": "^4.154.0"
+    "vite": "^8.4.1",
+    "wrangler": "^4.170.0"
   }
 }

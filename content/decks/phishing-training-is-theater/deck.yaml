@@ -13,9 +13,29 @@ tags:
   - m365
 slides:
   - id: opening
-    title: 標的型メール訓練はもう通用しない
-    durationInFrames: 240
-    notes: 冒頭で言い切る。人間は巧妙な標的型に気づけない。訓練と報告で守っているふりをする前に、フィッシング耐性のある認証を強制せよ。
+    title: "標的型メール訓練はもう通用しない"
+    durationInFrames: 150
+    notes: "問いかけだけ。標的型メール訓練は、守っているふりになっていないか。"
+  - id: tk-cant
+    title: "巧妙な標的型は人間には見抜けない"
+    durationInFrames: 150
+    notes: "AIで文面の違和感が消え、本物のアカウントから既存のスレッドに返信してくる。人間は巧妙な標的型に気づけない。"
+  - id: tk-evidence
+    title: "約2万人の実験で、訓練の効果はほぼゼロ"
+    durationInFrames: 150
+    notes: "約2万人・8か月の実験で、研修の受講と引っかかり率に有意な関係はなかった。"
+  - id: tk-fix
+    title: "だまされても被害が出ない認証へ"
+    durationInFrames: 150
+    notes: "訓練と報告で守っているふりをする前に、フィッシング耐性のある認証を強制する。"
+  - id: tk-passkey
+    title: "パスキー・FIDO2"
+    durationInFrames: 150
+    notes: "パスキーやFIDO2はサインイン先のドメインに紐づくので、偽サイトでは認証が成立しない。"
+  - id: tk-next
+    title: "ここから詳しく話す"
+    durationInFrames: 150
+    notes: "ここまでが結論。ここから、自分の体験、実験の中身、報告の矛盾、本当の対策を順に話す。"
   - id: cta-intro
     title: 応援お願いします！
     durationInFrames: 150
