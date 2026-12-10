@@ -16,10 +16,10 @@ tags:
   - security
   - azure
 youtube:
-  id: Ok8cLUl2HVc
-  url: https://www.youtube.com/watch?v=Ok8cLUl2HVc
+  id: 9gc8XhujMLc
+  url: https://www.youtube.com/watch?v=9gc8XhujMLc
   title: "GitHub ActionsからAzureへ、もうパスワードは要らない｜OIDC（OpenID Connect）のしくみを図解で理解"
-  publishedAt: "2026-12-09"
+  publishedAt: "2026-12-10"
 slides:
   - id: opening
     title: "OIDCって何？"
