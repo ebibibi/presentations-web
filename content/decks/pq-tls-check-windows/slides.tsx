@@ -172,7 +172,7 @@ function MlKemStep2Slide({ frame }: SlideRenderContext) {
         ]}
       />
       <Callout frame={frame} icon="📦" label="0 なら端（0）、1 なら真ん中（50）に置く">
-        <p>サーバーは公開鍵の 41 と 24 と自分の小さな数で、50 を包んで送る。</p>
+        <p>サーバーの小さな数は 2、ずれは 1 と −1。41×2＋1＝83、24×2−1＋50＝97 を送る。</p>
       </Callout>
     </Slide>
   )
@@ -188,11 +188,11 @@ function MlKemStep3Slide({ frame }: SlideRenderContext) {
         rows={[
           { label: '① 公開鍵', cells: ['🔒 秘密3 → 24', '41 と 24 が見える', '受け取る'] },
           { label: '② 包む', cells: ['受け取る', '83 と 97 が見える', '🔒「1」→ 50 にして包む'] },
-          { label: '③ ほどく', cells: ['97−3×83 → 48', '3 がないとほどけない', '—'] },
+          { label: '③ ほどく', cells: ['97−3×83＝−152 → 48', '3 がないとほどけない', '—'] },
         ]}
       />
       <Callout frame={frame} tone="warn" icon="🎯" label="48 は真ん中の 50 に近い → 送られたのは「1」">
-        <p>「0」なら 98（端の近く）。本物は 3329 目盛りで 256 回並べる。</p>
+        <p>−152 は2周足して 48。「0」なら 98（端の近く）。本物は 3329 目盛りで 256 回並べる。</p>
       </Callout>
     </Slide>
   )
