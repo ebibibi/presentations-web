@@ -1,0 +1,148 @@
+slug: claude-code-projects
+title: 追加回 Claude Codeの新しいProjects ─ coordinatorに仕事を配らせる
+summary: Claude Codeの新しいProjects（公開ベータ）は、1本の会話にいるcoordinatorが仕事を分け、クラウドのスレッドに配って並行で進める仕組みです。自作のリレーの「親モード」で毎日同じ形を使ってきた立場から、しくみをコマ送りの図で追い、設定、coordinatorへの頼み方、Overviewの見方、向く仕事と向かない仕事、制限と使用量、実演の流れまでまとめます。Claude Codeの使い方コース 追加回。
+status: draft
+visibility: members
+canvas: standard
+createdAt: "2026-12-11"
+updatedAt: "2026-12-11"
+tags:
+  - claude-code
+  - course
+slides:
+  - id: opening
+    title: AIへの仕事、誰が配る？
+    durationInFrames: 150
+    notes: 問いかけだけ。AIのセッションを何本も並べて使うと、仕事を分けて配って結果を集めるのが人間の仕事になる。それを誰がやるのか。
+  - id: tk-confess
+    title: 私は毎日、自作の仕組みで配らせていた
+    durationInFrames: 150
+    notes: 告白。自作のEbi Agent Chat Relay（旧称CCDB）の「親モード」で、親のセッションが仕事を分けて子のスレッドに配る形を毎日使っている。このスライドの依頼も、その親スレッドから子スレッドに配られたもの。
+  - id: tk-official
+    title: 公式が製品にした
+    durationInFrames: 150
+    notes: 同じ形を、Anthropicが公式機能として出した。
+  - id: tk-name
+    title: Claude Codeの新しいProjects
+    durationInFrames: 150
+    notes: 名前はProjects。2026-09-17の公式ブログ「Projects redesigned」で発表された、作り直されたProjects。いまは公開ベータ。
+  - id: tk-shape
+    title: coordinatorが配り、スレッドが働く
+    durationInFrames: 150
+    notes: 公式の一文 "Projects have threads that do the work and a coordinator that directs them." 会話にいるClaudeがcoordinatorで、仕事を分けてスレッドに配る。スレッドが実際の作業をする。
+  - id: tk-away
+    title: PCを閉じても進む
+    durationInFrames: 150
+    notes: スレッドは基本クラウドセッションなので、ノートPCを閉じても進む。スマホから様子を見てかじ取りもできる。
+  - id: tk-where
+    title: CLIでは使えない
+    durationInFrames: 150
+    notes: 使えるのはclaude.ai/code、デスクトップアプリのCodeタブ、iOS/Androidのモバイルアプリ。ターミナルのCLI、VS Code拡張、JetBrainsプラグインでは使えない（公式ドキュメントLimitations）。
+  - id: tk-cost
+    title: 使用量は早く減る
+    durationInFrames: 150
+    notes: スレッド1本1本が丸ごと1セッション。会話側のcoordinatorもトークンを使う。単体のセッションより早く上限に届く。特にProプラン。
+  - id: tk-next
+    title: ここから使い方を解説
+    durationInFrames: 150
+    notes: ここまでが結論。ここから、しくみ・設定・頼み方・使いどころを順に見ていく。
+  - id: title
+    title: 新しいProjects
+    durationInFrames: 175
+    notes: Claude Codeの使い方コースは第18回で一区切りしたが、メンバー向けの追加回。今日は3つ。①しくみ（会話とスレッド）②設定とcoordinatorへの頼み方 ③使いどころと制限。
+  - id: cta-intro
+    title: 応援お願いします！
+    durationInFrames: 150
+    notes: 共通テンプレート（src/deck-shared.tsx の CtaSlide）。
+  - id: confession
+    title: 親が分けて、子に配る
+    durationInFrames: 185
+    notes: 自作のリレー（Ebi Agent Chat Relay、旧称CCDB、OSS）の親モードを紹介。親スレッドに頼むと、親が仕事を分けて子スレッドを立て、子が作業して報告し、親がまとめて私に返す。私が判断することだけがカードで上がってくる。第18回「どこからでもClaude Code」では入口の1つとしてProjectsとCCDBを比べたので、比較の詳細はそちらを。今日はProjectsの使い方そのものを厚くやる。
+  - id: official
+    title: 公式の言葉で言うと
+    durationInFrames: 175
+    notes: 公式ブログ（2026-09-17 Projects redesigned）の一文。プロジェクトは「1本の長く続く会話」で、その会話にいるClaudeがcoordinator（ドキュメントでは Project coordinator）。ブログは「chief of staff（参謀役）に頼むように話せば、新しいスレッドか既存のスレッドに振り分ける」と書いている。出典 https://claude.com/blog/projects-redesigned https://code.claude.com/docs/en/projects
+  - id: map
+    title: 登場人物と置き場所
+    durationInFrames: 180
+    notes: まず地図。あなた、会話にいるcoordinator、仕事をするスレッド（1本＝1つのクラウドセッション、自分のブランチとリポジトリの複製つき）、PRとCIがあるGitHub、状態の一覧のOverview。ここから1枚ずつ流れを追う。
+  - id: flow-1
+    title: ① 仕事を投げる
+    durationInFrames: 175
+    notes: バグ報告、スタックトレース、やることリストを、思いついたときに会話へ貼る。1通に関係ない仕事が複数あれば、別々のスレッドになる。
+  - id: flow-2
+    title: ② coordinatorが配る
+    durationInFrames: 175
+    notes: coordinatorが行き先を決める。小さい質問はその場で答える。新しい仕事は新しいスレッドへ。同じ分野で動いているスレッドがあればそこへ回す。どこへ回したかは会話で教えてくれる。
+  - id: flow-3
+    title: ③ スレッドがブランチで作業してPR
+    durationInFrames: 175
+    notes: クラウドのスレッドは、既定ブランチから新しいブランチを切って作業する。頼めばPRを開き、バグ修正などはPRを自分から開くこともある。PRを開いたあとはauto-fixで見張り、CIが落ちたら直し、レビューコメントに対応する。
+  - id: flow-4
+    title: ④ 結果が会話に戻る
+    durationInFrames: 175
+    notes: スレッドは終わると会話に報告する。coordinatorが見るのは報告だけで、スレッドの1手1手は見ない。スレッドの全文はスレッドの中に残るので、詳しく見たいときはスレッドを開く。作ったファイルはContextタブに入る。
+  - id: flow-5
+    title: ⑤ Overviewで要るものだけ見る
+    durationInFrames: 175
+    notes: Overviewの Threads タブが状態でスレッドを分ける。デスクトップアプリでは、Claudeが会話に書いたとき、スレッドがエラーになったとき、あなたの入力が要るときに、既定で通知が出る。ブラウザではサイドパネルのボタンの点で分かる。
+  - id: flow-6
+    title: ⑥ スレッドに直接かじを取る
+    durationInFrames: 175
+    notes: スレッドを開いて、そのスレッドの入力欄に書けば直接届く。会話側に書いた続きは、coordinatorがそのスレッド宛てだと判断したときだけ届く。権限の承認はスレッドの中でしか通らない（会話で「進めて」と言ってもスレッドは待ったまま）。止めるときは Stop。
+  - id: starts-with
+    title: スレッドが最初から持っているもの
+    durationInFrames: 180
+    notes: クラウドのスレッドが持って生まれるのは、プロジェクトのリポジトリとファイル、指示とメモリ、各リポジトリのCLAUDE.md、claude.aiのコネクタ（ネットワーク設定が許す範囲）、クラウド環境。逆に、リポジトリの .mcp.json のサーバーや .claude/settings.json のフック・権限ルール・env は読まない。自分のPCのClaude Codeの設定も何も来ない。ここで一番つまずく。
+  - id: settings
+    title: 設定はProject settingsで
+    durationInFrames: 180
+    notes: 設定はclaude.ai/codeかデスクトップアプリのProject settingsで変える。settings.jsonではない。coordinatorのモデルと、スレッドのモデル・effortは別々に決められる。プロジェクトの指示は16,000文字まで。変更が届くのは新しいスレッドからで、走っているスレッドには届かない。
+  - id: instructions
+    title: プロジェクトの指示はこう書く
+    durationInFrames: 185
+    notes: 公式ドキュメントの例を日本語にしたもの。何のためのプロジェクトか、どこで作業するか、終わりと言う前にどう確かめるか、足りないものがあったらどうするか、何に私のOKが要るか。リポジトリ固有のこと（ビルドコマンドなど）はそのリポジトリのCLAUDE.mdに書く。
+  - id: tune
+    title: coordinatorへの頼み方
+    durationInFrames: 185
+    notes: スレッドの数・報告の頻度・PRを開くタイミングは、会話でcoordinatorに言えば変わる。公式ドキュメントに載っている言い方の例。言ったことはプロジェクトのメモリに保存され、以後のスレッドも従う。ただし約束であって設定ではないので、ハードな上限ではない。言い回しを固定したいならプロジェクトの指示に書く。
+  - id: overview
+    title: Overviewの6つの箱
+    durationInFrames: 180
+    notes: Threads タブは6つに分かれる。Ready for review（PRがレビュー待ち）、Waiting on you（返事・承認待ち、または失敗）、Working（実行中）、Landing（マージ待ち・auto-merge承認済み）、Idle（終わって何も待っていない）、Resolved（完了扱い。PRをマージすれば自動で、1週間動きがなくても自動で入る）。毎回見るのは上の2つ。
+  - id: local-thread
+    title: 自分のPCでも動かせる
+    durationInFrames: 180
+    notes: ローカルのDB、エミュレータ、VPNの向こうのAPIが要る仕事は、そのスレッドだけ自分のPCで動かせる。Remote Control経由で、そのPCにClaude Code v2.1.302以降が要る。手元のファイル・MCP・フック・権限ルールが使える代わりに、PCが起きていてRemote Controlが入っている間しか動かない。プロジェクトの指示は持っていくが、メモリのファイルは読み込まれない。
+  - id: when-to-use
+    title: 向く仕事、向かない仕事
+    durationInFrames: 185
+    notes: 公式ドキュメントの「When to use a project」。1つのセッションより長く続き、次々に仕事が出てくる目標があるときに作る。1回で終わる仕事は普通のクラウドセッション、全部がPCに依存するならローカル、会話の要らない定期作業はスケジュールタスク（Routines）、Slackでチームで頼むならClaude Tag。
+  - id: limits
+    title: 制限
+    durationInFrames: 185
+    notes: 公式ドキュメントで確認した制限。プランはPro/Max/Ultra/Team/Enterprise（公開ベータ）。Pro/Max/Ultraは順次配布でwaitlistあり。Team/EnterpriseはOwnerがCloud sessions・Chat and Cowork unified・Project coordinatorの3つを順にオンにする。画面はWeb・デスクトップ・モバイルのみ。1人用で共有できない。スレッドの移動・プロジェクトの統合はできない。クラウドのサンドボックスはターンの合間に止まり、戻せないと新しいクローンから続くので、長い仕事は途中でコミットとpushを頼む。GitHubはgithub.comのみ（push権限とClaude GitHub Appが必要）。
+  - id: usage
+    title: 使用量の減り方
+    durationInFrames: 180
+    notes: 使用量を使うのは、実行中のスレッド（1本ずつ丸ごとのセッション）、会話側のcoordinator（報告を読んで次を決める分）、PRを見張っているスレッド（CIが落ちる・レビューが来ると起きる）。Project settings > Usage でスレッドごとの使用量が見える。減らし方は、キャッシュが切れたスレッドに続きを頼まず新しいスレッドにする、小さいモデルや低いeffort、同時に走らせる本数を減らす。上限で止まったスレッドは、既定では上限が戻ると自動で続く。
+  - id: vs-relay
+    title: 自作リレーとの違い
+    durationInFrames: 185
+    notes: 第18回の比較を、親モードに絞って更新。形は同じで、動く場所と混ぜられるものが違う。Projectsはクラウドで動きPCを閉じても進む。リレーは自分のPCで動くので、手元のファイル・MCP・認証情報をそのまま使え、Claude以外のエージェントも混ぜられる。私はリレーで毎日回しつつ、クラウドで閉じる仕事はProjectsが楽だと感じている。
+  - id: demo
+    title: 実演の流れ
+    durationInFrames: 185
+    notes: ここで画面に切り替える。プロジェクトを作る（名前・目標・リポジトリ）→ プロジェクトの指示を書く → 小さい仕事を1つ投げて、戻り方を見る → スレッドモデル・effortを確認 → 3つまとめて投げる → Overviewで見る → スレッドに直接指示してPRをレビュー。最初の1本で、どう報告してくるか・ブランチで何をしたかを必ず開いて確かめる（公式ドキュメント「Your first batch」）。
+  - id: check-today
+    title: 今日やること
+    durationInFrames: 175
+    notes: サイドバーにProjectsが出ているか（なければMoreメニュー、それでもなければwaitlist）。GitHubにClaude GitHub Appが入っているか、push権限があるか。最初は「提案してから始めて」「同時に2本まで」と言って小さく始め、思った通りに戻ってくるようになったら外す。
+  - id: recap
+    title: 今日のまとめ
+    durationInFrames: 160
+    notes: Projectsはcoordinatorが配ってスレッドが働く形。スレッドは1本ずつクラウドのセッションでブランチとPRを持つ。設定はProject settings、細かい運び方はcoordinatorに言葉で頼む。毎日見るのはOverviewの上2つ。使用量は早く減るので小さく始める。
+  - id: cta-outro
+    title: 応援お願いします！
+    durationInFrames: 150
+    notes: 共通テンプレート（src/deck-shared.tsx の CtaSlide）。
