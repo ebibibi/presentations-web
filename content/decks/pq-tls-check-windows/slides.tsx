@@ -75,7 +75,7 @@ function DhStep1Slide({ frame }: SlideRenderContext) {
         ]}
       />
       <Callout frame={frame} icon="🔢" label="使う計算は1つだけ">
-        <p>5 を何回か掛けて、23 で割った余りだけを残す。</p>
+        <p>5 を何個か掛け合わせて（5⁶＝5×5×5×5×5×5＝15625）、23 で割った余りだけを残す。</p>
       </Callout>
     </Slide>
   )
@@ -90,7 +90,7 @@ function DhStep2Slide({ frame }: SlideRenderContext) {
         columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
         rows={[
           { label: '① 決める', cells: ['🔒 6（秘密）', '5 と 23（公開）', '🔒 15（秘密）'] },
-          { label: '② 送る', cells: ['5を6回掛けた余り→8', '8 と 19 が見える', '5を15回掛けた余り→19'] },
+          { label: '② 送る', cells: ['5⁶ の余り→8', '8 と 19 が見える', '5¹⁵ の余り→19'] },
         ]}
       />
       <Callout frame={frame} icon="👀" label="盗み聞きは 8 から 6 を当てられない">
@@ -109,8 +109,8 @@ function DhStep3Slide({ frame }: SlideRenderContext) {
         columns={[{ label: '🧑‍💻 クライアント' }, { label: '👀 盗み聞き' }, { label: '🖥️ サーバー' }]}
         rows={[
           { label: '① 決める', cells: ['🔒 6（秘密）', '5 と 23（公開）', '🔒 15（秘密）'] },
-          { label: '② 送る', cells: ['5を6回掛けた余り→8', '8 と 19 が見える', '5を15回掛けた余り→19'] },
-          { label: '③ 計算', cells: ['19を6回掛けた余り→2', '2 は作れない', '8を15回掛けた余り→2'] },
+          { label: '② 送る', cells: ['5⁶ の余り→8', '8 と 19 が見える', '5¹⁵ の余り→19'] },
+          { label: '③ 計算', cells: ['19⁶ の余り→2', '2 は作れない', '8¹⁵ の余り→2'] },
         ]}
       />
       <Callout frame={frame} tone="warn" icon="⚛️" label="2 が共通鍵の元。通信路には一度も流れない">
