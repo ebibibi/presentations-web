@@ -1,0 +1,84 @@
+/* Project map: the same layout on every flow slide; one step lights up at a time. */
+.cp-map {
+  display: block;
+  width: 100%;
+  margin: 4px 0 12px;
+}
+
+.cp-map-cloud {
+  fill: none;
+  stroke: var(--line, rgba(23, 32, 27, 0.2));
+  stroke-width: 2;
+  stroke-dasharray: 10 10;
+}
+
+.cp-map-zone {
+  fill: var(--muted, rgba(23, 32, 27, 0.66));
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cp-map-node rect {
+  fill: var(--sk-card-bg, var(--surface, #fffdf6));
+  stroke: var(--line, rgba(23, 32, 27, 0.2));
+  stroke-width: 2;
+}
+
+.cp-map-node text {
+  fill: currentColor;
+}
+
+.cp-map-heading {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.cp-map-body {
+  fill: var(--muted, rgba(23, 32, 27, 0.66)) !important;
+  font-size: 19px;
+}
+
+.cp-map-node.is-off rect,
+.cp-map-node.is-off text {
+  opacity: 0.35;
+}
+
+.cp-map-node.is-on rect {
+  stroke: var(--teal, #14756f);
+  stroke-width: 4;
+}
+
+.cp-map-edge path {
+  stroke: var(--teal, #14756f);
+  stroke-width: 5;
+}
+
+.cp-map-edge.is-dashed path {
+  stroke-dasharray: 10 8;
+}
+
+.cp-map-edge text {
+  fill: var(--teal, #14756f);
+  font-size: 22px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: var(--sk-bg, #fffdf6);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.cp-map-head {
+  fill: var(--teal, #14756f);
+}
+
+.cp-map-edge.is-done {
+  opacity: 0.3;
+}
+
+.cp-map-edge.is-done path {
+  stroke-width: 3;
+}
+
+.cp-map-edge.is-hidden {
+  opacity: 0;
+}
