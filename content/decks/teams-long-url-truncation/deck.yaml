@@ -1,7 +1,7 @@
 slug: teams-long-url-truncation
 title: Teamsで送ったリンクが開けない｜長いURLは「…」省略のままコピー・引用されて壊れる（仕様・防ぎ方）
 summary: Microsoft Teamsは、URLをそのまま表示名にした長いリンクを99文字＋「…」で省略して表示します。そのメッセージをコピー・引用すると見えている文字だけが運ばれ、貼り付け先でTeamsがリンクを作り直した時点で、リンク先そのものが「…」で終わる存在しないURLになります。AIエージェントが送ったリンクで実際に起きた経緯、壊れる仕組み、約5,800リンクの実測、Microsoft Q&Aでの「仕様」回答、そして人とAI・スクリプトそれぞれの防ぎ方を整理しました。
-status: draft
+status: public
 visibility: public
 canvas: standard
 createdAt: "2026-12-02"

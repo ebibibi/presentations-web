@@ -1,7 +1,7 @@
 slug: copilot-managed-runtime
 title: Copilot Code＋Managed RuntimeがMicrosoftの答え｜Igniteで正式提供へ
 summary: 前回「誰か作って」と話した市民開発×AIの基盤は、Copilot Codeで作り、Managed Runtimeで配る組み合わせへ。Ignite 2026のRuntime GA・CodeのGA予定・Fabric連携とローカル開発の追加プレビューを確認。社内Webアプリの既定の統制、作成と実行の別課金、運用で確認すべき点を公式情報で整理します。
-status: draft
+status: public
 visibility: public
 canvas: standard
 createdAt: 2026-11-16

@@ -1,7 +1,7 @@
 slug: how-email-is-delivered
 title: メールはどうやって届くのか｜送信ボタンから受信トレイまでの5段階と、Microsoft 365から送る6つの道（SMTP・MX・SPF・DKIM・DMARC）
 summary: 送信ボタンを押したあと、メールは「預ける・調べる・配達・確かめる・読む」の5段階を通って相手に届きます。SMTPの会話、封筒と便せんの2つの差出人、ポート番号の意味、SPF・DKIM・DMARCによる信用のしくみを基礎から図で追い、そのうえでMicrosoft 365から複合機や業務アプリがメールを送る6つの道（SMTP AUTH・Graph・HVE・Direct Send・コネクタ経由のリレー・他社のSMTP中継）と、自前のSMTPサーバーや配信サービスを組み合わせた5つの構成パターンを整理しました。
-status: draft
+status: public
 visibility: public
 canvas: standard
 createdAt: "2026-12-02"
