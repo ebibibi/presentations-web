@@ -1,7 +1,7 @@
 slug: slide-kit-showcase
 title: スライド部品ライブラリ ショーケース
 summary: content/decks 配下のデッキを組み立てるための共通部品（src/slide-kit）を、実物のスライドとして1枚ずつ確認できるデッキ。タイトル、章区切り、比較表、タイムライン、ターミナル、構成図、引用、動画埋め込み、拍に乗せる見出し・粒子文字・仕上げの質感の標準形をここで見て、同じ形をそのまま自分のデッキで使う。
-status: draft
+status: public
 visibility: public
 createdAt: "2026-09-22"
 updatedAt: "2026-10-28"

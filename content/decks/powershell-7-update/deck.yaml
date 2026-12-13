@@ -1,7 +1,7 @@
 slug: powershell-7-update
 title: PowerShell 7が最新にならない｜MSIで入れた人はwinget upgradeで7.7に上がらない、7.4・7.5はサポート終了
 summary: Windows PowerShell 5.1は更新しても7になりません。PowerShell 7.4と7.5は2026年11月10日にサポートが終わり、同じ日に出た7.7からはMSIがなくなりました。MSIで7.6を入れた状態でwinget upgradeを打つと一覧には7.7が出るのに、実行すると止まる。Windows 11の検証環境で確かめた流れと、入れ直しの手順、更新のしかたの選び方を整理しました。
-status: draft
+status: public
 visibility: public
 canvas: standard
 createdAt: "2026-12-05"

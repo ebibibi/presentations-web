@@ -1,7 +1,7 @@
 slug: pq-tls-check-windows
 title: 耐量子暗号とは？｜量子とAIの2つの脅威と、Windowsで「X25519MLKEM768」を確かめる方法
 summary: 暗号を揺るがす話が2つ並行しています。将来の量子コンピュータと、人が知らなかった解き方を見つけるAIです。TLSの鍵交換を小さな数字で実際に計算して仕組みを押さえ、鍵交換の方式の移り変わり、2026年11〜12月に米政府・Cloudflare・Anthropicなどが何を言ったか、利用者と会社がやること、WindowsでX25519MLKEM768を確かめる手順と実測結果をまとめました。
-status: draft
+status: public
 visibility: public
 canvas: standard
 createdAt: "2026-12-08"
