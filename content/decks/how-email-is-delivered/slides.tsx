@@ -501,7 +501,7 @@ function RouteSlide({ frame, route }: SlideRenderContext & { route: number }) {
 
 function DirectSendSlide({ frame }: SlideRenderContext) {
   return (
-    <Slide>
+    <Slide className="mail-direct-send-slide">
       <SlideHeading
         frame={frame}
         kicker="Direct Send と Reject Direct Send"
