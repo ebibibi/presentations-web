@@ -1,0 +1,113 @@
+.appb-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 28px 0 24px;
+}
+
+.appb-row {
+  display: grid;
+  grid-template-columns: 26% 1fr 27%;
+  align-items: center;
+  gap: 20px;
+}
+
+.appb-label {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.appb-track {
+  position: relative;
+  height: 44px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--line) 45%, transparent);
+  overflow: hidden;
+}
+
+.appb-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 8px;
+  background: var(--muted);
+}
+
+.appb-fill-faint {
+  opacity: 0.3;
+  background: var(--teal);
+}
+
+.appb-row-accent .appb-fill:not(.appb-fill-faint) {
+  background: var(--teal);
+}
+
+.appb-row-accent .appb-label {
+  color: var(--teal);
+}
+
+.appb-value {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.appb-value strong {
+  font-size: 30px;
+  color: var(--ink);
+}
+
+.appb-value small {
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.appb-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin: 28px 0 24px;
+}
+
+.appb-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 28px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.appb-tile span {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.appb-tile strong {
+  font-size: 52px;
+  color: var(--teal);
+}
+
+.appb-tile small {
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.appb-sources {
+  margin: 24px 0 0;
+  padding: 0 0 0 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 30px;
+}
+
+.appb-sources a {
+  color: var(--teal);
+}
+
+.appb-slide .sk-table-row > * {
+  white-space: pre-line;
+}
