@@ -90,6 +90,28 @@
   flex-shrink: 0;
 }
 
+/* Direct Send vs Reject Direct Send: four two-column rows plus a callout left
+   almost no spare height, so one extra wrapped line squeezed the table and hid
+   its rows in narrower viewers. Smaller cells leave room; the table never shrinks. */
+.remotion-slide.mail-direct-send-slide .sk-table {
+  flex-shrink: 0;
+}
+
+.remotion-slide.mail-direct-send-slide .sk-table-head span {
+  font-size: 22px;
+  padding: 10px 18px;
+}
+
+.remotion-slide.mail-direct-send-slide .sk-table-row > * {
+  padding: 10px 18px;
+}
+
+.remotion-slide.mail-direct-send-slide .sk-table-row strong,
+.remotion-slide.mail-direct-send-slide .sk-table-row span {
+  font-size: 23px;
+  line-height: 1.38;
+}
+
 
 .mail-route-side {
   fill: var(--muted, rgba(23, 32, 27, 0.66));
