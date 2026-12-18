@@ -10,6 +10,11 @@ tags:
   - security
   - windows
   - microsoft
+youtube:
+  id: yoBMycnlgMs
+  url: https://www.youtube.com/watch?v=yoBMycnlgMs
+  title: "HTTPS の暗号が「耐量子」に切り替わる｜Google・Microsoft は対応済み、GitHub はまだ。量子とAIの脅威と Windows での確かめ方"
+  publishedAt: "2026-12-18"
 slides:
   - id: opening
     title: その暗号、量子とAIに耐える？
