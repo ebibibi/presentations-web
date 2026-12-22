@@ -1,0 +1,123 @@
+slug: ai-operates-m365
+title: AIに頼むだけで Microsoft 365 を設定できる仕組み｜Mail.Read だけ頼んだら権限が97個付いた
+summary: AIがMicrosoft 365を操作できるのは、ポータルのボタンの裏にあるAPIを同じように呼べるからです。Microsoft Graph、アプリ登録、委任とアプリケーション権限の違いを、1件の依頼を7コマで追いながら説明します。Mail.Readだけを頼んでも、同じアプリで同意済みの権限がすべて付く落とし穴と、アプリ登録を分ける対策を実測値で示します。
+status: draft
+visibility: public
+canvas: standard
+createdAt: "2026-12-22"
+updatedAt: "2026-12-22"
+tags:
+  - microsoft-365
+  - entra-id
+  - microsoft-graph
+  - security
+  - ai
+slides:
+  - id: opening
+    title: "M365の管理、まだボタンを押してる？"
+    durationInFrames: 150
+    notes: "問いかけだけ。Microsoft 365 の設定、ポータルを開いてボタンを探していませんか。"
+  - id: tk-api
+    title: "ボタンの裏は API"
+    durationInFrames: 150
+    notes: "あのボタンは、裏で API を呼ぶための画面。"
+  - id: tk-ai
+    title: "AIも同じAPIを呼べる"
+    durationInFrames: 150
+    notes: "だから AI も同じ API を呼べる。私の検証環境では、条件付きアクセスも Intune も、AI に日本語で頼んで設定している。"
+  - id: tk-bound
+    title: "どこまでやるかは権限で決まる"
+    durationInFrames: 150
+    notes: "怖いと思った人へ。AI がどこまでやれるかは、渡した権限で決まる。トークンに無い権限の操作は、API が断る。"
+  - id: tk-trap
+    title: "Mail.Read だけ頼んだら97個付いた"
+    durationInFrames: 180
+    notes: "ところが落とし穴がある。メールの読み取りだけを頼んだつもりのトークンを調べたら、権限が97個付いていた。私自身の環境の話。"
+  - id: tk-answer
+    title: "減らすならアプリを分ける"
+    durationInFrames: 150
+    notes: "頼み方を変えても減らない。用途ごとにアプリ登録を分けると減る。分けたら4個、書き込みは0になった。"
+  - id: tk-next
+    title: "ここからしくみを解説"
+    durationInFrames: 150
+    notes: "ここまでが結論。ここから、なぜ AI が操作できるのか、権限はどう決まるのか、1件の依頼を追いながら説明する。"
+  - id: portal-api
+    title: "ポータルはAPIを呼ぶ画面"
+    durationInFrames: 270
+    notes: "ポータルのボタンを押すと、画面が裏で API を呼ぶ。AI やスクリプトは、その API を直接呼ぶ。M365 の主な入口は Microsoft Graph。Exchange や Teams の管理には専用の PowerShell を使うものもある。なお、ポータルでしか変えられない設定も一部ある。実演するなら、条件付きアクセスの一覧をポータルで見せてから、同じ一覧を AI に出させる。"
+  - id: user-ops
+    title: "普段の仕事も同じ入口"
+    durationInFrames: 270
+    notes: "Graph は管理者専用ではない。メールを読む、下書きを作る、送る、Teams のチャットに書く、予定を入れる。どれも同じ入口。大事なのは、読む・下書き・送信が別々の権限になっていること。だから「読むだけ」「下書きまで」を選べる。"
+  - id: not-azure
+    title: "M365とAzureは入口が別"
+    durationInFrames: 240
+    notes: "よく混ざるので分けておく。今日の話は Microsoft 365。Azure の VM やネットワークは Azure Resource Manager という別の API で、権限も Azure RBAC という別の仕組み。共通しているのは、Entra ID でトークンを取る所まで。"
+  - id: app-registration
+    title: "アプリ登録は身分証"
+    durationInFrames: 240
+    notes: "API を呼ぶには、誰がどの権限で呼んでいるかを証明するトークンが要る。それを発行してもらう身分証がアプリ登録。登録して、権限を選び、強い権限は管理者が同意して、トークンを受け取る。画面の手順は入門スライドにまとめてある。"
+  - id: two-modes
+    title: "本人の代わりか、アプリ自身か"
+    durationInFrames: 300
+    notes: "権限には2つの型がある。委任は本人の代わり。アプリの権限と本人の権限が重なる所だけに届く。アプリケーションは、アプリ自身が動く。付けた権限が原則テナント全体に効く。同じ Mail.Read でも、委任なら本人が読めるメール、アプリケーションなら全員のメールボックス。アプリケーションで使うなら、Exchange の RBAC for Applications で対象を絞る。そのとき Entra 側の全体の同意は外す。残すと両方が足し算になって絞れない。"
+  - id: three-keys
+    title: "AIに渡す鍵は3本"
+    durationInFrames: 300
+    notes: "私の検証環境の例。見る鍵は証明書で動くアプリで、読み取りだけ31個。変える鍵は本人の委任で97個、うち書き込み系が51個。メールの鍵は別のアプリ登録で、書き込みは0。97個は多いが、管理設定の変更は本人のロールでも止まるようにしている。"
+  - id: step-1
+    title: "① 日本語で頼む"
+    durationInFrames: 210
+    notes: "1件の依頼を最後まで追う。例は、新しい PC に BitLocker を配る。図の配置は最後まで同じで、光っている所が今動いている所。"
+  - id: step-2
+    title: "② 今の設定を読む"
+    durationInFrames: 210
+    notes: "AI は最初に今の設定を読む。使うのは読み取り専用の鍵 A。書き込みはそもそもできない。"
+  - id: step-3
+    title: "③ 書けないので止まる"
+    durationInFrames: 240
+    notes: "次に鍵 B で書こうとするが、まだ通らない。委任は本人の権限まで。普段の本人はグローバル閲覧者、つまり見るだけの管理者。AI はここで止まって、昇格してくださいと言ってくる。"
+  - id: step-4
+    title: "④ 人が昇格する"
+    durationInFrames: 240
+    notes: "昇格は人がやる。PIM で理由を書き、パスキーで本人確認をして、最大2時間だけ全体管理者になる。この一手を AI に渡していないのがポイント。全体管理者にしているのは私の環境の選び方で、Intune だけなら Intune 管理者で足りる。"
+  - id: step-5
+    title: "⑤ AIが設定を変える"
+    durationInFrames: 240
+    notes: "昇格したら、AI がトークンを取り直してから書く。昇格の前に発行されたトークンには、新しいロールが入っていない。ここは実際にはまる所。"
+  - id: step-6
+    title: "⑥ 読み戻して確かめる"
+    durationInFrames: 210
+    notes: "書いたら必ず読み戻す。API が成功を返しても、直後は古い値が返ることがある。少し待ってから取得し直す。"
+  - id: step-7
+    title: "⑦ 記録して報告する"
+    durationInFrames: 210
+    notes: "変更前の状態、変えた内容、戻し方を記録して報告する。人がやったのは、頼む、昇格する、結果を見る、の3つだけ。"
+  - id: trap-demo
+    title: "1個頼んで97個"
+    durationInFrames: 330
+    notes: "実演。Connect-MgGraph で Mail.Read だけを指定してサインインし、実際に付いた権限を数える。私の環境では97個。書き込み系は51個。数は環境ごとに違い、同意したことが無い環境なら少ない。撮影では権限名の一覧だけを映し、アカウント名やテナント ID が出る Get-MgContext の全体表示は映さない。"
+  - id: trap-why
+    title: "同意はアプリに積もる"
+    durationInFrames: 300
+    notes: "不具合ではなく仕様。同意はアプリごとに積もっていく。次に1つだけ頼んでも、同じアプリで前に同意した分が全部入ったトークンが返る。Microsoft の MSAL の文書「Resources and scopes」の Consent lifetime に書いてある。図の先月・先週は説明用の例。"
+  - id: trap-fix
+    title: "用途ごとにアプリを分ける"
+    durationInFrames: 270
+    notes: "対策は、頼み方ではなくアプリを分けること。メール専用のアプリ登録を作り、Mail.Read だけに同意した。Microsoft の Graph PowerShell の文書も、同意した権限を切り離して絞りたいときは専用アプリを作る、と案内している。付いた権限は4個、書き込みは0。残りの3個はサインインに使う基本の権限。"
+  - id: controls
+    title: "どこまでやらせるかは人が決める"
+    durationInFrames: 300
+    notes: "AI にどこまでやらせるかは、こちらで決められる。権限、アプリの分け方、委任かアプリか、PIM、条件付きアクセス、取り消し。注意は、発行済みのトークンはすぐには止まらないこと。既定は60分から90分。継続的アクセス評価に対応した組み合わせでは最長28時間ほどの長いトークンになり、代わりに重要な変化があるとほぼリアルタイムで止まる。"
+  - id: pim-limits
+    title: "PIMが守るのは管理設定"
+    durationInFrames: 270
+    notes: "PIM を入れれば安心、ではない。PIM が守るのは管理者としての力。自分のメールや、自分が編集できるファイルは、昇格しなくても権限があれば届く。だから、自分のデータはアプリを分けて権限を絞る。"
+  - id: human-part
+    title: "人に残る仕事"
+    durationInFrames: 240
+    notes: "昇格と同意は、わざと人に残している。社外へのメールは取り消せないので、AI は下書きまで。ポータルでしか変えられない設定も一部残る。ボタンを押す仕事から、権限を設計する仕事に変わる。"
+  - id: today
+    title: "まず自分の権限を数える"
+    durationInFrames: 270
+    notes: "今日やることは1つ。Get-MgContext で自分の権限を数えてみる。多かったら、AI 用のアプリ登録を用途ごとに分ける。最初は読むだけで始める。会社の環境では、管理者と相談してから。皆さんの環境では何個でしたか、コメントで教えてください。"
