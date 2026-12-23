@@ -154,7 +154,7 @@ headline, and the detail under it, usually a `ComparisonTable`.
 
 ### HookSlide
 
-Superseded as an opening by TakahashiSlide + AnswerSlide: a 124px hook, an
+Superseded as an opening by TakahashiSlide + AnswerSlide: an 88px hook, an
 answer line and a table on one slide read as a wall of text. Kept for decks
 that are already published.
 
@@ -174,7 +174,8 @@ answer follows in one line, and the children carry the detail.
 </HookSlide>
 ```
 
-Keep the hook to two short lines; it is set at 124px.
+Keep the hook to two short lines; it is set at 88px, like
+every other headline.
 
 ### SectionDivider
 
@@ -465,6 +466,7 @@ npm run lint
 npm run build
 npm run check:motion
 npm run check:slide-kit
+npm run check:deck-layout
 ```
 
 `check:motion` unit-checks the beat, easing, seeded-random and particle maths
@@ -474,3 +476,14 @@ npm run check:slide-kit
 and fails if a slide is not exactly 1280 x 1080, if its content overflows, or if
 a copy prop is not registered with the extractor. Add a slide to the showcase
 deck whenever a component is added, or the new component is not covered.
+
+`build` also runs `scripts/check-slide-kit-css.mjs`. Headlines, body copy and
+kickers get their size from the base slide rules in `src/styles.css`, so a kit
+rule for one of them has to be qualified with `.remotion-slide` to apply at all;
+the script fails on a declaration that would silently lose.
+
+`check:deck-layout` measures every slide of every published deck: text that is
+cut off, overlaps or never appears, body copy too faint to read, broken images,
+and slides that rest in the middle of a transition. Run it before and after a
+change to the kit, a theme or `src/styles.css`. `--shots=<dir>` also saves an
+image of each slide to compare.
