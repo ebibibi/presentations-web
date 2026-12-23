@@ -90,7 +90,7 @@ slides:
   - id: route-smtp-auth
     title: 送り方1 SMTP AUTH
     durationInFrames: 240
-    notes: 1本目がSMTP AUTH。さっきの①預けるそのもの。smtp.office365.comの587番ポートに、メールボックスのIDとパスワードでログインして送る。社内にも社外にも送れるので一番よく使われてきた。2026年12月末に既存テナントで既定で無効になるのは、このIDとパスワードの部分だけで、OAuthでログインすれば引き続き使える。この変更は別の動画で詳しく扱っている。
+    notes: 1本目がSMTP AUTH。さっきの①預けるそのもの。smtp.office365.comの587番ポートに、メールボックスのIDとパスワードでログインして送る。社内にも社外にも送れるので一番よく使われてきた。2027年1月末ごろから既存テナントで順に既定で無効になるのは、このIDとパスワードの部分だけで、OAuthでログインすれば引き続き使える。この変更は別の動画で詳しく扱っている。
   - id: route-graph
     title: 送り方2 Microsoft Graph
     durationInFrames: 240

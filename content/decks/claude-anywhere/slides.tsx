@@ -187,6 +187,7 @@ function HandOffSlide({ frame }: SlideRenderContext) {
       </div>
       <p className="e18-note" style={lift(entrance(frame, fps, 78), 18)}>
         Projects・Routines・Channelsは<b>プレビュー段階</b>。仕様は公式ドキュメントで確認。
+        Routinesの今の名称は「クラウドのスケジュールタスク」（2026年12月24日時点）。
       </p>
     </section>
   )

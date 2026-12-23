@@ -47,6 +47,7 @@ type Pose = 'standing' | 'face-up' | 'dark' | 'glasses-flash' | 'ageage'
 const SOURCES = [
   { label: 'Ignite 2026：Copilot の新発表（11/17）', url: 'https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/' },
   { label: 'Runtime GA と追加プレビュー（11/17）', url: 'https://techcommunity.microsoft.com/blog/copilot-managed-runtime-blog/copilot-managed-runtime-is-now-generally-available-with-additional-new-preview-f/4571846' },
+  { label: 'メッセージセンター MC1587361：Copilot Code のGA（12/10）', url: 'https://mc.merill.net/message/MC1587361' },
   { label: 'Copilot Code：作成・共有・権限', url: 'https://learn.microsoft.com/en-us/copilot/code/overview' },
   {
     label: 'What is Microsoft Copilot Managed Runtime',
@@ -155,7 +156,7 @@ function IgniteUpdateSlide({ frame }: SlideRenderContext) {
         { label: 'Fabric連携', cells: ['アプリ用データベース。Frontier public preview'] },
         { label: 'エージェント開発', cells: ['Studioのローカル開発＋CLI発行。public preview'] },
       ]} />
-      <Callout frame={frame} icon="📅" label="2026年11月18日時点"><p>RuntimeのGAと、すべての機能・全テナントへの展開完了は別。</p></Callout>
+      <Callout frame={frame} icon="📅" label="2026年11月18日時点"><p>RuntimeのGAと、すべての機能・全テナントへの展開完了は別。【12月24日追記】Copilot Codeも12月10日の告知でGAに。12月中旬から順に展開。</p></Callout>
     </Slide>
   )
 }
@@ -361,7 +362,7 @@ function WeakPointsSlide({ frame }: SlideRenderContext) {
         rows={[
           { label: '権限', cells: ['アプリの共有権限と、データの権限は別管理'] },
           { label: '運用設計', cells: ['所有者の退職・引き継ぎ・更新・廃止は組織で設計'] },
-          { label: 'ゲスト', cells: ['共有をオンにしても、まだ開けない（既知の不具合）'] },
+          { label: 'ゲスト', cells: ['共有は既定でオフ。オンにし、テナントIDを付けたURLを渡す'] },
           { label: '提供段階', cells: ['RuntimeはGA展開中。追加機能はプレビュー'] },
         ]}
       />
@@ -393,7 +394,7 @@ function SummarySlide({ frame }: SlideRenderContext) {
 function SourcesSlide({ frame }: SlideRenderContext) {
   return (
     <Slide>
-      <SlideHeading frame={frame} kicker="Sources" heading="出典" lead="2026年11月18日確認 ─ 発表の提供段階と管理ドキュメントを照合" />
+      <SlideHeading frame={frame} kicker="Sources" heading="出典" lead="2026年11月18日確認（Codeとゲスト共有は12月24日） ─ 発表の提供段階と管理ドキュメントを照合" />
       <Callout frame={frame} icon="📘" label="公式発表・Microsoft Learn・前回の動画">
         <ul>
           {SOURCES.map((s) => (

@@ -334,7 +334,7 @@ function ProactiveSlide({ frame }: SlideRenderContext) {
       </div>
       <p className="e19-note" style={lift(entrance(frame, fps, 72), 18)}>
         バグ報告、Issueトリアージ、移行作業、依存関係更新など。
-        <b> /schedule と Dynamic workflows は research preview。</b>
+        <b> /schedule は research preview。</b>Dynamic workflows は正式提供になりました（2026年12月24日更新）。
       </p>
     </section>
   )

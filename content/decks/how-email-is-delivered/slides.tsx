@@ -72,6 +72,10 @@ const SOURCES = [
     url: 'https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/high-volume-mails-m365',
   },
   {
+    label: 'Exchange Team Blog：Reminder: SMTP AUTH Basic Authentication Will Be Disabled by Default Soon（2026年12月16日）',
+    url: 'https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078',
+  },
+  {
     label: 'Exchange Team Blog：Reject Direct Send now Generally Available（2026年11月16日）',
     url: 'https://techcommunity.microsoft.com/blog/exchange/reject-direct-send-now-generally-available-in-exchange-online/4573787',
   },
@@ -380,7 +384,7 @@ const ROUTES: {
     blocked: [],
     label: 'ID・パスワード（または OAuth）',
     rows: [
-      { label: '認証', cells: ['メールボックスのID・パスワードかOAuth。ID・パスワードは2026年12月末に既定で無効'] },
+      { label: '認証', cells: ['メールボックスのID・パスワードかOAuth。ID・パスワードは2027年1月末ごろから順に既定で無効'] },
       { label: '宛先', cells: ['社内にも社外にも送れる'] },
     ],
   },
@@ -772,7 +776,7 @@ function SummarySlide({ frame }: SlideRenderContext) {
 function SourcesSlide({ frame }: SlideRenderContext) {
   return (
     <Slide>
-      <SlideHeading frame={frame} kicker="Sources" heading="出典" lead="2026年12月2日時点" />
+      <SlideHeading frame={frame} kicker="Sources" heading="出典" lead="2026年12月2日時点（SMTP AUTHの予定は12月24日に更新）" />
       <Callout frame={frame} icon="📘" label="標準規格と公式情報">
         <ul className="mail-sources">
           {SOURCES.map((s) => (
