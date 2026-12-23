@@ -8,6 +8,8 @@
   background:
     radial-gradient(circle at 84% 6%, rgba(251, 191, 36, 0.12), transparent 40%),
     linear-gradient(160deg, #0b1017, #131c26 55%, #0d141c);
+  /* `.remotion-slide p` defaults to a dark green meant for light decks. */
+  --sk-body: #a9b7c6;
   color: #f5f7fa;
   font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
   justify-content: center;
@@ -560,6 +562,7 @@
 }
 
 .vea-map article {
+  --sk-body: #dbe3ec;
   align-items: center;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(169, 183, 198, 0.26);
@@ -582,7 +585,6 @@
 }
 
 .vea-map p {
-  color: #dbe3ec;
   font-size: 25px;
   line-height: 1.4;
   margin: 0;

@@ -9198,6 +9198,8 @@ main {
   --h77-amber: #ffb454;
   --h77-green: #52d7a0;
   --h77-red: #ff7a7a;
+  /* `.remotion-slide p` defaults to a dark green meant for light decks. */
+  --sk-body: rgba(234, 243, 255, 0.8);
   background: linear-gradient(140deg, #0a1628 0%, #08111f 55%, #0c1c30 100%);
   color: #eaf3ff;
   padding: 64px 84px;
@@ -9262,6 +9264,27 @@ main {
   line-height: 1.55;
 }
 
+/* Qualified: a single class loses to `.remotion-slide p`. */
+.h77-slide .h77-note {
+  color: rgba(234, 243, 255, 0.72);
+}
+
+.h77-slide .h77-speaker {
+  color: rgba(234, 243, 255, 0.66);
+}
+
+.h77-slide .h77-big-q {
+  color: var(--h77-amber);
+}
+
+.h77-slide .h77-metric {
+  color: var(--h77-green);
+}
+
+.h77-slide .h77-metric-bad {
+  color: var(--h77-red);
+}
+
 .h77-slide code {
   background: rgba(110, 220, 255, 0.12);
   border-radius: 6px;
@@ -9280,7 +9303,6 @@ main {
 }
 
 .h77-note {
-  color: rgba(234, 243, 255, 0.72);
   font-size: 23px;
 }
 
@@ -9402,7 +9424,6 @@ main {
 
 .h77-speaker {
   bottom: 56px;
-  color: rgba(234, 243, 255, 0.66);
   font-size: 24px;
   left: 84px;
   position: absolute;
@@ -9598,7 +9619,6 @@ main {
 /* The wall --------------------------------------------------- */
 
 .h77-big-q {
-  color: var(--h77-amber);
   font-size: 40px;
   font-weight: 800;
   margin: 6px 0 24px;
@@ -9830,14 +9850,9 @@ main {
 /* Metrics ---------------------------------------------------- */
 
 .h77-metric {
-  color: var(--h77-green);
   font-size: 56px;
   font-weight: 800;
   margin: 10px 0 14px;
-}
-
-.h77-metric-bad {
-  color: var(--h77-red);
 }
 
 /* Split (Azure vs real) -------------------------------------- */

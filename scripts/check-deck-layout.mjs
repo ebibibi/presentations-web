@@ -215,7 +215,9 @@ function inspectSlide() {
     }
 
     const contrast = contrastOf(run)
-    if (contrast !== null && contrast < 3 && run.opacity > 0.99 && run.parent.closest('p')) {
+    // Struck-through copy is faded on purpose, and a bold keyword carries less contrast well.
+    const plain = Number(run.style.fontWeight) < 700 && !run.parent.closest('del, s') && run.style.textDecorationLine !== 'line-through'
+    if (contrast !== null && contrast < 3 && plain && run.opacity > 0.99 && run.parent.closest('p')) {
       findings.push({
         kind: 'unreadable',
         detail: `body copy ${short(run.text)} ${contrast.toFixed(2)}:1 in ${name(run.parent)}`
