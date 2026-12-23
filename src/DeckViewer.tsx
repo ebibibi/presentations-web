@@ -21,13 +21,13 @@ import {
   studioIntroFrames,
   studioOutroFrames
 } from './studio-timeline'
+import { settledFrameOf } from './slideFrames'
 import type { AuthState } from './auth'
 import { isManualAmbient, resolveTheme, setAmbientFrame, useAmbientClockDriver } from './themes'
 import type { DeckBundle } from './types'
 import { DeckOutro } from './DeckOutro'
 
 const fps = 30
-const settledFrameOffset = 112
 
 /**
  * Frame-exact control for scripts/capture-deck-for-video.mjs. Only installed
@@ -114,7 +114,7 @@ export function DeckViewer({
   const getSlideSettledFrame = useCallback(
     (index: number) => {
       const duration = deck.meta.slides[index]?.durationInFrames ?? 120
-      return (slideStarts[index] ?? 0) + Math.min(settledFrameOffset, Math.max(0, duration - 1))
+      return (slideStarts[index] ?? 0) + settledFrameOf(duration, index === deck.meta.slides.length - 1)
     },
     [deck.meta.slides, slideStarts]
   )
