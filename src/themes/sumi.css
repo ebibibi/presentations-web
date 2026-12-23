@@ -89,7 +89,7 @@
 .theme-sumi .sk-kicker {
   align-items: center;
   display: flex;
-  /* The site-wide .slide-kicker (13px) wins over .sk-kicker on load order; restore the kit size. */
+  /* The site-wide .slide-kicker (13px) is small for a dark slide; kit kickers are set larger here. */
   font-size: 26px;
   gap: 18px;
   letter-spacing: 0.08em;

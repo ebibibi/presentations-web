@@ -184,3 +184,10 @@ When changing `src/slide-kit` or a component's props, run:
 ```bash
 npm run check:slide-kit
 ```
+
+When changing anything several decks share (`src/slide-kit`, `src/themes`,
+`src/styles.css`, `src/DeckViewer.tsx`), run:
+
+```bash
+npm run check:deck-layout
+```

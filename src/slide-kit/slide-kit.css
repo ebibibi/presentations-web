@@ -7,6 +7,12 @@
  * widths are percentages and flex so the same component fits both. No viewport
  * units: the canvas is scaled to fit the browser, so `vw` would resize text
  * independently of the slide and break the layout the deck was authored at.
+ *
+ * Headlines, body copy and kickers take their size, line height and margins from
+ * the base slide rules in `src/styles.css` (`.remotion-slide h1`,
+ * `.remotion-slide p`, `.slide-kicker`). To change one here, qualify the selector
+ * with `.remotion-slide`: at the same specificity the base rule loads later and
+ * wins. `scripts/check-slide-kit-css.mjs` fails on a declaration that would lose.
  */
 
 .sk-slide {
@@ -58,30 +64,13 @@
   z-index: 2;
 }
 
-/*
- * The site-wide `.slide-kicker` upper-cases its text, which turns a component
- * name or a mixed Japanese label into an unreadable run of capitals. Inside a
- * slide the kicker is authored copy: print it as written.
- */
 .sk-kicker {
   display: block;
-  font-size: 26px;
-  letter-spacing: 0.04em;
   margin-bottom: 8px;
-  text-transform: none;
-}
-
-.sk-heading h1 {
-  font-size: 78px;
-  max-width: 1060px;
 }
 
 .sk-line {
   display: block;
-}
-
-.sk-lead {
-  margin-top: 4px;
 }
 
 /* ── Title slide ─────────────────────────────────────────────────────── */
@@ -93,10 +82,6 @@
 .sk-title-copy {
   position: relative;
   z-index: 2;
-}
-
-.sk-title-copy h1 {
-  font-size: 104px;
 }
 
 .sk-title-points {
@@ -130,12 +115,6 @@
   margin-top: 6px;
 }
 
-.sk-title-point p {
-  font-size: 24px;
-  line-height: 1.5;
-  margin-top: 10px;
-}
-
 /* ── Takahashi slide ─────────────────────────────────────────────────── */
 
 .sk-takahashi-slide {
@@ -145,9 +124,6 @@
 
 .sk-takahashi {
   font-weight: 900;
-  letter-spacing: -0.01em;
-  margin: 0;
-  max-width: none;
   position: relative;
   z-index: 2;
 }
@@ -178,11 +154,6 @@
   font-weight: 700;
 }
 
-.sk-hook h1 {
-  font-size: 124px;
-  line-height: 1.12;
-}
-
 .sk-hook-slide .sk-hook-answer {
   border-left: 10px solid var(--teal);
   color: var(--teal);
@@ -206,10 +177,6 @@
 
 .sk-divider {
   gap: 20px;
-}
-
-.sk-divider h1 {
-  font-size: 96px;
 }
 
 .sk-divider-step {
@@ -303,10 +270,6 @@
   flex-direction: column;
   gap: 16px;
   min-width: 0;
-}
-
-.sk-code-aside p {
-  font-size: 27px;
 }
 
 /* ── Comparison table ────────────────────────────────────────────────── */
@@ -469,12 +432,6 @@
   margin-top: 6px;
 }
 
-.sk-timeline-step p {
-  font-size: 24px;
-  line-height: 1.5;
-  margin-top: 8px;
-}
-
 /* ── Diagram ─────────────────────────────────────────────────────────── */
 
 .sk-diagram {
@@ -509,11 +466,6 @@
   min-height: 0;
 }
 
-.sk-diagram-note {
-  font-size: 24px;
-  margin-top: 20px;
-}
-
 .sk-flow {
   align-items: stretch;
   display: flex;
@@ -545,12 +497,6 @@
 .sk-flow-node strong {
   display: block;
   font-size: 28px;
-}
-
-.sk-flow-node p {
-  font-size: 20px;
-  line-height: 1.45;
-  margin-top: 8px;
 }
 
 .sk-flow-arrow {
@@ -593,8 +539,7 @@
   margin-bottom: 4px;
 }
 
-.sk-callout-body,
-.sk-callout-body p {
+.sk-callout-body {
   color: var(--sk-body, #4e5a52);
   font-size: 25px;
   line-height: 1.5;
