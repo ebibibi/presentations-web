@@ -191,6 +191,15 @@ main {
   text-transform: uppercase;
 }
 
+/*
+ * 13px suits the page around a deck. On the 1280px canvas it shrinks to about
+ * 4px on a phone, so a slide sets it at the size the sumi theme already uses.
+ * `:where` keeps the specificity of the rule above: themes and decks still win.
+ */
+:where(.remotion-slide) .slide-kicker {
+  font-size: 26px;
+}
+
 .toolbar {
   align-items: center;
   display: flex;

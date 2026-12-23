@@ -438,3 +438,8 @@
 .pc-sources a {
   color: var(--teal);
 }
+
+/* Four rows and a callout fill the slide; the table hides what does not fit. */
+.pc-tight-table .sk-table-row > * {
+  padding-block: 10px;
+}
