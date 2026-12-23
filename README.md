@@ -113,13 +113,16 @@ plain link on purpose: an HTTPS page may not fetch a private address, so the sit
 cannot tell whether the dev server is up — it only offers the door.
 
 **In production.** Signed in as an owner on `slides.ebistudy.net`, the same
-editor appears. There is no checkout there, so a save is a commit on GitHub
-instead of a file write: the copy index published with the build
+editor appears. There is no checkout there, so a save goes to GitHub
+instead of the disk: the copy index published with the build
 (`/deck-text/<slug>.json`) locates the string, a Pages Function re-verifies the
 range against the file on the default branch, and one commit carries every file
-the edit touched. The change appears on the site when that deploy finishes,
-usually a minute or two later — the editor says so rather than pretending the
-page updated.
+the edit touched. That commit is published the same way as a save on `main` from
+the dev server (see "Saving publishes" below): `deck-editor/…` branch, issue, pull
+request and auto-merge, through the GitHub API. The change appears on the site once
+the pull request has merged and deployed, a few minutes later — the editor says so
+rather than pretending the page updated. Each save starts from the default branch,
+so two quick saves to the same lines can conflict; let the first one merge.
 
 Production editing is optional and currently unconfigured, so the editor itself
 does not appear there — the link above is the way in. It needs two variables on
@@ -129,7 +132,7 @@ downloaded by a visitor):
 | variable | value |
 | --- | --- |
 | `GITHUB_REPO` | `ebibibi/presentations-web` |
-| `GITHUB_TOKEN` | fine-grained token, **Contents: Read and write** on this repository only, stored as a secret |
+| `GITHUB_TOKEN` | fine-grained token on this repository only, stored as a secret. **Read and write** on **Contents** (branch and commit), **Issues** and **Pull requests** (including auto-merge) |
 
 **Saving publishes.** By default a save also commits the touched files and
 publishes them, so a fix from a phone is live without going back to a terminal.

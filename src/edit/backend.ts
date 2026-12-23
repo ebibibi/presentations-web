@@ -6,8 +6,8 @@
  * - dev server: the repo is on disk, so the extractor resolves the string and
  *   the file is rewritten (and optionally committed) in place, with hot reload.
  * - production: there is no checkout, so the string is resolved against the copy
- *   index published with the build, and the save is a commit on GitHub. The page
- *   only shows the new text once the deploy finishes, a minute or two later.
+ *   index published with the build, and the save is a pull request on GitHub. The
+ *   page only shows the new text once that has merged and deployed, a few minutes later.
  */
 export type Candidate = {
   ref: DevRef | ProductionRef
@@ -88,7 +88,7 @@ async function postJson<T>(url: string, body: unknown, headers: Record<string, s
   return result as T
 }
 
-/** What `vite-plugins/deck-git.mjs` reports after publishing a save. */
+/** What `vite-plugins/deck-git.mjs` and `shared/github.mjs` report after publishing a save. */
 type Published = {
   branch: string
   commit?: string
@@ -308,7 +308,7 @@ function productionBackend(): EditorBackend {
     },
     async save(candidates, { text, remove, duplicate }) {
       const slug = (candidates[0].ref as ProductionRef).slug
-      const result = await postJson<{ commit: { shortSha: string; branch: string } }>(
+      const result = await postJson<{ published: Published }>(
         '/api/deck-text/patch',
         {
           slug,
@@ -320,7 +320,7 @@ function productionBackend(): EditorBackend {
       )
       return {
         tone: 'info',
-        message: `${duplicate ? '複製' : remove ? '削除' : '公開'}しました: ${result.commit.shortSha}（1〜2分で反映されます）`
+        message: describePublished(duplicate ? '複製しました' : remove ? '削除しました' : '保存しました', result.published)
       }
     },
     async listSlides(slug) {
@@ -329,13 +329,13 @@ function productionBackend(): EditorBackend {
       return index.slides.map((slide) => ({ id: slide.id, canDuplicate: Boolean(slide.component) }))
     },
     async editSlide(slug, id, action, { offset }) {
-      const result = await postJson<{ commit: { shortSha: string; branch: string } }>(
+      const result = await postJson<{ published: Published }>(
         '/api/deck-slide/edit',
         { slug, id, action, offset }
       )
       return {
         tone: 'info',
-        message: `${slideVerb(action)}しました: ${result.commit.shortSha}（1〜2分で反映されます）`
+        message: describePublished(`${slideVerb(action)}しました`, result.published)
       }
     },
     // Production commits through GitHub and has no checkout to open, so the

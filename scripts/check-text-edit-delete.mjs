@@ -57,7 +57,7 @@ const server = http.createServer(async (request, response) => {
       return
     }
     saves.push(JSON.parse(await readBody(request)))
-    sendJson(response, { files: ['content/decks/x/slides.tsx'], commit: { shortSha: 'abc1234', branch: 'main' } })
+    sendJson(response, { files: ['content/decks/x/slides.tsx'], published: { branch: 'preview', commit: 'abc1234', pushed: true } })
     return
   }
 

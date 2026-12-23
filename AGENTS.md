@@ -27,7 +27,8 @@ This repository is intended to be public. Use English for code comments, README 
 - Saving from the editor commits and publishes by default (`vite-plugins/deck-git.mjs`).
   `main` takes no direct push (ruleset: PR closing an issue), so a save on `main`
   goes out through its own branch + issue + PR with auto-merge; keep it that way
-  and keep `npm run test:deck-git` passing.
+  and keep `npm run test:deck-git` passing. The production Functions do the same over
+  the GitHub API (`shared/github.mjs`, tested in `shared/github.test.mjs`).
   Keep git calls path-scoped to the files a save wrote: the checkout may hold
   unrelated work.
 - The extractor and rewriter are `scripts/deck-text-core.mjs`; changes there must keep
