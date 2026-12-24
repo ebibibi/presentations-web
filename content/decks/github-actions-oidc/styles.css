@@ -24,7 +24,7 @@
 
 .oidc-jwt-seg.oidc-jwt-payload,
 .oidc-jwt-card.oidc-jwt-payload .oidc-jwt-label {
-  color: #7a3fb0;
+  color: #a678de;
 }
 
 .oidc-jwt-seg.oidc-jwt-signature,
@@ -51,7 +51,7 @@
 }
 
 .oidc-jwt-card.oidc-jwt-header { border-top-color: #c0392b; }
-.oidc-jwt-card.oidc-jwt-payload { border-top-color: #7a3fb0; }
+.oidc-jwt-card.oidc-jwt-payload { border-top-color: #a678de; }
 .oidc-jwt-card.oidc-jwt-signature { border-top-color: #1f7ab8; }
 
 .oidc-jwt-label {
