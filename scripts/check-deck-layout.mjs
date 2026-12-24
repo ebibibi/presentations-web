@@ -258,6 +258,17 @@ function inspectSlide() {
     }
   }
 
+  // A Takahashi line is one centred statement; a box too narrow for it shifts it right.
+  for (const line of slide.querySelectorAll('.sk-takahashi .sk-line')) {
+    const range = document.createRange()
+    range.selectNodeContents(line)
+    const text = range.getBoundingClientRect()
+    const shift = Math.round(((text.left + text.right) / 2 - (box.left + box.right) / 2) / scale)
+    if (text.width > 0 && Math.abs(shift) > 4) {
+      findings.push({ kind: 'off-centre', detail: `${short(line.textContent)} sits ${shift}px off the middle` })
+    }
+  }
+
   // Boxes that spill out of the slide even though their text happens to fit.
   for (const el of slide.querySelectorAll('*')) {
     if (el.closest('svg') && el.tagName !== 'svg') continue

@@ -128,6 +128,11 @@
   z-index: 2;
 }
 
+/* Qualified: the 960px of `.remotion-slide h1` pushes a longer line to the right. */
+.remotion-slide .sk-takahashi {
+  max-width: none;
+}
+
 .sk-takahashi .sk-line {
   display: block;
   white-space: nowrap;
