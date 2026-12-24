@@ -10,6 +10,7 @@ import {
   seededRandom
 } from '../src/slide-kit/beat.ts'
 import { particlePosition, sampleGlyphPoints, scatterParticles } from '../src/slide-kit/particles.ts'
+import { TRANSITION_FRAMES, settledFrameOf } from '../src/slideFrames.ts'
 import { THEMES, getTheme, resolveThemeId } from '../src/themes/registry.ts'
 
 // Unit checks for the pure motion maths behind KineticTitle, ParticleText and
@@ -83,6 +84,15 @@ for (const particle of particles) {
   close(end.x, particle.to.x, 'flight ends on the glyph (x)')
   close(end.y, particle.to.y, 'flight ends on the glyph (y)')
 }
+
+// A reader is left on a slide's own content, never on the change to the next one.
+for (const duration of [240, 137, 136, 130, 110, 60]) {
+  const rest = settledFrameOf(duration, false)
+  assert.ok(rest < duration - TRANSITION_FRAMES, `a ${duration} frame slide rests at ${rest}, inside its transition`)
+}
+assert.equal(settledFrameOf(240, false), 112, 'a long slide rests once its entrance is over')
+assert.equal(settledFrameOf(110, true), 109, 'the last slide has no transition to avoid')
+assert.equal(settledFrameOf(10, false), 0, 'a slide shorter than the transition rests on its first frame')
 
 // Theme selection. A published deck must never change look because a newer
 // theme was registered, so the pick is a pure function of createdAt + theme:.

@@ -1,9 +1,8 @@
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion'
+import { TRANSITION_FRAMES } from './slideFrames'
 import { ThemeRoot, resolveTheme } from './themes'
 import type { DeckTheme } from './themes'
 import type { DeckBundle } from './types'
-
-const transitionFrames = 24
 
 /** Renders a deck in its theme (deck.yaml `theme:`, or the one its `createdAt` falls under). */
 export function DeckTimeline({ deck }: { deck: DeckBundle }) {
@@ -27,7 +26,7 @@ function DeckFrames({ deck, theme }: { deck: DeckBundle; theme: DeckTheme }) {
 
     if (frame >= cursor && frame < cursor + duration) {
       const localFrame = frame - cursor
-      const transitionStart = duration - transitionFrames
+      const transitionStart = duration - TRANSITION_FRAMES
 
       if (nextSlide && localFrame >= transitionStart) {
         const progress = interpolate(localFrame, [transitionStart, duration], [0, 1], {
