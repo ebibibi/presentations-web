@@ -17,6 +17,7 @@ import './styles.css'
 
 export const slides: SlideModule['slides'] = [
   { id: 'opening', render: (props) => <OpeningSlide {...props} /> },
+  { id: 'update-dec-16', render: (props) => <UpdateSlide {...props} /> },
   { id: 'request', render: (props) => <RequestSlide {...props} /> },
   { id: 'what-is', render: (props) => <WhatIsSlide {...props} /> },
   { id: 'history', render: (props) => <HistorySlide {...props} /> },
@@ -49,6 +50,10 @@ const SOURCES = [
   {
     label: '構造計画研究所 SendGrid：請求書払いにするには、どうしたらいいですか？',
     url: 'https://support.sendgrid.kke.co.jp/hc/ja/articles/202688469',
+  },
+  {
+    label: 'Exchange Team Blog：Reminder: SMTP AUTH Basic Authentication Will Be Disabled by Default Soon（2026年12月16日）',
+    url: 'https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078',
   },
   {
     label: 'Exchange Team Blog：Updated Exchange Online SMTP AUTH Basic Authentication Deprecation Timeline（2026年1月27日）',
@@ -179,7 +184,36 @@ function OpeningSlide({ frame }: SlideRenderContext) {
           { label: '今日やること', cells: ['誰がID・パスワードで送っているかを洗い出す'] },
         ]}
       />
+      <Callout frame={frame} tone="warn" icon="📢" label="12月24日追記：開始は2027年1月末ごろに変わりました">
+        <p>12月16日の公式発表。設定で有効に戻す方法では免除されません。詳しくは次のページへ。</p>
+      </Callout>
     </HookSlide>
+  )
+}
+
+function UpdateSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide>
+      <SlideHeading
+        frame={frame}
+        kicker="2026年12月24日追記"
+        heading={'開始は\n2027年1月末ごろに'}
+        lead="12月16日の公式発表。これ以降のページは12月1日時点の内容です"
+      />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '12月16日の発表', accent: true }]}
+        rows={[
+          { label: 'いつから', cells: ['2027年1月末ごろから、少しずつ広げる'] },
+          { label: '続けて使うには', cells: ['aka.ms/SMTPBasicAuthDiag で免除を申請。最大50メールボックス'] },
+          { label: '免除の期限', cells: ['2027年3月31日まで'] },
+          { label: '設定で戻せる？', cells: ['SmtpClientAuthenticationDisabled などの設定では免除されない'] },
+        ]}
+      />
+      <Callout frame={frame} tone="warn" icon="⏰" label="止まってからでは遅い">
+        <p>影響を受けてからの緊急の問い合わせは受け付けないと明記。先に申請します。</p>
+      </Callout>
+    </Slide>
   )
 }
 
@@ -259,7 +293,7 @@ function ScheduleSlide({ frame }: SlideRenderContext) {
     <Slide>
       <SlideHeading
         frame={frame}
-        kicker="2026年12月1日時点の予定"
+        kicker="2026年12月1日時点の予定（その後の変更は2ページ目）"
         heading={'12月末は「既定でオフ」。\n完全廃止ではない'}
       />
       <ComparisonTable
@@ -287,7 +321,7 @@ function UnknownsSlide({ frame }: SlideRenderContext) {
         frame={frame}
         kicker="正直に言うと"
         heading={'日付も手順も\nまだ出ていない'}
-        lead="12月1日時点。メッセージセンターにも新しい告知なし"
+        lead="12月1日時点。その後の発表は2ページ目へ"
       />
       <ComparisonTable
         frame={frame}
