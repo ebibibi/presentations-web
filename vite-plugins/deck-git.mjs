@@ -12,11 +12,9 @@
  */
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
+import { editorBranchName } from '../shared/editor-branch.mjs'
 
 const run = promisify(execFile)
-
-/** Prefix of the branches a save on the default branch is published through. */
-export const EDITOR_BRANCH_PREFIX = 'deck-editor/'
 
 function commandError(error, fallback) {
   const detail = (error.stderr || error.stdout || error.message || '').trim()
@@ -176,11 +174,6 @@ async function publishThroughPullRequest(repoRoot, { files, message, commit, def
     autoMerge,
     ...(autoMergeError ? { autoMergeError } : {})
   }
-}
-
-export function editorBranchName(commit, now) {
-  const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\..*$/, '').replace('T', '-')
-  return `${EDITOR_BRANCH_PREFIX}${stamp}-${commit}`
 }
 
 async function detectDefaultBranch(repoRoot) {

@@ -1,5 +1,5 @@
 /**
- * Owner-only endpoint that rewrites slide copy on the default branch.
+ * Owner-only endpoint that rewrites slide copy on GitHub.
  *
  * Production has no checkout and cannot run the extractor, so the ranges come
  * from the copy index published with the build (`/deck-text/<slug>.json`). The
@@ -100,7 +100,7 @@ export async function onRequestPost(context) {
         : applyTsx(sources[filePath], forFile, text)
     }
 
-    const commit = await github.commitFiles(
+    const published = await github.publishFiles(
       updated,
       duplicate
         ? `feat(copy): duplicate slide element in ${slug}`
@@ -109,7 +109,7 @@ export async function onRequestPost(context) {
           : `fix(copy): update slide text in ${slug}`
     )
 
-    return json({ files: paths, commit })
+    return json({ files: paths, published })
   } catch (error) {
     return json({ error: error instanceof Error ? error.message : String(error) }, 409)
   }

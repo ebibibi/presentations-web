@@ -7,9 +7,9 @@ import path from 'node:path'
 import {
   classifyPushFailure,
   describePushFailure,
-  editorBranchName,
   publishFiles
 } from './deck-git.mjs'
+import { editorBranchName } from '../shared/editor-branch.mjs'
 
 const RULE_REJECTION = `remote: error: GH013: Repository rule violations found for refs/heads/main.
 remote: - Changes must be made through a pull request.

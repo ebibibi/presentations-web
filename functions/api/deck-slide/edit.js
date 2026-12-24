@@ -95,8 +95,8 @@ export async function onRequestPost(context) {
       updated[yamlPath] = duplicateSlideInYaml(sources[yamlPath], id, newId)
     }
 
-    const commit = await github.commitFiles(updated, commitMessage(action, id, slug))
-    return json({ files: Object.keys(updated), commit })
+    const published = await github.publishFiles(updated, commitMessage(action, id, slug))
+    return json({ files: Object.keys(updated), published })
   } catch (error) {
     return json({ error: error instanceof Error ? error.message : String(error) }, 409)
   }
