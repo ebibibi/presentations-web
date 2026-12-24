@@ -585,7 +585,7 @@ function DoDontSlide({ frame }: SlideRenderContext) {
 
 function ForeverSlide({ frame }: SlideRenderContext) {
   return (
-    <Slide className="pc-slide">
+    <Slide className="pc-slide pc-tight-table">
       <SlideHeading
         frame={frame}
         kicker="「キャッシュを永久に保持」の正体"
