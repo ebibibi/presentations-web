@@ -9,6 +9,9 @@ const port = 5185
 const viewport = { width: 1512, height: 860 }
 // The list view exists to answer "what is here?" without scrolling.
 const minimumRowsInView = 8
+// A long title once widened every row past the window, but only between the phone
+// layout and a wide desktop, so one viewport is not enough to catch it.
+const overflowWidths = [360, 390, 768, 1024, 1280, 1512]
 
 // Dated inside the archive, not at either end: appending it to the list would
 // be visible, and so would sorting only one half of it.
@@ -49,6 +52,13 @@ try {
     rowsInView >= Math.min(minimumRowsInView, listed),
     `only ${rowsInView} of ${listed} decks fit the first screen in list view, expected ${minimumRowsInView}`
   )
+
+  for (const width of overflowWidths) {
+    await page.setViewportSize({ width, height: viewport.height })
+    const contentWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+    assert(contentWidth <= width, `the list is ${contentWidth}px wide in a ${width}px window`)
+  }
+  await page.setViewportSize(viewport)
 
   const months = await page.locator('.month-heading span:first-child').allTextContents()
   assert(months.length > 0, 'the archive shows no month headings')
