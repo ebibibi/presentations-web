@@ -1,0 +1,133 @@
+slug: entra-rdp-lab
+title: RDP接続先が乗っ取られていたら、他のサーバーも危ない？ Remote Credential GuardとEntra ID認証の違い
+summary: KerberosとEntra IDを別々の仕組みとして整理し、RDPで考えられる5つの攻撃を、パスワード・RCG・Entra ID認証のどれが防げるのかを比べます。
+status: draft
+visibility: public
+createdAt: '2026-12-16'
+updatedAt: '2026-12-24'
+thumbnail: /thumbs/entra-rdp-lab.png
+tags:
+  - windows
+  - entra-id
+  - rdp
+slides:
+  - id: opening
+    title: "RDP接続先が乗っ取られていたら、他のサーバーも危ない？"
+    durationInFrames: 150
+    notes: "接続先のPCがすでに侵害されていて、そこへ自分がRDPで入ったら何が起きるかを考えます。"
+  - id: tk-risk
+    title: "あなたの権限も使われる"
+    durationInFrames: 150
+    notes: "攻撃者は、接続先に渡されたものや残っているセッションを使って、本人になりすませます。"
+  - id: tk-password
+    title: "パスワードは渡さずに済む"
+    durationInFrames: 150
+    notes: "方法は2つ。Remote Credential Guard（RCG）とEntra ID認証です。"
+  - id: tk-limit
+    title: "全部は防げない"
+    durationInFrames: 150
+    notes: "どちらを選んでも防げない攻撃が残ります。"
+  - id: tk-signout
+    title: "最後はサインアウト"
+    durationInFrames: 150
+    notes: "×で閉じただけではセッションが残ります。"
+  - id: tk-next
+    title: "ここからしくみを解説"
+    durationInFrames: 150
+    notes: "認証の仕組み、攻撃、方式ごとの違いの順に見ていきます。"
+  - id: two-systems
+    title: "認証の仕組みは2つある"
+    durationInFrames: 210
+    notes: "1回のサインインで両方の準備が済むので1つに見えます。TGTとPRTは役割が似ていますが別物です。TGTだけではTeamsは使えず、PRTだけではファイルサーバーは使えません。"
+  - id: kerberos-1
+    title: "Kerberos ① 証明を持つ"
+    durationInFrames: 210
+    notes: "サインインするとTGTを受け取ります。"
+  - id: kerberos-2
+    title: "Kerberos ② 専用チケットをもらう"
+    durationInFrames: 210
+    notes: "STは特定のサービス専用です。"
+  - id: kerberos-3
+    title: "Kerberos ③ サーバーに見せる"
+    durationInFrames: 210
+    notes: "ファイルを読めるかどうかは、共有側のアクセス許可で決まります。"
+  - id: entra-1
+    title: "Entra ID ① 証明を持つ"
+    durationInFrames: 210
+    notes: "PRTはプライマリ更新トークン。Windowsの認証ブローカーが管理し、アプリには渡しません。"
+  - id: entra-2
+    title: "Entra ID ② 専用トークンをもらう"
+    durationInFrames: 210
+    notes: "条件付きアクセスが評価されるのはここです。"
+  - id: entra-3
+    title: "Entra ID ③ サービスに見せる"
+    durationInFrames: 210
+    notes: "KerberosのTGTはこの流れに登場しません。"
+  - id: attacks
+    title: "RDPで考えられる5つの攻撃"
+    durationInFrames: 210
+    notes: "攻撃1は侵入そのもの。攻撃2から5は、接続先がすでに乗っ取られていて、そこへ利用者がRDP接続した場合です。"
+  - id: close-or-signout
+    title: "×で閉じるのとサインアウトは違う"
+    durationInFrames: 210
+    notes: "攻撃4は、接続中と切断後の両方で起こり得ます。"
+  - id: password-1
+    title: "パスワード ① 送る"
+    durationInFrames: 210
+    notes: "NLAでも、CredSSPによって接続先へ資格情報が委任されます。"
+  - id: password-2
+    title: "パスワード ② 盗まれる場所"
+    durationInFrames: 210
+    notes: "Credential Guardはサインイン後のTGTなどを隔離します。サインインの瞬間に届いたパスワードまでは守りきれません。"
+  - id: password-3
+    title: "パスワード ③ 両方が使える"
+    durationInFrames: 210
+    notes: "便利さの理由でもあります。"
+  - id: rcg-1
+    title: "RCG ① 要求を戻す"
+    durationInFrames: 210
+    notes: "RCGではKerberosが必須です。手元のPCからドメインコントローラーに届く必要があります。"
+  - id: rcg-2
+    title: "RCG ② 手元で処理する"
+    durationInFrames: 210
+    notes: "切断すると、この経路が使えなくなります。"
+  - id: rcg-3
+    title: "RCG ③ STは接続先に残る"
+    durationInFrames: 210
+    notes: "発行済みのSTは切断後もしばらく使われる可能性があります。"
+  - id: rcg-m365
+    title: "RCGではTeamsが困る"
+    durationInFrames: 210
+    notes: "別のラボで、RCGで新しくサインインすると接続先のAzureAdPrtはNOでした。通常の接続で作ったセッションにRCGで再接続すると、元のPRTが残ってYESに見えます。"
+  - id: web-1
+    title: "Entra ID認証 ① 手元で本人確認"
+    durationInFrames: 210
+    notes: "mstscの「Web アカウントを使用してリモート コンピューターにサインインする」です。Windows HelloのPINは手元の鍵を使うための操作で、接続先には送りません。"
+  - id: web-2
+    title: "Entra ID認証 ② 専用トークン"
+    durationInFrames: 210
+    notes: "条件付きアクセスと多要素認証を適用できます。"
+  - id: web-3
+    title: "Entra ID認証 ③ 接続先が証明を受け取る"
+    durationInFrames: 210
+    notes: "ADのTGTを得るにはクラウドKerberos信頼などの構成が必要です。Entra IDが部分TGTを発行し、社内のDCが完全なTGTに交換します。"
+  - id: matrix
+    title: "どの攻撃を防げるか"
+    durationInFrames: 210
+    notes: "攻撃1は、従来のパスワード接続を受け付けている限り残ります。攻撃3はCredential GuardとTPMが有効なことが前提です。"
+  - id: conditions
+    title: "△は条件しだい"
+    durationInFrames: 210
+    notes: "接続先でEntra ID認証を必須にするポリシーは、公式手順がAzure Virtual DesktopとWindows 365向けです。"
+  - id: evidence
+    title: "ラボで確認したこと"
+    durationInFrames: 210
+    notes: "Windows 11、同期ユーザー、クラウドKerberos信頼。同じラボのLANで4回。初回はMFAの登録があり、Entra IDの画面でパスワードを求められました。RCGは別のラボでの結果です。"
+  - id: choice
+    title: "使い分け"
+    durationInFrames: 210
+    notes: "ヘルプデスクではRestricted Adminが推奨されています。接続先から本人として別のサーバーに入れなくなることが利点になります。"
+  - id: today
+    title: "方式と一緒にやること"
+    durationInFrames: 210
+    notes: "切断セッションの時間制限を過ぎると、保存していない作業は失われます。画面ロックで切断された場合も同じです。"
