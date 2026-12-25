@@ -6,6 +6,11 @@ visibility: public
 canvas: standard
 createdAt: "2026-12-02"
 updatedAt: "2026-12-02"
+youtube:
+  id: lNcbDau2_zg
+  url: https://www.youtube.com/watch?v=lNcbDau2_zg
+  title: "メールはどこを通る？SMTP AUTHのID・パスワードが無効になる前に知る、Exchange Onlineから送る6つの道"
+  publishedAt: "2026-12-25"
 tags:
   - microsoft-365
   - exchange-online
