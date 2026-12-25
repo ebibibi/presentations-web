@@ -610,7 +610,7 @@ function SourcesSlide({ frame }: SlideRenderContext) {
         <p>
           ※2 Microsoft{' '}
           <a href="https://learn.microsoft.com/ja-jp/azure/foundry/fine-tuning/overview">
-            Microsoft Foundry のファインチューニングの概要
+            Microsoft Foundry でのトレーニング
           </a>
         </p>
         <p>
