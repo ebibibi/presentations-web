@@ -581,11 +581,11 @@ function ReadMoreSlide({ frame }: SlideRenderContext) {
       <SlideHeading frame={frame} kicker="続きは文章で" heading="もっと詳しく読む" />
       <ComparisonTable
         frame={frame}
-        columns={[{ label: 'Ebi Study（無料）' }, { label: 'note（有料）' }]}
+        columns={[{ label: 'Ebi Study' }, { label: 'note' }]}
         rows={[
-          { label: '中身', cells: ['会社でAIを使う前の、一般的な前提知識', '7章すべて。やめたい7つの理由と代わりの方法も'] },
-          { label: '更新', cells: ['これからも更新する最新版', '2026年末時点の完全版'] },
-          { label: '向いている人', cells: ['まず全体を知りたい', '社内で話し合う材料にしたい'] },
+          { label: '読める範囲', cells: ['全7章を無料で', '全7章を無料で。応援で購入もできます'] },
+          { label: '更新', cells: ['これからも更新する最新版', '2026年末時点の記録'] },
+          { label: '向いている人', cells: ['いつも新しい内容で読みたい', '年末版をじっくり読みたい'] },
         ]}
       />
       <Callout frame={frame} icon="🔗" label="リンクは動画の概要欄にあります">
