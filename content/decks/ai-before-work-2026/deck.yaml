@@ -1,0 +1,198 @@
+slug: ai-before-work-2026
+title: "会社でAIを使う前に、全員で知っておきたいこと【2026年末版】｜配っただけで終わらせない"
+summary: "ChatGPT、Claude、Copilotを会社に入れる前に、全員でそろえておきたい前提知識の2026年末版です。AIの4つの部品、「聞く」から「自動で回す」までの5段階、会社への入れ方5種類、AI・プログラム・人の分担を、1枚めくるごとに1段ずつ進む図で説明します。最後に、もうやめたい7つのやり方と、今日確かめる4つのチェックリストを載せています。"
+status: draft
+visibility: public
+canvas: standard
+createdAt: "2026-12-25"
+updatedAt: "2026-12-25"
+tags:
+  - ai
+  - ai-agent
+  - copilot
+  - claude-code
+slides:
+  - id: opening
+    title: "会社のAI、配っただけになってない？"
+    durationInFrames: 150
+    notes: ・問いかけだけ。会社でAIを配ったのに、いつもの仕事は変わっていない人へ
+  - id: tk-stuck
+    title: "「聞く」だけで止まってる"
+    durationInFrames: 150
+    notes: ・使い方が「チャットで聞く」だけで止まっている会社が多い、という実感
+  - id: tk-answer
+    title: "変える業務を1つ決めて組み込む"
+    durationInFrames: 150
+    notes: |-
+      ・ここが答え。利用率より、変えたい業務を1つ決めて流れに組み込む
+      ・「私のおすすめ」と添える
+  - id: tk-own
+    title: "AIは買う、情報と手順は自分で整える"
+    durationInFrames: 150
+    notes: |-
+      ・AIを動かす仕組みは優秀なものに乗る
+      ・力を入れるのは会社の情報と手順
+  - id: tk-program
+    title: "決まった処理はプログラムに任せる"
+    durationInFrames: 150
+    notes: |-
+      ・AIに毎回処理させるのではなく、処理するプログラムをAIに作らせる
+      ・ここまでで40秒以内
+  - id: tk-next
+    title: "ここから図で解説"
+    durationInFrames: 150
+    notes: ・最後に、自分の会社を確かめるチェックがあると予告
+  - id: last-year
+    title: "去年の私と比べてみる"
+    durationInFrames: 300
+    notes: |-
+      ・告白：2025年10月の動画では、入力の工夫で出力が変わる話をしていた
+      ・2025年7月の「仕組みはAIに作らせる」「業務に正式に組み込む」は今も同じ
+      ・ここは自分の言葉で。違っていたら表の文言を直す
+  - id: parts-1
+    title: "AIの部品1 モデル"
+    durationInFrames: 210
+    notes: |-
+      ・AIは1つのかたまりに見えて、4つの部品でできている
+      ・図の配置は最後まで同じ。光っている所だけを見てもらう
+  - id: parts-2
+    title: "AIの部品2 ハーネス"
+    durationInFrames: 240
+    notes: |-
+      ・いま大きく進歩しているのはここ
+      ・同じ頭脳でも、ハーネスが違えばできることも費用も変わる（9月の動画で話した）
+  - id: parts-3
+    title: "AIの部品3 会社の情報と道具"
+    durationInFrames: 210
+    notes: ・資料、過去のやり取り、手順、業務システムへの接続
+  - id: parts-4
+    title: "AIの部品4 人"
+    durationInFrames: 210
+    notes: ・何をしたいかを決めて伝える。結果に責任を持つ
+  - id: parts-5
+    title: "力を入れるのは会社側の2つ"
+    durationInFrames: 240
+    notes: |-
+      ・上の段は主にAIの会社、下の段は自分の会社
+      ・ここは「私のおすすめ」
+  - id: build-or-buy
+    title: "自分たちで作れないの？"
+    durationInFrames: 300
+    notes: |-
+      ・左が事実、右が私の考え。分けて話す
+      ・自作のConsoleについて聞かれそうなら、AIを動かす部分はClaude CodeやCodexに乗っている、と一言
+  - id: read-1
+    title: "AIに学習させるという誤解1 質問する"
+    durationInFrames: 210
+    notes: |-
+      ・「AIに会社のことを学習させる」という誤解の話
+      ・宿泊費は説明用の例
+  - id: read-2
+    title: "AIに学習させるという誤解2 資料を読む"
+    durationInFrames: 210
+    notes: ・頭脳を作り変えるのではなく、その場で探して読む
+  - id: read-3
+    title: "AIに学習させるという誤解3 答える"
+    durationInFrames: 210
+    notes: |-
+      ・資料を直せば答えも変わる
+      ・だから情報を整えることが、AIを育てること
+  - id: stage-1
+    title: "5段階の1 聞く"
+    durationInFrames: 210
+    notes: |-
+      ・ここから5段階。例は毎月の売上報告で通す
+      ・AIがすることと、人に残ることをセットで話す
+  - id: stage-2
+    title: "5段階の2 会社の情報をもとに答える"
+    durationInFrames: 210
+    notes: ・先月の報告書を読ませる
+  - id: stage-3
+    title: "5段階の3 仕事を任せる"
+    durationInFrames: 240
+    notes: |-
+      ・一番伝えたい段。力が出るのはここから先
+      ・見せるなら、ここで実演（撮影メモの1）
+  - id: stage-4
+    title: "5段階の4 仕組みを作らせる"
+    durationInFrames: 210
+    notes: |-
+      ・できた後に働くのは、AIではなくプログラム
+      ・見せるなら、ここで実演（撮影メモの2）
+  - id: stage-5
+    title: "5段階の5 自動で回し続ける"
+    durationInFrames: 240
+    notes: |-
+      ・全部を5にしなくていい
+      ・段階1がAIのすべてだと思わないこと、で締める
+  - id: entry-types
+    title: "会社への入れ方は大きく5種類"
+    durationInFrames: 300
+    notes: |-
+      ・表は全部読まない。自分の会社がどれかだけ見てもらう
+      ・個人の契約と会社の契約は、情報の守られ方が違うと一言
+  - id: three-roles
+    title: "任せ先は3つ"
+    durationInFrames: 270
+    notes: |-
+      ・2025年7月の動画から続く話
+      ・問いは1つ「この処理に、読んで考える部分はあるか」
+  - id: invoice-1
+    title: "請求書1 AIが読み取る"
+    durationInFrames: 210
+    notes: ・請求書1件を最後まで追う。横が順番、縦が担当
+  - id: invoice-2
+    title: "請求書2 プログラムが照合"
+    durationInFrames: 210
+    notes: ・合うか合わないか。AIは要らない
+  - id: invoice-3
+    title: "請求書3 AIが理由を推測"
+    durationInFrames: 210
+    notes: ・合わないものだけAIに戻す
+  - id: invoice-4
+    title: "請求書4 人が承認"
+    durationInFrames: 210
+    notes: ・お金の責任は人
+  - id: invoice-5
+    title: "請求書5 プログラムが登録"
+    durationInFrames: 240
+    notes: ・プログラムを作るのはAI。毎日動かすのはプログラム
+  - id: foundations
+    title: "会社側の3つの土台"
+    durationInFrames: 270
+    notes: |-
+      ・成果が出ない原因は、性能よりも土台のことが多い
+      ・業務のレベルの話は8月の動画へ
+  - id: seven-ways
+    title: "やめたい7つ、いくつ当てはまる？"
+    durationInFrames: 330
+    notes: |-
+      ・見出しだけ読み、2つくらいを自分の体験で話す
+      ・2番は、昔のAIには言い回しのコツが効いた、と前置きする（※3）
+      ・理由と代わりの方法の詳しい話は、記事（Ebi Study・note）へ
+  - id: leaders
+    title: "業務の流れは経営者が変える"
+    durationInFrames: 270
+    notes: |-
+      ・PwCの調査。2025年春の数字だと言う
+      ・直轄にすれば成功する、とは言わない（因果までは分からない）
+  - id: check-today
+    title: "今日確かめる4つ"
+    durationInFrames: 300
+    notes: |-
+      ・見ながらその場で答えてもらう
+      ・4つ目の「変えたい業務を1つ」が言えたら始められる
+  - id: read-more
+    title: "もっと詳しく読む"
+    durationInFrames: 210
+    notes: |-
+      ・どちらも全文無料。Ebi Studyは更新し続ける最新版、noteは2026年末版で、応援で買える
+      ・リンクは概要欄
+  - id: sources
+    title: "出典"
+    durationInFrames: 180
+    notes: ・映すだけ
+  - id: cta
+    title: "応援お願いします！"
+    durationInFrames: 150
+    notes: ・高評価、登録のお願い
