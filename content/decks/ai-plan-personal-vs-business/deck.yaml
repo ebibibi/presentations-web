@@ -1,11 +1,11 @@
 slug: ai-plan-personal-vs-business
-title: Claude Code・Codex を法人プランにすると、使える量と費用はどう変わる？｜個人の実測30日で試算
-summary: 個人向けの最上位プラン（Claude Ultra・ChatGPT Pro）で回している量を、法人向けの定額席（Claude Team Premium・ChatGPT Business Premium）と従量課金に置き換えたら、枠は足りるのか、月いくらになるのか。公式の料金と倍率、枠を超えたときの単価、席の扱いを整理し、1人分の実測30日（API単価換算）で試算しました。
+title: Claude Code・Codex の法人プランは、個人プランの何倍高い？｜同じ量あたりの値段で比較
+summary: 個人プランと法人プランの値段の差を、席の値段・同じ量あたりの値段・従量課金との差の3つで比べました。席は月払いで1.25倍、年払いなら個人の月払いと同じ値段です。それより大きいのは定額と従量の差で、枠を使い切った場合は約20〜80倍（第三者の計測からの概算）になります。
 status: draft
 visibility: public
 canvas: standard
 createdAt: "2026-12-14"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-27"
 tags:
   - claude-code
   - codex
@@ -13,81 +13,85 @@ tags:
   - api
 slides:
   - id: opening
-    title: 個人プランから法人プランへ。量は足りる？
+    title: 法人プランは個人プランの何倍高い？
     durationInFrames: 150
-    notes: 個人向けの最上位プランで毎日 Claude Code と Codex を回している。業務で使うために法人向けのプランへ切り替えたら、同じ量を使えるのか、月いくらになるのかを調べた。
-  - id: tk-claude
-    title: 足りなくなるのは Claude だけ
+    notes: Claude Code と Codex を会社で使うとき、個人プランと法人プランではどのくらい値段が違うのか。席の値段、同じ量あたりの値段、従量課金との差の3つで比べる。
+  - id: tk-price
+    title: 席の値段は1.25倍
     durationInFrames: 150
-    notes: 結論から。足りなくなるのは Claude だけ。法人の定額席の週の上限は、個人の Ultra より小さいと見られる。
-  - id: tk-codex
-    title: Codex は法人の席で足りる見込み
+    notes: まず席の値段。Claude も ChatGPT も、同じ段どうしで比べると法人は個人の1.25倍。20ドルが25ドル、100ドルが125ドル。
+  - id: tk-annual
+    title: 年払いなら同じ値段
     durationInFrames: 150
-    notes: Codex は ChatGPT Business の Premium 席で足りる見込み。今の個人プランでも週の枠を最大76%しか使っていない。
-  - id: tk-cost
-    title: 法人の定額席なら月10万〜20万円（見込み）
+    notes: 法人の席を年払いにすると20ドルと100ドル。個人の月払いと同じ値段になる。
+  - id: tk-unit
+    title: 同じ量あたりなら Claude は差なし
     durationInFrames: 150
-    notes: 法人の定額席で今と同じ量を使うと、席料と超過分を合わせて月10万〜20万円の見込み。幅は7万〜59万円。
+    notes: Claude は法人の席のほうがセッションあたりの量も1.25倍。だから同じ量あたりの値段は変わらない。
   - id: tk-payg
-    title: 全部従量なら月120万円前後
+    title: 本当の差は定額か従量か
     durationInFrames: 150
-    notes: 枠のない従量課金（Claude Enterprise・API）に全部載せると月約118万〜137万円。定額席の6〜10倍。
-  - id: tk-seat
-    title: 席は1人1つ。2席目で量は増えない
+    notes: 個人か法人かより、はるかに大きい差がある。定額の席か、使った分だけ払う従量か。
+  - id: tk-gap
+    title: 同じ量を従量で買うと約20〜80倍
     durationInFrames: 150
-    notes: Claude の Team は最低2席から。でも1席は名前の付いた1人のもの。2席買っても自分が使える量は増えない。
+    notes: 定額の枠を使い切ったとき、同じ量を API の単価で買うと約20〜80倍になる。第三者の計測からの概算。
   - id: tk-next
     title: ここから数字で解説
     durationInFrames: 150
-    notes: ここまでが結論。ここから、公式の枠と料金、超えたときの単価、実測、試算の順に見ていく。
-  - id: premise
-    title: 前提
+    notes: ここまでが結論。ここから、席の値段、量あたりの値段、従量との差の順に見ていく。
+  - id: seat-price
+    title: 席の値段を並べる
+    durationInFrames: 300
+    notes: 個人と法人を同じ段どうしで並べる。月払いは4組とも1.25倍。法人の年払いは個人の月払いと同じ値段。Claude Pro には年払いがあり、月あたり約17ドルなので、年払いどうしなら Team Standard は約1.2倍。Max・Ultra・ChatGPT Pro に年払いはない。
+  - id: claude-unit
+    title: Claude：同じ量あたりの値段
+    durationInFrames: 300
+    notes: 月額を量で割って、Pro 1つ分の量がいくらかを出す。個人の3つはどれも20ドル。法人の月払いも20ドル、年払いなら16ドル。ただし法人の倍率はセッションあたりの値で、週の倍率は公開されていない。
+  - id: claude-ceiling
+    title: Claude：1席の量の上限
+    durationInFrames: 300
+    notes: 値段の割合は同じでも、選べる一番大きい席が違う。個人は週10倍の Ultra まである。法人の席は Premium の6.25倍まで。6.25はセッションあたり、10は週あたりで単位が違うので、棒の長さは目安。
+  - id: codex-unit
+    title: Codex：同じ量あたりの値段
+    durationInFrames: 300
+    notes: Business Standard は Plus と同じ利用量の表が使われているので、量は同じで値段が1.25倍。Premium は公式発表で Standard の5倍、値段も5倍なので、量あたりは変わらない。5倍が週の量を指すかは書かれていない。
+  - id: codex-pro
+    title: Codex：個人の Pro との差
+    durationInFrames: 300
+    notes: Codex で差が開くのは個人の Pro。第三者の計測では Pro 100 の量は Plus の約7〜12倍。Business Premium は Standard の5倍なので、同じ量あたりでは Business Premium が約2〜3倍高い計算になる。計測は週ごとの揺れが大きく、計測した会社は従量の API を売る側なので、目安として扱う。
+  - id: payg-gap
+    title: 定額と従量の差
+    durationInFrames: 300
+    notes: 個人プランの1か月分の枠を使い切ったとして、同じ量を API の単価で買うと月額の何倍になるか。Plus は約18倍、Pro 200 は約26倍、Pro 100 は約43倍、Claude Ultra は約26〜80倍。どれも第三者の計測。法人の席を測った数字は見つからなかった。
+  - id: payg-where
+    title: 従量になる場所
+    durationInFrames: 300
+    notes: 会社で使うとき、どこから従量になるのか。Team と Business は席の枠までは定額で、超えた分が従量。Claude Enterprise は席料に量が含まれず、最初から API の単価。同じ法人プランでも、ここで費用が大きく変わる。
+  - id: break-even
+    title: 席と従量の分かれ目
     durationInFrames: 240
-    notes: 1ドル150円、税別。実測は1人分の直近30日のログを API 単価に換算した値。Claude Code は約7,142ドル（うち Opus が97%）、Codex は約714ドル。推測は推測と書く。
-  - id: claude-plans
-    title: Claude のプランと枠
+    notes: 席は使わなくても同じ値段。だから API の単価で席料より少ししか使わない人は、従量のほうが安い。分かれ目は席の値段そのもの。
+  - id: minimum
+    title: 最低の席数
     durationInFrames: 300
-    notes: 枠はメッセージ数ではなくトークン量。Opus・Sonnet・Haiku は同じ枠を共有する。Team Premium はセッションあたり Pro の6.25倍、料金ページでは Standard の5倍。週の倍率は公開されていない。Ultra は週 Pro の10倍で、確認済みのアカウントは5時間枠なし。Enterprise の席には量が含まれず、最初のトークンから API 単価。
-  - id: multiplier
-    title: Pro を1としたときの量
-    durationInFrames: 240
-    notes: 倍率を並べると、Team Premium の6.25はセッションあたり、Ultra の10は週あたりで、単位が違う。週も6.25倍だと仮定すると、Team Premium は Ultra の約6割。ここが一番読めないところ。
-  - id: codex-plans
-    title: Codex のプランと枠
+    notes: 倍率とは別に、最低の席数がある。Claude Team は2席からなので、1人で使っても月50ドル。Pro の2.5倍。ChatGPT Business はヘルプでは1席から。Claude Enterprise は20席からで、席だけで月400ドル。
+  - id: premium-buys
+    title: 法人で増える機能
     durationInFrames: 300
-    notes: Codex は ChatGPT のアカウントで使う。Business の Standard 席は Plus と同じ量。Premium 席は Standard より多く5時間枠なしだが、倍率は公開されていない。12月から ChatGPT と Codex で枠を共有する。Business は1席から買える。
-  - id: overage
-    title: 枠を超えたときのお金
-    durationInFrames: 300
-    notes: 超えた分の単価は Claude も Codex も API と同じで割引はない。法人プランはオーナーが組織のクレジットを先に買い、全員で使う。支出上限を決めれば、追加は月いくらまで、超えたら枠の回復を待つ、という固定費の形にできる。法人の席には月次の API クレジットが付くが、超過の支払いには使えない。
-  - id: seats
-    title: 席の扱い
-    durationInFrames: 240
-    notes: Claude Team は最低2人で、1席は名前の付いた1人だけが使える。ChatGPT Business は1席から。個人プランも1アカウント1人。席を足しても1人の量は増えない。
-  - id: measured
-    title: 実測：1人分の直近30日
-    durationInFrames: 300
-    notes: Claude Code は API 換算で週平均約1,650ドル、最大1,903ドル。5時間あたりは中央値39ドル、上位10%で126ドル、最大423ドル。Ultra では枠に当たった記録はない。Codex は個人の Pro 100 で、週の枠の使用率は最大76%。
-  - id: estimate
-    title: Team Premium での Claude の超過
-    durationInFrames: 300
-    notes: Team Premium の週の上限を、Ultra の週の上限の62.5%と仮定した。Ultra の週の上限が自分の使い方で1,900〜3,700ドルのどこかなので、3つのケースに分けた。超過は月150ドルから3,000ドルまで振れる。中央は約600ドル。
-  - id: monthly
-    title: 構成ごとの月額
-    durationInFrames: 300
-    notes: 今は月約4.5万円。法人の定額席は見込み10万〜20万円、幅は7万〜59万円。全部を従量にすると約118万〜137万円。
+    notes: 値段以外で大きく違うのは管理の機能。会社のアカウントでのサインイン、まとめての請求と管理、入力した内容を学習に使わない初期設定。個人プランでも学習はオフにできるが、自分で設定する必要がある。
   - id: decide
-    title: 切り替える前にやること
+    title: 選び方
     durationInFrames: 300
-    notes: 一番読めないのは Claude の週の上限。年払いにせず1か月だけ Team Premium を使い、usage で週の消費率を見る。Codex は Standard 席だと足りない週があるので Premium にする。支出上限を決めて固定費にする。
+    notes: まず定額の席を選ぶ。人によって段を分ける。超えた分だけ従量にして上限を決める。最初から従量の Enterprise は、監査ログなどの管理機能が必要なときに選ぶ。
   - id: unknowns
     title: まだ分からないこと
     durationInFrames: 240
-    notes: Team Premium の週の倍率、Team Premium に5時間枠があるか、Business Premium の倍率、クレジットの購入価格は公開されていない。公開されたら試算を直す。
+    notes: 量の公開のされ方がそろっていないので、量あたりの比較には仮定が入る。公開されたら直す。
   - id: sources
     title: 出典
     durationInFrames: 240
-    notes: 料金・倍率は2026年12月14日に公式ページで確認した。第三者の計測は補助として使った。
+    notes: 料金と倍率は2026年12月27日に公式ページで確認した。従量との差は第三者の計測を使った。
   - id: closing
     title: チャンネル登録
     durationInFrames: 240
