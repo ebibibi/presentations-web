@@ -62,39 +62,6 @@
   color: var(--muted);
 }
 
-.appb-tiles {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  margin: 28px 0 24px;
-}
-
-.appb-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 24px 28px;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-}
-
-.appb-tile span {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.appb-tile strong {
-  font-size: 52px;
-  color: var(--teal);
-}
-
-.appb-tile small {
-  font-size: 24px;
-  color: var(--ink);
-}
-
 .appb-sources {
   margin: 24px 0 0;
   padding: 0 0 0 1.2em;
