@@ -1,0 +1,325 @@
+/* Credential map: two PCs with fixed slots, so only what is inside them changes between slides. */
+.remotion-slide.rdp-slide {
+  padding: 64px 60px;
+}
+
+.remotion-slide.rdp-slide h1 {
+  font-size: 76px;
+  line-height: 1.15;
+  margin: 10px 0 34px;
+  max-width: none;
+}
+
+.rdp-slide h2 {
+  font-size: 34px;
+  margin: 0 0 4px;
+  text-align: center;
+}
+
+.rdp-line {
+  display: block;
+}
+
+.rdp-is-password { --item: #ea6a47; }
+.rdp-is-tgt { --item: #d9b06c; }
+.rdp-is-prt { --item: #7fb8d0; }
+
+/* The three items */
+.rdp-items {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.rdp-item {
+  align-items: center;
+  background: var(--sk-card-bg, #fffdf6);
+  border-left: 12px solid var(--item);
+  border-radius: 18px;
+  display: grid;
+  flex: 1;
+  gap: 32px;
+  grid-template-columns: 100px 330px 1fr;
+  padding: 0 40px;
+}
+
+.rdp-item-icon { font-size: 80px; }
+
+.rdp-item strong {
+  color: var(--item);
+  display: block;
+  font-size: 58px;
+  line-height: 1.25;
+}
+
+.rdp-item b { font-size: 32px; }
+
+.remotion-slide .rdp-item p {
+  color: var(--sk-ink, #17201b);
+  font-size: 38px;
+  line-height: 1.45;
+}
+
+/* The map */
+.rdp-map {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 400px 1fr 400px;
+  position: relative;
+  z-index: 2;
+}
+
+.rdp-pc {
+  background: var(--sk-card-bg, #fffdf6);
+  border: 3px solid var(--sk-table-border, #4a4238);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+}
+
+.rdp-pc-remote { border-color: var(--coral); }
+.rdp-pc-remote h2 { color: var(--coral); }
+
+.rdp-slot {
+  align-items: center;
+  border: 3px solid var(--item);
+  border-radius: 16px;
+  display: grid;
+  flex: 1;
+  gap: 16px;
+  grid-template-columns: 64px 1fr;
+  padding: 0 20px;
+}
+
+.rdp-slot-icon { font-size: 50px; }
+
+.rdp-slot strong {
+  color: var(--item);
+  display: block;
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+.rdp-slot div > span { font-size: 26px; }
+
+.rdp-slot-empty {
+  border-color: var(--muted);
+  border-style: dashed;
+  color: var(--sk-body, #4e5a52);
+}
+
+.rdp-slot-empty strong { color: var(--sk-body, #4e5a52); }
+
+.rdp-link {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.rdp-arrow strong {
+  display: block;
+  font-size: 32px;
+  line-height: 1.35;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.rdp-arrow i {
+  background: var(--sk-ink, #17201b);
+  display: block;
+  height: 6px;
+  position: relative;
+}
+
+.rdp-arrow i::after {
+  border: 14px solid transparent;
+  border-left: 22px solid var(--sk-ink, #17201b);
+  border-right: 0;
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: -11px;
+}
+
+.rdp-arrow-left i { transform: scaleX(-1); }
+
+.remotion-slide .rdp-warning {
+  color: var(--coral);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.rdp-outcomes {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.rdp-outcome,
+.rdp-after {
+  background: var(--sk-card-bg, #fffdf6);
+  border-radius: 16px;
+  border-top: 8px solid var(--tone);
+  padding: 18px 22px 22px;
+}
+
+.rdp-outcome-good { --tone: #9fc48e; }
+.rdp-outcome-bad { --tone: #ea6a47; }
+
+.rdp-outcome span,
+.rdp-after > span {
+  color: var(--sk-body, #4e5a52);
+  display: block;
+  font-size: 27px;
+}
+
+.rdp-outcome strong,
+.rdp-after strong {
+  color: var(--tone);
+  display: block;
+  font-size: 38px;
+  line-height: 1.35;
+}
+
+/* Side by side */
+.rdp-compare {
+  display: grid;
+  flex: 1;
+  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr auto auto auto;
+  position: relative;
+  z-index: 2;
+}
+
+.rdp-column {
+  background: var(--sk-card-bg, #fffdf6);
+  border: 3px solid var(--coral);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.rdp-column h2 { font-size: 38px; }
+
+.rdp-chip {
+  align-items: center;
+  border: 3px solid var(--item);
+  border-radius: 14px;
+  color: var(--item);
+  display: flex;
+  flex: 1;
+  font-size: 32px;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.rdp-chip.rdp-slot-empty {
+  border-color: var(--muted);
+  border-style: dashed;
+  color: var(--sk-body, #4e5a52);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.rdp-during {
+  align-items: center;
+  background: rgba(234, 106, 71, 0.14);
+  border-radius: 16px;
+  display: flex;
+  gap: 32px;
+  grid-column: 1 / -1;
+  justify-content: center;
+  padding: 18px;
+}
+
+.rdp-during span { font-size: 28px; }
+.rdp-during strong { font-size: 36px; }
+
+.remotion-slide .rdp-after-label {
+  color: var(--sk-ink, #17201b);
+  font-size: 32px;
+  font-weight: 700;
+  grid-column: 1 / -1;
+  max-width: none;
+  text-align: center;
+}
+
+.rdp-after strong { font-size: 38px; }
+.rdp-after > span { font-size: 27px; margin-top: 6px; }
+
+.rdp-signout {
+  margin-top: 44px;
+  position: relative;
+  z-index: 2;
+}
+
+.rdp-signout .sk-callout strong { font-size: 40px; }
+.remotion-slide .rdp-signout p { font-size: 32px; }
+
+.rdp-slide .sk-kicker { text-transform: none; }
+
+/* What every method leaves behind, kept visually below the three items. */
+.remotion-slide .rdp-ticket {
+  color: var(--sk-ink, #17201b);
+  font-size: 25px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Choice */
+.rdp-choices {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  position: relative;
+  z-index: 2;
+}
+
+.rdp-choice {
+  align-items: center;
+  background: var(--sk-card-bg, #fffdf6);
+  border-radius: 18px;
+  display: grid;
+  flex: 1;
+  gap: 32px;
+  grid-template-columns: 1fr 1.15fr;
+  padding: 0 40px;
+}
+
+.rdp-choice > span {
+  font-size: 38px;
+  line-height: 1.4;
+}
+
+.rdp-choice > div {
+  border-left: 8px solid var(--coral);
+  padding-left: 32px;
+}
+
+.rdp-choice strong {
+  color: var(--coral);
+  display: block;
+  font-size: 50px;
+  line-height: 1.3;
+}
+
+.rdp-choice em {
+  font-size: 30px;
+  font-style: normal;
+}
