@@ -5,50 +5,21 @@ status: draft
 visibility: public
 canvas: standard
 createdAt: "2026-12-25"
-updatedAt: "2026-12-25"
+updatedAt: "2026-12-28"
 tags:
   - ai
   - ai-agent
   - copilot
   - claude-code
 slides:
-  - id: opening
-    title: "会社のAI、配っただけになってない？"
-    durationInFrames: 150
-    notes: ・問いかけだけ。会社でAIを配ったのに、いつもの仕事は変わっていない人へ
-  - id: tk-stuck
-    title: "「聞く」だけで止まってる"
-    durationInFrames: 150
-    notes: ・使い方が「チャットで聞く」だけで止まっている会社が多い、という実感
-  - id: tk-answer
-    title: "変える業務を1つ決めて組み込む"
-    durationInFrames: 150
+  - id: title
+    title: "会社でAIを使う前に、全員で知っておきたいこと"
+    durationInFrames: 240
     notes: |-
-      ・ここが答え。利用率より、変えたい業務を1つ決めて流れに組み込む
-      ・「私のおすすめ」と添える
-  - id: tk-own
-    title: "AIは買う、情報と手順は自分で整える"
-    durationInFrames: 150
-    notes: |-
-      ・AIを動かす仕組みは優秀なものに乗る
-      ・力を入れるのは会社の情報と手順
-  - id: tk-program
-    title: "決まった処理はプログラムに任せる"
-    durationInFrames: 150
-    notes: |-
-      ・AIに毎回処理させるのではなく、処理するプログラムをAIに作らせる
-      ・ここまでで40秒以内
-  - id: tk-next
-    title: "ここから図で解説"
-    durationInFrames: 150
-    notes: ・最後に、自分の会社を確かめるチェックがあると予告
-  - id: last-year
-    title: "去年の私と比べてみる"
-    durationInFrames: 300
-    notes: |-
-      ・告白：2025年10月の動画では、入力の工夫で出力が変わる話をしていた
-      ・2025年7月の「仕組みはAIに作らせる」「業務に正式に組み込む」は今も同じ
-      ・ここは自分の言葉で。違っていたら表の文言を直す
+      ・会社でAIを配ったのに、いつもの仕事が変わっていない人へ
+      ・先に答え：変える業務を1つ決めて、流れに組み込む
+      ・事実には出典を付ける。「おすすめ」は私の考え、と一言
+      ・最後に、自分の会社を確かめるチェックがあると予告
   - id: parts-1
     title: "AIの部品1 モデル"
     durationInFrames: 210
