@@ -67,8 +67,8 @@
   padding: 0 0 0 1.2em;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  font-size: 30px;
+  gap: 6px;
+  font-size: 26px;
 }
 
 .appb-sources a {

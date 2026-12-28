@@ -7,7 +7,6 @@ import {
   Slide,
   SlideHeading,
   TakahashiSlide,
-  Timeline,
   ease,
   progress,
   useStagger,
@@ -15,23 +14,25 @@ import {
 import './styles.css'
 
 export const slides: SlideModule['slides'] = [
-  { id: 'opening', render: (props) => <TakahashiSlide {...props} heading={'法人プランは\n個人プランの\n何倍高い？'} /> },
-  { id: 'tk-price', render: (props) => <TakahashiSlide {...props} heading={'席の値段は\n1.25倍'} /> },
-  { id: 'tk-annual', render: (props) => <TakahashiSlide {...props} heading={'年払いなら\n個人の月払いと\n同じ値段'} /> },
-  { id: 'tk-unit', render: (props) => <TakahashiSlide {...props} heading={'Claude は\n量も1.25倍'} /> },
-  { id: 'tk-payg', render: (props) => <TakahashiSlide {...props} heading={'本当の差は\n定額か\n従量か'} /> },
-  { id: 'tk-gap', render: (props) => <TakahashiSlide {...props} heading={'同じ量を\n従量で買うと\n約20〜80倍'} /> },
+  { id: 'opening', render: (props) => <TakahashiSlide {...props} heading={'固定と従量\n同じ量で\n何倍違う？'} /> },
+  { id: 'tk-gap', render: (props) => <TakahashiSlide {...props} heading={'使い切ると\n約20〜80倍'} /> },
+  { id: 'tk-fixed', render: (props) => <TakahashiSlide {...props} heading={'固定は\n枠の中なら\n同じ値段'} /> },
+  { id: 'tk-payg', render: (props) => <TakahashiSlide {...props} heading={'従量は\n使うほど\n増える'} /> },
+  { id: 'tk-cloud', render: (props) => <TakahashiSlide {...props} heading={'Azure・AWS\nGoogle Cloud\nこれも従量'} /> },
+  { id: 'tk-cloud-price', render: (props) => <TakahashiSlide {...props} heading={'クラウドでも\n標準の単価は\n同じ'} /> },
   { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\n数字で解説'} /> },
-  { id: 'seat-price', render: (props) => <SeatPriceSlide {...props} /> },
-  { id: 'claude-unit', render: (props) => <ClaudeUnitSlide {...props} /> },
-  { id: 'claude-ceiling', render: (props) => <ClaudeCeilingSlide {...props} /> },
-  { id: 'codex-unit', render: (props) => <CodexUnitSlide {...props} /> },
-  { id: 'codex-pro', render: (props) => <CodexProSlide {...props} /> },
+  { id: 'which', render: (props) => <WhichSlide {...props} /> },
+  { id: 'fixed-plans', render: (props) => <FixedPlansSlide {...props} /> },
+  { id: 'fixed-business', render: (props) => <FixedBusinessSlide {...props} /> },
   { id: 'payg-gap', render: (props) => <PaygGapSlide {...props} /> },
-  { id: 'payg-where', render: (props) => <PaygWhereSlide {...props} /> },
+  { id: 'payg-actual', render: (props) => <PaygActualSlide {...props} /> },
+  { id: 'payg-unit', render: (props) => <PaygUnitSlide {...props} /> },
+  { id: 'cloud-who', render: (props) => <CloudWhoSlide {...props} /> },
+  { id: 'cloud-price', render: (props) => <CloudPriceSlide {...props} /> },
+  { id: 'cloud-region', render: (props) => <CloudRegionSlide {...props} /> },
+  { id: 'cloud-why', render: (props) => <CloudWhySlide {...props} /> },
+  { id: 'overflow', render: (props) => <OverflowSlide {...props} /> },
   { id: 'break-even', render: (props) => <BreakEvenSlide {...props} /> },
-  { id: 'minimum', render: (props) => <MinimumSlide {...props} /> },
-  { id: 'premium-buys', render: (props) => <PremiumBuysSlide {...props} /> },
   { id: 'decide', render: (props) => <DecideSlide {...props} /> },
   { id: 'unknowns', render: (props) => <UnknownsSlide {...props} /> },
   { id: 'sources', render: (props) => <SourcesSlide {...props} /> },
@@ -73,106 +74,63 @@ function BarChart({ frame, items, scale }: { frame: number; items: Bar[]; scale:
   )
 }
 
-function SeatPriceSlide({ frame }: SlideRenderContext) {
+function WhichSlide({ frame }: SlideRenderContext) {
   return (
     <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="席の値段（1人・月あたり・税別）" heading={'どの段でも\n月払いは1.25倍'} />
+      <SlideHeading frame={frame} kicker="どれが固定で、どれが従量？" heading={'法人プランにも\n従量がある'} />
       <ComparisonTable
         frame={frame}
-        columns={[{ label: '個人（月払い）' }, { label: '法人（月払い）', accent: true }, { label: '法人（年払い）' }]}
+        columns={[{ label: '固定', accent: true }, { label: '従量' }]}
         rows={[
-          { label: 'Claude 標準', cells: ['Pro $20', 'Team Standard $25', '$20'] },
-          { label: 'Claude 上位', cells: ['Max $100', 'Team Premium $125', '$100'] },
-          { label: 'ChatGPT 標準', cells: ['Plus $20', 'Business Standard $25', '$20'] },
-          { label: 'ChatGPT 上位', cells: ['Pro 100 $100', 'Business Premium $125', '$100'] },
+          { label: 'Claude', cells: ['Pro・Max・Ultra\nTeam', 'Enterprise（席料＋従量）\nClaude API'] },
+          { label: 'ChatGPT・Codex', cells: ['Plus・Pro\nBusiness', 'OpenAI API'] },
+          { label: 'クラウド経由', cells: ['—', 'Foundry・Bedrock\nGoogle Cloud'] },
         ]}
       />
-      <Callout frame={frame} tone="good" icon="💡" label="法人の年払い ＝ 個人の月払い">
-        <p>Claude Pro の年払い（月あたり約$17）と比べると約1.2倍。</p>
+      <Callout frame={frame} tone="note" icon="🏢" label="ChatGPT Enterprise は個別見積もり">
+        <p>固定の枠か従量かは契約による。</p>
       </Callout>
     </Slide>
   )
 }
 
-function ClaudeUnitSlide({ frame }: SlideRenderContext) {
+function FixedPlansSlide({ frame }: SlideRenderContext) {
   return (
     <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="Claude：月額 ÷ 量" heading={'同じ量あたりなら\nどれも $20'} />
+      <SlideHeading frame={frame} kicker="固定プランの値段（1人・月払い・税別）" heading={'いまの固定プランは\nこの11種類'} />
       <ComparisonTable
         frame={frame}
-        columns={[{ label: '月額' }, { label: '量（Pro＝1）' }, { label: 'Pro 1つ分の値段', accent: true }]}
+        columns={[{ label: 'Claude' }, { label: 'ChatGPT・Codex' }]}
         rows={[
-          { label: 'Pro', cells: ['$20', '1', '$20'] },
-          { label: 'Max', cells: ['$100', '5', '$20'] },
-          { label: 'Ultra', cells: ['$200', '10（週）', '$20'] },
-          { label: 'Team Standard', cells: ['$25', '1.25（セッション）', '$20'] },
-          { label: 'Team Premium', cells: ['$125', '6.25（セッション）', '$20'] },
+          { label: '個人 $20', cells: ['Pro', 'Plus'] },
+          { label: '個人 $100', cells: ['Max', 'Pro 100'] },
+          { label: '個人 $200', cells: ['Ultra', 'Pro 200'] },
+          { label: '個人 $500', cells: ['—', 'Pro 500'] },
+          { label: '法人 $25', cells: ['Team Standard', 'Business Standard'] },
+          { label: '法人 $125', cells: ['Team Premium', 'Business Premium'] },
         ]}
       />
-      <Callout frame={frame} tone="warn" icon="⚠️" label="法人の「週の量」の倍率は非公開">
-        <p>セッションの倍率で計算。年払いなら $16 で、2割安い。</p>
+      <Callout frame={frame} tone="note" icon="📅" label="2026年12月28日に公式ページで確認">
+        <p>無料プランと ChatGPT Go（$8）は省略。</p>
       </Callout>
     </Slide>
   )
 }
 
-function ClaudeCeilingSlide({ frame }: SlideRenderContext) {
+function FixedBusinessSlide({ frame }: SlideRenderContext) {
   return (
     <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="Claude：1席で選べる量（Pro＝1）" heading={'違うのは\n一番大きい席'} />
-      <BarChart
-        frame={frame}
-        scale={10}
-        items={[
-          { label: 'Pro', value: 1, body: '1', note: '個人 $20' },
-          { label: 'Team Standard', value: 1.25, body: '1.25', note: '法人 $25・セッション', accent: true },
-          { label: 'Max', value: 5, body: '5', note: '個人 $100' },
-          { label: 'Team Premium', value: 6.25, body: '6.25', note: '法人 $125・セッション', accent: true },
-          { label: 'Ultra', value: 10, body: '10', note: '個人 $200・週' },
-        ]}
-      />
-      <Callout frame={frame} tone="note" icon="🪑" label="法人に Ultra と同じ大きさの席はない">
-        <p>6.25 はセッション、10 は週。単位が違うので長さは目安。</p>
-      </Callout>
-    </Slide>
-  )
-}
-
-function CodexUnitSlide({ frame }: SlideRenderContext) {
-  return (
-    <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="Codex：月額 ÷ 量" heading={'量は Plus と同じで\n値段が1.25倍'} />
+      <SlideHeading frame={frame} kicker="個人と法人の差" heading={'固定どうしなら\nほぼ同じ値段'} />
       <ComparisonTable
         frame={frame}
-        columns={[{ label: '月額' }, { label: '量（Plus＝1）' }, { label: 'Plus 1つ分の値段', accent: true }]}
+        columns={[{ label: '個人（月払い）' }, { label: '法人（月払い）' }, { label: '法人（年払い）', accent: true }]}
         rows={[
-          { label: 'Plus', cells: ['$20', '1', '$20'] },
-          { label: 'Business Standard', cells: ['$25', '1', '$25'] },
-          { label: 'Business Premium', cells: ['$125', '5', '$25'] },
+          { label: '標準の席', cells: ['$20', '$25', '$20'] },
+          { label: '上位の席', cells: ['$100', '$125', '$100'] },
         ]}
       />
-      <Callout frame={frame} tone="note" icon="📐" label="Premium は「Standard の5倍」（公式発表）">
-        <p>週の量が5倍かは明記なし。年払いなら $20 で、Plus と同じ。</p>
-      </Callout>
-    </Slide>
-  )
-}
-
-function CodexProSlide({ frame }: SlideRenderContext) {
-  return (
-    <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="Codex：上位どうしの比較【推測】" heading={'個人の Pro 100 は\n量あたりが割安'} />
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: 'Pro 100（個人）' }, { label: 'Business Premium（法人）', accent: true }]}
-        rows={[
-          { label: '月額', cells: ['$100', '$125'] },
-          { label: '量（Plus＝1）', cells: ['約7〜12\n【第三者】', '5\n公式発表'] },
-          { label: 'Plus 1つ分の値段', cells: ['約$8〜14', '$25'] },
-        ]}
-      />
-      <Callout frame={frame} tone="warn" icon="📊" label="同じ量あたりで約2〜3倍の開き">
-        <p>計測は週ごとの揺れが大きい。Pro の量は公式には非公開。</p>
+      <Callout frame={frame} tone="good" icon="💡" label="差が大きいのは「固定か従量か」">
+        <p>法人の固定席には、会社での請求・SSO・管理機能が付く。</p>
       </Callout>
     </Slide>
   )
@@ -181,41 +139,166 @@ function CodexProSlide({ frame }: SlideRenderContext) {
 function PaygGapSlide({ frame }: SlideRenderContext) {
   return (
     <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="枠を使い切った量を API で買うと【第三者】" heading={'月額の\n約20〜80倍'} />
+      <SlideHeading frame={frame} kicker="枠を使い切った量を API で買うと【第三者】" heading={'固定の月額の\n約20〜80倍'} />
       <BarChart
         frame={frame}
         scale={80}
         items={[
-          { label: '定額の月額', value: 1, body: '1', note: '基準', accent: true },
+          { label: '固定の月額', value: 1, body: '1', note: '基準', accent: true },
           { label: 'ChatGPT Plus', value: 18, body: '約18倍', note: '$20 → 約$350' },
           { label: 'ChatGPT Pro 200', value: 26, body: '約26倍', note: '$200 → 約$5,100' },
           { label: 'ChatGPT Pro 100', value: 43, body: '約43倍', note: '$100 → 約$4,300' },
           { label: 'Claude Ultra', value: 26, extent: 80, body: '約26〜80倍', note: '$200 → $5,200〜16,000' },
         ]}
       />
-      <Callout frame={frame} tone="note" icon="🔍" label="法人の席を測った数字は見つからなかった">
-        <p>席が1.25倍高い分、同じ量なら開きは少し縮む【推測】。</p>
+      <Callout frame={frame} tone="warn" icon="📊" label="週や使い方で大きく変わる">
+        <p>Plus は週により約10〜30倍。法人の席は計測なし。</p>
       </Callout>
     </Slide>
   )
 }
 
-function PaygWhereSlide({ frame }: SlideRenderContext) {
+function PaygActualSlide({ frame }: SlideRenderContext) {
   return (
     <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="どこから従量になる？" heading={'法人プランにも\n定額と従量がある'} />
+      <SlideHeading frame={frame} kicker="Claude Code の企業での実績（公式）" heading={'平均的な使い方なら\n差は約1.2〜2倍'} />
       <ComparisonTable
         frame={frame}
-        columns={[{ label: '席の枠の中' }, { label: '枠を超えた分', accent: true }]}
+        columns={[{ label: '1人あたり・月', accent: true }]}
         rows={[
-          { label: 'Claude Team', cells: ['定額', 'API と同じ単価'] },
-          { label: 'ChatGPT Business', cells: ['定額', 'クレジットを追加購入'] },
-          { label: 'Claude Enterprise', cells: ['枠がない', '最初から API と同じ単価'] },
-          { label: 'API を直接', cells: ['席がない', 'すべて従量'] },
+          { label: '従量の平均', cells: ['$150〜250'] },
+          { label: 'Team Premium（固定）', cells: ['$125'] },
+          { label: 'Team Standard（固定）', cells: ['$25'] },
         ]}
       />
-      <Callout frame={frame} tone="warn" icon="💸" label="「法人プラン」でも Team と Enterprise は別物">
-        <p>Claude Enterprise の席料（$20）に利用量は含まれない。</p>
+      <Callout frame={frame} tone="note" icon="🔍" label="使った日は1日平均 約$13、9割の人は$30未満">
+        <p>平均の人が Premium の枠に収まるかは公表されていない。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function PaygUnitSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide className="appb-slide">
+      <SlideHeading frame={frame} kicker="従量の単価（100万トークンあたり）" heading={'同じ従量でも\nモデルで4倍違う'} />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '入力' }, { label: '出力', accent: true }, { label: '再利用（キャッシュ）' }]}
+        rows={[
+          { label: 'Fable 5.2', cells: ['$8', '$40', '$0.20'] },
+          { label: 'Opus 5.6', cells: ['$4', '$20', '$0.20'] },
+          { label: 'Sonnet 5.6', cells: ['$2', '$10', '$0.10'] },
+          { label: 'GPT-6.3 Astra', cells: ['$8', '$40', '$0.40'] },
+          { label: 'GPT-6.2 Sol', cells: ['$2', '$10', '$0.10'] },
+        ]}
+      />
+      <Callout frame={frame} tone="note" icon="📏" label="GPT は長い入力だと高くなる">
+        <p>27万2千トークンを超えると、入力2倍・出力1.5倍。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function CloudWhoSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide className="appb-slide">
+      <SlideHeading frame={frame} kicker="クラウド経由で使えるもの" heading={'3社とも従量\n固定の席はない'} />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: 'Claude Code' }, { label: 'Codex' }, { label: '請求' }]}
+        rows={[
+          { label: 'Microsoft Foundry', cells: ['○', '○', 'Azure にまとまる'] },
+          { label: 'Amazon Bedrock', cells: ['○', '○', 'AWS にまとまる'] },
+          { label: 'Google Cloud', cells: ['○', 'GPT は申請制', 'Google Cloud に\nまとまる'] },
+        ]}
+      />
+      <Callout frame={frame} tone="note" icon="🔑" label="○ は公式の設定手順があるもの">
+        <p>Google Cloud の Codex は、公式手順を確認できなかった。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function CloudPriceSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide className="appb-slide">
+      <SlideHeading frame={frame} kicker="標準（世界共通）の単価：入力 / 出力" heading={'直接契約と\n同じ値段'} />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: 'Claude Opus 5.6' }, { label: 'GPT-6.3 Astra' }]}
+        rows={[
+          { label: 'API を直接', cells: ['$4 / $20', '$8 / $40'] },
+          { label: 'Microsoft Foundry', cells: ['$4 / $20', '$8 / $40'] },
+          { label: 'Amazon Bedrock', cells: ['$4 / $20', '$8 / $40'] },
+          { label: 'Google Cloud', cells: ['$4 / $20', '$8 / $40'] },
+        ]}
+      />
+      <Callout frame={frame} tone="good" icon="🧾" label="Foundry の Claude は「CCU」で請求">
+        <p>1 CCU ＝ $0.01。元の単価は Anthropic と同じ。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function CloudRegionSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide className="appb-slide">
+      <SlideHeading frame={frame} kicker="処理する地域を絞ると" heading={'地域の指定で\n1〜2割高い'} />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '標準との差', accent: true }, { label: '対象の例' }]}
+        rows={[
+          { label: 'Foundry GPT', cells: ['＋10%', '米国データゾーン'] },
+          { label: '同（東日本）', cells: ['＋20%', '東日本のデータゾーン'] },
+          { label: 'Foundry Claude', cells: ['＋10%', '米国データゾーン'] },
+          { label: 'Bedrock', cells: ['＋10%', '地域内で処理'] },
+          { label: 'Google Cloud', cells: ['＋10%', '米国・EU で処理'] },
+        ]}
+      />
+      <Callout frame={frame} tone="warn" icon="🗾" label="最新モデルは地域を絞れないことがある">
+        <p>Opus 5.6 は、Foundry と Bedrock 東京では世界共通だけ。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function CloudWhySlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide className="appb-slide">
+      <SlideHeading frame={frame} kicker="なぜクラウド経由にするのか" heading={'安さではなく\n管理のため'} />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '固定の席' }, { label: 'クラウド経由（従量）', accent: true }]}
+        rows={[
+          { label: '値段', cells: ['毎月同じ', '使った分だけ'] },
+          { label: '請求', cells: ['AI の会社から', 'いつものクラウドに\nまとめる'] },
+          { label: '権限', cells: ['各サービスの管理画面', 'クラウドの権限管理'] },
+          { label: '処理する地域', cells: ['プランによる', '地域を選べる\nモデルがある'] },
+        ]}
+      />
+      <Callout frame={frame} tone="note" icon="📑" label="Azure の利用契約（MACC）の消化にも使える">
+        <p>Foundry の Claude も対象。</p>
+      </Callout>
+    </Slide>
+  )
+}
+
+function OverflowSlide({ frame }: SlideRenderContext) {
+  return (
+    <Slide className="appb-slide">
+      <SlideHeading frame={frame} kicker="枠を超えたら？" heading={'固定でも\n超えた分は従量'} />
+      <ComparisonTable
+        frame={frame}
+        columns={[{ label: '枠の中' }, { label: '枠を超えた分', accent: true }]}
+        rows={[
+          { label: 'Claude Team', cells: ['固定', 'API と同じ単価'] },
+          { label: 'ChatGPT Business', cells: ['固定', 'クレジットを追加購入'] },
+          { label: 'Claude Enterprise', cells: ['枠がない', '最初から API と同じ単価'] },
+        ]}
+      />
+      <Callout frame={frame} tone="good" icon="🎁" label="上位の固定には毎月の API クレジットも付く">
+        <p>Max $100・Ultra $200・Team は全体で最大$500。</p>
       </Callout>
     </Slide>
   )
@@ -224,58 +307,17 @@ function PaygWhereSlide({ frame }: SlideRenderContext) {
 function BreakEvenSlide({ frame }: SlideRenderContext) {
   return (
     <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="席と従量の分かれ目（法人・月払い）" heading={'席料より少なければ\n従量が安い'} />
+      <SlideHeading frame={frame} kicker="固定と従量の分かれ目（法人・月払い）" heading={'席料より少なければ\n従量が安い'} />
       <ComparisonTable
         frame={frame}
-        columns={[{ label: '従量が安い' }, { label: '席が安い', accent: true }]}
+        columns={[{ label: '従量が安い' }, { label: '固定が安い', accent: true }]}
         rows={[
-          { label: '標準の席（$25）', cells: ['API で月 $25 未満', '月 $25 以上'] },
-          { label: '上位の席（$125）', cells: ['API で月 $125 未満', '月 $125 以上'] },
+          { label: 'Standard（$25）', cells: ['従量で月 $25 未満', '月 $25 以上'] },
+          { label: 'Premium（$125）', cells: ['従量で月 $125 未満', '月 $125 以上'] },
         ]}
       />
-      <Callout frame={frame} tone="note" icon="⚖️" label="席は使わなくても同じ値段">
-        <p>たまに触るだけの人まで上位の席にすると、割高になる。</p>
-      </Callout>
-    </Slide>
-  )
-}
-
-function MinimumSlide({ frame }: SlideRenderContext) {
-  return (
-    <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="最低の席数（月あたり）" heading={'1人で始めると\nClaude は2.5倍'} />
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '最低' }, { label: '最低の月額', accent: true }, { label: '標準の個人比' }]}
-        rows={[
-          { label: 'ChatGPT Business', cells: ['1席', '$25', '1.25倍'] },
-          { label: 'Claude Team', cells: ['2席', '$50', '2.5倍'] },
-          { label: 'Claude Enterprise', cells: ['20席・年払い', '$400＋従量', '—'] },
-        ]}
-      />
-      <Callout frame={frame} tone="note" icon="👥" label="2人以上なら、1人あたりは1.25倍に戻る">
-        <p>ChatGPT Business は「2人以上」と書く公式ページもある。</p>
-      </Callout>
-    </Slide>
-  )
-}
-
-function PremiumBuysSlide({ frame }: SlideRenderContext) {
-  return (
-    <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="法人の上乗せで手に入るもの" heading={'法人で増えるのは\n「管理」の機能'} />
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '個人' }, { label: 'Team・Business', accent: true }]}
-        rows={[
-          { label: '学習への利用', cells: ['自分でオフにする', '最初からオフ'] },
-          { label: 'サインイン', cells: ['個人のアカウント', '会社の SSO'] },
-          { label: '請求', cells: ['1人ずつ', '会社でまとめて'] },
-          { label: '人の出入り', cells: ['本人まかせ', '管理者が席を管理'] },
-        ]}
-      />
-      <Callout frame={frame} tone="good" icon="🏢" label="会社で使うなら、量より先にここを見る">
-        <p>年払いなら、個人の月払いと同じ値段で付いてくる。</p>
+      <Callout frame={frame} tone="note" icon="⚖️" label="固定は使わなくても同じ値段">
+        <p>枠を超えずに使える人だけの目安。</p>
       </Callout>
     </Slide>
   )
@@ -284,15 +326,16 @@ function PremiumBuysSlide({ frame }: SlideRenderContext) {
 function DecideSlide({ frame }: SlideRenderContext) {
   return (
     <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="選び方" heading={'まず定額の席\n足りない分だけ従量'} />
-      <Timeline
+      <SlideHeading frame={frame} kicker="選び方" heading={'毎日使う人は固定\nたまになら従量'} />
+      <ComparisonTable
         frame={frame}
-        orientation="vertical"
-        steps={[
-          { label: '1', heading: '定額の席がある法人プランを選ぶ', body: 'Claude Team か ChatGPT Business', accent: true },
-          { label: '2', heading: '人ごとに段を分ける', body: '毎日使う人は Premium、ほかは Standard' },
-          { label: '3', heading: '超えた分の扱いを決める', body: '追加購入の上限を先に決めておく' },
-          { label: '4', heading: '続けると決めたら年払いにする', body: '月払いより2割安い' },
+        columns={[{ label: '選ぶもの', accent: true }, { label: '先に決めること' }]}
+        rows={[
+          { label: '毎日使う人', cells: ['固定の上位の席', '超えた分の上限'] },
+          { label: 'ときどき使う人', cells: ['固定の標準の席', '足りない人だけ上位へ'] },
+          { label: '月に数回の人', cells: ['従量', '1人ごとの上限'] },
+          { label: '自動処理・組み込み', cells: ['従量', '全体の上限と通知'] },
+          { label: '地域や請求の条件あり', cells: ['クラウド経由', '使えるモデルと地域'] },
         ]}
       />
     </Slide>
@@ -302,15 +345,16 @@ function DecideSlide({ frame }: SlideRenderContext) {
 function UnknownsSlide({ frame }: SlideRenderContext) {
   return (
     <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="まだ分からないこと" heading={'量の公開は\nそろっていない'} />
+      <SlideHeading frame={frame} kicker="まだ分からないこと" heading={'枠の大きさは\n公表されていない'} />
       <ComparisonTable
         frame={frame}
         columns={[{ label: 'この資料での扱い', accent: true }]}
         rows={[
-          { label: 'Claude Team の週の倍率', cells: ['非公開。セッションの倍率で計算'] },
-          { label: 'Business Premium の「5倍」', cells: ['対象は明記なし。全体の量と見なした'] },
-          { label: 'ChatGPT Pro の量', cells: ['非公開。第三者の計測を使用'] },
-          { label: '従量との差', cells: ['第三者の計測。使い方で大きく変わる'] },
+          { label: '固定の枠のトークン数', cells: ['非公開。第三者の計測を使用'] },
+          { label: '法人の席の倍率', cells: ['計測が見つからず、載せていない'] },
+          { label: 'Pro 500 の倍率', cells: ['10月の増量後の計測が見つからない'] },
+          { label: 'ChatGPT Enterprise', cells: ['個別見積もりのため比較から除外'] },
+          { label: 'クラウドの割引', cells: ['契約ごとに違うため、定価で比較'] },
         ]}
       />
     </Slide>
@@ -319,22 +363,26 @@ function UnknownsSlide({ frame }: SlideRenderContext) {
 
 function SourcesSlide({ frame }: SlideRenderContext) {
   const links = [
-    { label: 'Claude 料金ページ', source: 'https://claude.com/pricing' },
-    { label: 'Claude Team（倍率・最低2人）', source: 'https://support.claude.com/en/articles/9266767-what-is-the-team-plan' },
-    { label: 'Claude Ultra（週10倍）', source: 'https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan' },
-    { label: 'Claude Team の超過分の単価', source: 'https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans' },
+    { label: 'Claude の料金', source: 'https://claude.com/pricing' },
+    { label: 'Claude API とクラウドの単価', source: 'https://platform.claude.com/docs/en/about-claude/pricing' },
     { label: 'Claude Enterprise の課金', source: 'https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan' },
-    { label: 'ChatGPT Business の料金', source: 'https://openai.com/business/pricing' },
-    { label: 'Business Premium（Standard の5倍）', source: 'https://openai.com/index/premium-seats-chatgpt-business' },
+    { label: 'Claude Team の超過分', source: 'https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans' },
+    { label: 'Claude Code の企業での平均費用', source: 'https://code.claude.com/docs/en/costs' },
+    { label: 'ChatGPT Pro の3段', source: 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers' },
+    { label: 'ChatGPT Business の席', source: 'https://openai.com/index/premium-seats-chatgpt-business' },
     { label: 'Codex の料金と枠', source: 'https://learn.chatgpt.com/docs/pricing' },
-    { label: 'ChatGPT Pro の各段', source: 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-plans' },
+    { label: 'OpenAI API の単価', source: 'https://developers.openai.com/api/docs/pricing' },
+    { label: 'Azure の価格 API', source: 'https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices' },
+    { label: 'Foundry の Claude の請求（CCU）', source: 'https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models-billing' },
+    { label: 'Amazon Bedrock の料金', source: 'https://aws.amazon.com/bedrock/pricing/' },
+    { label: 'Google Cloud の提携モデルの料金', source: 'https://cloud.google.com/model-garden/partner-models/pricing' },
     { label: '【第三者】Codex の枠の計測（Wokey・API の販売元）', source: 'https://wokey.ai/codex-usage-limits' },
     { label: '【第三者】Claude Ultra の枠の計測（1アカウント）', source: 'https://techbytes.app/posts/what-a-week-of-claude-code-holds-the-usage-meter/' },
   ]
   const styles = useStagger(frame, links.length, { start: 16, step: 4, distance: 10 })
   return (
     <Slide className="appb-slide">
-      <SlideHeading frame={frame} kicker="出典（2026年12月27日に確認）" heading={'料金は公式\n従量との差は第三者'} />
+      <SlideHeading frame={frame} kicker="出典（2026年12月28日に確認）" heading={'料金は公式\n使い切りの倍率は第三者'} />
       <ul className="appb-sources">
         {links.map((link, i) => (
           <li key={link.source} style={styles[i]}>
