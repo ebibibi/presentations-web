@@ -6,18 +6,12 @@ import {
   CtaSlide,
   Slide,
   SlideHeading,
-  TakahashiSlide,
+  TitleSlide,
 } from '../../../src/slide-kit'
 import './styles.css'
 
 export const slides: SlideModule['slides'] = [
-  { id: 'opening', render: (props) => <TakahashiSlide {...props} heading={'会社のAI\n配っただけに\nなってない？'} /> },
-  { id: 'tk-stuck', render: (props) => <TakahashiSlide {...props} heading={'「聞く」だけで\n止まってる'} /> },
-  { id: 'tk-answer', render: (props) => <TakahashiSlide {...props} heading={'変える業務を\n1つ決めて\n組み込む'} /> },
-  { id: 'tk-own', render: (props) => <TakahashiSlide {...props} heading={'AIは買う\n情報と手順は\n自分で整える'} /> },
-  { id: 'tk-program', render: (props) => <TakahashiSlide {...props} heading={'決まった処理は\nプログラムに\n任せる'} /> },
-  { id: 'tk-next', render: (props) => <TakahashiSlide {...props} heading={'ここから\n図で解説'} /> },
-  { id: 'last-year', render: (props) => <LastYearSlide {...props} /> },
+  { id: 'title', render: (props) => <OpeningTitleSlide {...props} /> },
   { id: 'parts-1', render: (props) => <Parts1Slide {...props} /> },
   { id: 'parts-2', render: (props) => <Parts2Slide {...props} /> },
   { id: 'parts-3', render: (props) => <Parts3Slide {...props} /> },
@@ -48,23 +42,14 @@ export const slides: SlideModule['slides'] = [
   { id: 'cta', render: (props) => <CtaSlide {...props} /> },
 ]
 
-function LastYearSlide({ frame }: SlideRenderContext) {
+function OpeningTitleSlide({ frame }: SlideRenderContext) {
   return (
-    <Slide>
-      <SlideHeading frame={frame} kicker="2026年の年末版" heading={'去年の私と\n比べてみる'} />
-      <ComparisonTable
-        frame={frame}
-        columns={[{ label: '2025年の動画' }, { label: '2026年末の考え', accent: true }]}
-        rows={[
-          { label: '頼み方', cells: ['入力を工夫すれば、出力が変わる', '🔄 会社の情報と手順を整える'] },
-          { label: '決まった処理', cells: ['仕組みを、AIに作らせる', '✅ 変わらない'] },
-          { label: '会社の進め方', cells: ['業務の流れに正式に組み込む', '✅ 変わらない'] },
-        ]}
-      />
-      <Callout frame={frame} icon="🙋" label="ここから先の「おすすめ」は、私の考えです">
-        <p>事実には出典を付け、考えと分けて話します。</p>
-      </Callout>
-    </Slide>
+    <TitleSlide
+      frame={frame}
+      kicker="2026年末版"
+      heading={'会社でAIを使う前に\n全員で\n知っておきたいこと'}
+      lead="配っただけで終わらせない"
+    />
   )
 }
 
