@@ -1,97 +1,107 @@
 slug: ai-plan-personal-vs-business
-title: Claude Code・Codex の法人プランは、個人プランの何倍高い？｜同じ量あたりの値段で比較
-summary: 個人プランと法人プランの値段の差を、席の値段・同じ量あたりの値段・従量課金との差の3つで比べました。席は月払いで1.25倍、年払いなら個人の月払いと同じ値段です。それより大きいのは定額と従量の差で、枠を使い切った場合は約20〜80倍（第三者の計測からの概算）になります。
+title: Claude Code・Codex の料金は固定か従量かで大違い｜同じ量で約20〜80倍、クラウド経由の単価も比較
+summary: Claude Code と Codex の料金を、毎月同じ値段の「固定」と使った分だけ払う「従量」に分けて比べました。固定の枠を使い切った場合、同じ量を従量で買うと約20〜80倍です（第三者の計測からの概算）。Microsoft Foundry・Amazon Bedrock・Google Cloud 経由の単価も並べました。
 status: draft
 visibility: public
 canvas: standard
 createdAt: "2026-12-14"
-updatedAt: "2026-12-27"
+updatedAt: "2026-12-28"
 tags:
   - claude-code
   - codex
   - ai
   - api
+  - azure
+  - aws
 slides:
   - id: opening
-    title: 法人プランは個人プランの何倍高い？
+    title: 固定と従量で何倍違う？
     durationInFrames: 150
-    notes: Claude Code と Codex を会社で使うとき、個人プランと法人プランではどのくらい値段が違うのか。席の値段、同じ量あたりの値段、従量課金との差の3つで比べる。
-  - id: tk-price
-    title: 席の値段は1.25倍
-    durationInFrames: 150
-    notes: まず席の値段。Claude も ChatGPT も、同じ段どうしで比べると法人は個人の1.25倍。20ドルが25ドル、100ドルが125ドル。
-  - id: tk-annual
-    title: 年払いなら同じ値段
-    durationInFrames: 150
-    notes: 法人の席を年払いにすると20ドルと100ドル。個人の月払いと同じ値段になる。
-  - id: tk-unit
-    title: 同じ量あたりなら Claude は差なし
-    durationInFrames: 150
-    notes: Claude は法人の席のほうがセッションあたりの量も1.25倍。だから同じ量あたりの値段は変わらない。
-  - id: tk-payg
-    title: 本当の差は定額か従量か
-    durationInFrames: 150
-    notes: 個人か法人かより、はるかに大きい差がある。定額の席か、使った分だけ払う従量か。
+    notes: Claude Code と Codex の料金は、大きく2つに分かれる。毎月同じ値段の「固定」と、使った分だけ払う「従量」。同じ量を使ったとき、この2つで何倍違うのか。
   - id: tk-gap
-    title: 同じ量を従量で買うと約20〜80倍
+    title: 使い切ると約20〜80倍
     durationInFrames: 150
-    notes: 定額の枠を使い切ったとき、同じ量を API の単価で買うと約20〜80倍になる。第三者の計測からの概算。
+    notes: 固定の枠を使い切った場合、同じ量を従量で買うと月額の約20〜80倍になる。第三者の計測からの概算。
+  - id: tk-fixed
+    title: 固定は枠まで同じ値段
+    durationInFrames: 150
+    notes: 固定は、枠の中ならどれだけ使っても値段が変わらない。個人プランも、法人の Team や Business の席もこちら。
+  - id: tk-payg
+    title: 従量は使うほど増える
+    durationInFrames: 150
+    notes: 従量は使った分だけ増える。API を直接使う場合と、Claude Enterprise がこちら。
+  - id: tk-cloud
+    title: クラウド経由も従量
+    durationInFrames: 150
+    notes: Azure の Microsoft Foundry、AWS の Amazon Bedrock、Google Cloud。クラウド経由で使う場合も従量になる。
+  - id: tk-cloud-price
+    title: クラウドでも単価は同じ
+    durationInFrames: 150
+    notes: しかも、クラウド経由でも標準の単価は API を直接契約した場合と同じ。クラウドにすれば安くなる、ということはない。
   - id: tk-next
     title: ここから数字で解説
     durationInFrames: 150
-    notes: ここまでが結論。ここから、席の値段、量あたりの値段、従量との差の順に見ていく。
-  - id: seat-price
-    title: 席の値段を並べる
+    notes: ここまでが結論。ここから、どのプランがどちらなのか、いくら違うのか、クラウドではどうなるのかを順に見ていく。
+  - id: which
+    title: どれが固定でどれが従量か
     durationInFrames: 300
-    notes: 個人と法人を同じ段どうしで並べる。月払いは4組とも1.25倍。法人の年払いは個人の月払いと同じ値段。Claude Pro には年払いがあり、月あたり約17ドルなので、年払いどうしなら Team Standard は約1.2倍。Max・Ultra・ChatGPT Pro に年払いはない。
-  - id: claude-unit
-    title: Claude：同じ量あたりの値段
+    notes: まず分類。個人プランと、法人の Team・Business の席は固定。Claude Enterprise は席料とは別に、最初から使った分だけ払う。ChatGPT Enterprise は個別見積もりで、契約によって変わる。API とクラウド経由は従量。
+  - id: fixed-plans
+    title: 固定プランの値段
     durationInFrames: 300
-    notes: 月額を量で割って、Pro 1つ分の量がいくらかを出す。個人の3つはどれも20ドル。法人の月払いも20ドル、年払いなら16ドル。ただし法人の倍率はセッションあたりの値で、週の倍率は公開されていない。
-  - id: claude-ceiling
-    title: Claude：1席の量の上限
-    durationInFrames: 300
-    notes: 値段の割合は同じでも、選べる一番大きい席が違う。個人は週10倍の Ultra まである。法人の席は Premium の6.25倍まで。6.25はセッションあたり、10は週あたりで単位が違うので、棒の長さは目安。
-  - id: codex-unit
-    title: Codex：同じ量あたりの値段
-    durationInFrames: 300
-    notes: Business Standard は Plus と同じ利用量の表が使われているので、量は同じで値段が1.25倍。Premium は公式発表で Standard の5倍、値段も5倍なので、量あたりは変わらない。5倍が週の量を指すかは書かれていない。
-  - id: codex-pro
-    title: Codex：個人の Pro との差
-    durationInFrames: 300
-    notes: Codex で差が開くのは個人の Pro。第三者の計測では Pro 100 の量は Plus の約7〜12倍。Business Premium は Standard の5倍なので、同じ量あたりでは Business Premium が約2〜3倍高い計算になる。計測は週ごとの揺れが大きく、計測した会社は従量の API を売る側なので、目安として扱う。
-  - id: payg-gap
-    title: 定額と従量の差
-    durationInFrames: 300
-    notes: 個人プランの1か月分の枠を使い切ったとして、同じ量を API の単価で買うと月額の何倍になるか。Plus は約18倍、Pro 200 は約26倍、Pro 100 は約43倍、Claude Ultra は約26〜80倍。どれも第三者の計測。法人の席を測った数字は見つからなかった。
-  - id: payg-where
-    title: 従量になる場所
-    durationInFrames: 300
-    notes: 会社で使うとき、どこから従量になるのか。Team と Business は席の枠までは定額で、超えた分が従量。Claude Enterprise は席料に量が含まれず、最初から API の単価。同じ法人プランでも、ここで費用が大きく変わる。
-  - id: break-even
-    title: 席と従量の分かれ目
+    notes: 2026年12月28日時点の固定プラン。Claude の個人は Pro、Max、Ultra の3つ。ChatGPT は Plus と、Pro が100・200・500の3段。法人はどちらも Standard と Premium の2段で、値段も同じ。Claude Pro だけは個人でも年払いがあり、月あたり約17ドル。
+  - id: fixed-business
+    title: 固定なら個人と法人は大差なし
     durationInFrames: 240
-    notes: 席は使わなくても同じ値段。だから API の単価で席料より少ししか使わない人は、従量のほうが安い。分かれ目は席の値段そのもの。
-  - id: minimum
-    title: 最低の席数
+    notes: 個人か法人かでは、値段はあまり変わらない。月払いで1.25倍、年払いなら個人の月払いと同じ。だから見るべきなのは、個人か法人かではなく、固定か従量か。
+  - id: payg-gap
+    title: 使い切ったときの差
     durationInFrames: 300
-    notes: 倍率とは別に、最低の席数がある。Claude Team は2席からなので、1人で使っても月50ドル。Pro の2.5倍。ChatGPT Business はヘルプでは1席から。Claude Enterprise は20席からで、席だけで月400ドル。
-  - id: premium-buys
-    title: 法人で増える機能
+    notes: 枠を1か月使い切ったとして、同じ量を API の単価で買うと月額の何倍になるか。Plus は約18倍、Pro 200 は約26倍、Pro 100 は約43倍、Claude Ultra は約26〜80倍。どれも第三者の計測。Plus は週によって約10倍から約30倍まで揺れている。Pro 500 は、10月に枠が増えた後の計測が見つからなかった。
+  - id: payg-actual
+    title: 企業の実績で見た差
     durationInFrames: 300
-    notes: 値段以外で大きく違うのは管理の機能。会社のアカウントでのサインイン、まとめての請求と管理、入力した内容を学習に使わない初期設定。個人プランでも学習はオフにできるが、自分で設定する必要がある。
+    notes: 20〜80倍は、枠を使い切った場合の話。実際の会社ではどうか。Claude Code の公式文書によると、企業での平均は1人あたり月150〜250ドル、使った日は1日約13ドル。Team の Premium 席は月125ドルなので、平均的な使い方なら差は約1.2〜2倍になる。ただし平均の人の使用量が Premium 席の枠に収まるかは公表されていない。
+  - id: payg-unit
+    title: 従量の単価
+    durationInFrames: 300
+    notes: 従量の単価は、読み込ませる入力と、AI が書く出力で違う。出力は入力の5倍。同じ会社の中でも、上位モデルと標準モデルで大きく違う。長い会話では、前に読んだ分の再利用、つまりキャッシュの単価が効いてくる。GPT は入力が27万2千トークンを超えると高い単価になる。
+  - id: cloud-who
+    title: クラウドで使えるもの
+    durationInFrames: 300
+    notes: クラウド3社の対応。Claude Code は3社とも公式の手順がある。Codex は Microsoft Foundry と Amazon Bedrock に公式の手順がある。Google Cloud では GPT のモデル自体は使えるが、申請が必要。請求はどれも、そのクラウドの請求にまとまる。
+  - id: cloud-price
+    title: クラウド3社の単価
+    durationInFrames: 300
+    notes: 標準の設定、つまり処理する場所を世界のどこでもよいとした場合の単価。Claude Opus 5.6 も GPT-6.3 Astra も、直接契約と3社で同じ値段。Foundry の Claude は CCU という単位で請求されるが、1 CCU が0.01ドルで、元の単価は Anthropic と同じ。
+  - id: cloud-region
+    title: 場所を絞ると高くなる
+    durationInFrames: 300
+    notes: 差が出るのは、処理する地域を絞ったとき。多くは1割増し。Azure の GPT は、東日本リージョンのデータゾーンだと2割増し。Claude Opus 5.6 は、Foundry では地域を絞る設定がまだ選べない。Bedrock の東京の価格表でも、Opus 5.6 は世界共通の設定だけだった。
+  - id: cloud-why
+    title: クラウド経由を選ぶ理由
+    durationInFrames: 300
+    notes: 単価が同じなら、なぜクラウド経由にするのか。理由は値段ではなく管理。請求を既存のクラウドにまとめられる、社内の権限の仕組みで管理できる、処理する地域を選べる。Azure では年間の利用契約の消化にも使える。逆に、1人いくらの固定の席はない。
+  - id: overflow
+    title: 固定でも超えたら従量
+    durationInFrames: 300
+    notes: 固定プランでも、枠を超えた分は従量になる。Claude Team は API と同じ単価、ChatGPT Business はクレジットの追加購入。超えた分を使わせるかどうか、上限をいくらにするかは管理者が決められる。上位の固定プランには、毎月の API クレジットも付く。
+  - id: break-even
+    title: 固定と従量の分かれ目
+    durationInFrames: 240
+    notes: 固定は使わなくても同じ値段。だから、従量に直して月25ドルも使わない人は、従量のほうが安い。分かれ目は席の値段そのもの。
   - id: decide
     title: 選び方
     durationInFrames: 300
-    notes: まず定額の席を選ぶ。人によって段を分ける。超えた分だけ従量にして上限を決める。最初から従量の Enterprise は、監査ログなどの管理機能が必要なときに選ぶ。
+    notes: 毎日使う人は固定。たまに使う人や、自動処理は従量。クラウドは、請求や地域の条件があるときに選ぶ。従量を使うなら、必ず先に上限を決める。
   - id: unknowns
     title: まだ分からないこと
     durationInFrames: 240
-    notes: 量の公開のされ方がそろっていないので、量あたりの比較には仮定が入る。公開されたら直す。
+    notes: 固定プランの枠が何トークン分なのかは、どちらの会社も公表していない。だから倍率は第三者の計測に頼っている。公開されたら直す。
   - id: sources
     title: 出典
     durationInFrames: 240
-    notes: 料金と倍率は2026年12月27日に公式ページで確認した。従量との差は第三者の計測を使った。
+    notes: 料金は2026年12月28日に、各社の公式ページと公開の価格表で確認した。使い切ったときの倍率だけは第三者の計測。
   - id: closing
     title: チャンネル登録
     durationInFrames: 240
