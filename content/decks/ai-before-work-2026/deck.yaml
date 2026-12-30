@@ -1,7 +1,7 @@
 slug: ai-before-work-2026
 title: "会社でAIを使う前に、全員で知っておきたいこと【2026年末版】｜配っただけで終わらせない"
 summary: "ChatGPT、Claude、Copilotを会社に入れる前に、全員でそろえておきたい前提知識の2026年末版です。AIの4つの部品、「聞く」から「自動で回す」までの5段階、会社への入れ方5種類、AI・プログラム・人の分担を、1枚めくるごとに1段ずつ進む図で説明します。最後に、もうやめたい7つのやり方と、今日確かめる4つのチェックリストを載せています。"
-status: draft
+status: public
 visibility: public
 canvas: standard
 createdAt: "2026-12-25"
@@ -11,6 +11,11 @@ tags:
   - ai-agent
   - copilot
   - claude-code
+youtube:
+  id: "ap5Sq4YLsuU"
+  url: "https://www.youtube.com/watch?v=ap5Sq4YLsuU"
+  title: "ChatGPTもCopilotも、配るだけでは仕事は変わらない｜会社でAIを使う前に全員で知っておきたいこと【2026年末版】"
+  publishedAt: "2026-12-30"
 slides:
   - id: title
     title: "会社でAIを使う前に、全員で知っておきたいこと"
